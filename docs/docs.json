@@ -6,6 +6,5 @@
     "en": "Shows what Autograder decided for every student, per activity, course and site.",
     "es": "Muestra lo que Autograder decidió para cada estudiante, por actividad, curso y sitio."
   },
-  "directory": { "published": "auto", "url": null },
-  "translations": { "source": "l10n" }
+  "directory": { "published": "auto", "url": null }
 }
