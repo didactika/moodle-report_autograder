@@ -21,6 +21,12 @@ its own $plugin->release line -- no need to reconcile entries across branches.
 
 ## [Unreleased]
 
+## [1.3.3-m503] - 2026-12-28
+
+### Fixed
+
+- The usual periods of the date filter, such as **Today**, are counted from the current day in the time zone of the person in Moodle, not in the one of the browser. The days of the filter are also read in that time zone, not in the one of the server, and a date that does not exist is ignored.
+
 ## [1.3.2-m503] - 2026-12-28
 
 ### Fixed

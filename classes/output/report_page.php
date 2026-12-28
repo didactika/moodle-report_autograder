@@ -104,6 +104,7 @@ class report_page implements react_component_renderable, \renderable {
             'forumgrade' => $this->forumgrade,
             'pagesizes' => [12, 24, 48, 96, 0],
             'gradersurl' => (new \moodle_url('/report/autograder/graders.php'))->out(false),
+            'timezone' => \core_date::get_user_timezone(),
             'strings' => self::strings(),
         ];
     }
@@ -120,12 +121,22 @@ class report_page implements react_component_renderable, \renderable {
         return (object) [
             'searchname' => $chosen['searchname'],
             'status' => $chosen['status'] === '' ? [] : explode(',', $chosen['status']),
-            'datefrom' => $this->opening->datefrom() === null ? '' : date('Y-m-d', $this->opening->datefrom()),
-            'dateto' => $this->opening->dateto() === null ? '' : date('Y-m-d', $this->opening->dateto()),
+            'datefrom' => self::as_day($this->opening->datefrom()),
+            'dateto' => self::as_day($this->opening->dateto()),
             'courseid' => $this->opening->courseid(),
             'cmid' => $this->opening->cmid(),
             'groupid' => $groupid,
         ];
+    }
+
+    /**
+     * The day of an end of the range, in the time zone of the person, the way the date fields write it.
+     *
+     * @param int|null $timestamp The moment, or null when that end is open.
+     * @return string The day, or empty.
+     */
+    private static function as_day(?int $timestamp): string {
+        return $timestamp === null ? '' : userdate($timestamp, '%Y-%m-%d', 99, false, false);
     }
 
     /**

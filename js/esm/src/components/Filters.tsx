@@ -17,7 +17,7 @@ import {useEffect, useId, useLayoutEffect, useRef, useState} from 'react';
 import type {ReactNode} from 'react';
 import {Icon, Menu} from './ui';
 import {useDebounced} from '../hooks/useDebounced';
-import {datePresets} from '../lib/filters';
+import {datePresets, todayIn} from '../lib/filters';
 import {searchOptions, type PickerType, type Scope} from '../services/api';
 import type {Option, StatusCount, StatusOption, Text} from '../types';
 
@@ -191,14 +191,20 @@ export const orderedDays = (from: string, to: string, changed: 'from' | 'to'): [
 /**
  * The grading date: a period among the usual ones, or the two days that bound it.
  *
- * @param props The period chosen and what to do when it changes.
+ * @param props The period chosen, the time zone of the person and what to do when the period changes.
  * @returns The menu.
  */
-export function DateMenu({from, to, text, onChange}: {from: string; to: string; text: Text; onChange: (from: string, to: string) => void}) {
+export function DateMenu({from, to, timezone, text, onChange}: {
+    from: string;
+    to: string;
+    timezone: string;
+    text: Text;
+    onChange: (from: string, to: string) => void;
+}) {
     const fromId = useId();
     const toId = useId();
     const label = text('filter_grading_date');
-    const presets = datePresets(new Date());
+    const presets = datePresets(todayIn(timezone));
     const preset = presets.find((item) => item.from === from && item.to === to);
     let button = label;
     if (preset) {

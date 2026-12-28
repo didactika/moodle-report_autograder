@@ -74,6 +74,8 @@ export interface ReportProps {
     forumgrade: ForumGrade | null;
     pagesizes: number[];
     gradersurl: string;
+    /** Name of the time zone of the person, which the days of the filters are counted in. */
+    timezone: string;
     strings: Record<string, string>;
 }
 

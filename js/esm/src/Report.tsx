@@ -166,6 +166,7 @@ export default function Report(props: ReportProps) {
                         <DateMenu
                             from={filters.datefrom}
                             to={filters.dateto}
+                            timezone={props.timezone}
                             text={text}
                             onChange={(datefrom, dateto) => change({datefrom, dateto})}
                         />
