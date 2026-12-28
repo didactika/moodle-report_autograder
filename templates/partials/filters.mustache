@@ -29,6 +29,7 @@
     * shows_activity_filter / selected_activity - The activity picker, above it
     * shows_group_filter / groups - The group menu, where groups are in play
     * offers_all_groups - Whether the group menu may be left on all of them
+    * timezone - Time zone of the viewer, which the days of the date filter are counted in
 
     Example context (json):
     {
@@ -41,10 +42,12 @@
         "scope_courseid": 2,
         "shows_group_filter": true,
         "offers_all_groups": true,
+        "timezone": "Europe/Madrid",
         "groups": [{"id": 4, "name": "Group A", "selected": false}]
     }
 }}
 <form method="get" action="{{filter_action_url}}" id="autograder-filter-form" class="d-flex align-items-center justify-content-between gap-3 px-3 py-2 border-bottom" data-region="filters"
+    data-timezone="{{timezone}}"
     data-label-status="{{#str}}filter_status, report_autograder{{/str}}"
     data-label-course="{{#str}}filter_course, report_autograder{{/str}}"
     data-label-activity="{{#str}}filter_activity, report_autograder{{/str}}"

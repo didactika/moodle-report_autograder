@@ -48,12 +48,39 @@ const iso = (date) => {
 };
 
 /**
- * The ranges that the presets of the date stand for.
+ * The day it is now in a time zone. A zone that the browser does not know is read as the zone of the browser.
  *
+ * @param {string} timezone Name of the time zone, such as Europe/Madrid.
+ * @param {Date} date The moment, now when not given.
+ * @returns {string} Year, month and day.
+ */
+export const dayIn = (timezone, date = new Date()) => {
+    const options = {year: 'numeric', month: '2-digit', day: '2-digit'};
+    let format;
+
+    try {
+        format = new Intl.DateTimeFormat('en-CA', {...options, timeZone: timezone});
+    } catch (error) {
+        if (!(error instanceof RangeError)) {
+            throw error;
+        }
+        format = new Intl.DateTimeFormat('en-CA', options);
+    }
+
+    const parts = Object.fromEntries(format.formatToParts(date).map((part) => [part.type, part.value]));
+
+    return `${parts.year}-${parts.month}-${parts.day}`;
+};
+
+/**
+ * The ranges that the presets of the date stand for, counted from today in the time zone of the viewer.
+ *
+ * @param {string} timezone Name of the time zone.
  * @returns {Object} The first and the last day of each preset.
  */
-const presets = () => {
-    const today = new Date();
+const presets = (timezone) => {
+    const [year, month, day] = dayIn(timezone).split('-').map(Number);
+    const today = new Date(year, month - 1, day);
     const back = (days) => new Date(today.getFullYear(), today.getMonth(), today.getDate() - days);
 
     return {
@@ -135,7 +162,7 @@ export const paint = () => {
 
     const from = $('#grading_date_from').val();
     const to = $('#grading_date_to').val();
-    const preset = Object.entries(presets()).find(([, range]) => range[0] === from && range[1] === to);
+    const preset = Object.entries(presets(form.data('timezone'))).find(([, range]) => range[0] === from && range[1] === to);
 
     set('date', dateLabel(form, from, to, preset), Boolean(from || to));
     menu('date').find('[data-preset]').each(function() {
@@ -420,7 +447,7 @@ export const init = (onChange, onClear) => {
     });
 
     menu('date').on('click', '[data-preset]', function() {
-        const [from, to] = presets()[this.getAttribute('data-preset')];
+        const [from, to] = presets(form.data('timezone'))[this.getAttribute('data-preset')];
 
         $('#grading_date_from').val(from);
         $('#grading_date_to').val(to);

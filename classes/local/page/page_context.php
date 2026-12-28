@@ -64,6 +64,7 @@ final class page_context {
             'filter_action_url' => $scope->url()->out(false),
             'statuses' => $statuses,
             'filters' => self::chosen_values($filters),
+            'timezone' => \core_date::get_user_timezone(),
             'selected_course' => self::chosen_course($filters),
             'selected_activity' => self::chosen_activity($filters),
             'shows_activity_filter' => $scope->level() !== scope::LEVEL_ACTIVITY,
@@ -154,7 +155,7 @@ final class page_context {
      * @return string Empty when that end is open.
      */
     private static function as_date(?int $timestamp): string {
-        return $timestamp === null ? '' : date('Y-m-d', $timestamp);
+        return $timestamp === null ? '' : userdate($timestamp, '%Y-%m-%d', 99, false, false);
     }
 
     /**
