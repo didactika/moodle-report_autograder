@@ -1,0 +1,23 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
+
+participant "Moodle" as A
+participant "report_autograder_import_tours()" as fn
+participant "import_tours" as task
+participant "tool_usertours" as tours
+
+A -> fn : install or update
+alt A3 no user tours
+  fn --> A : 0
+else A2 not installed yet
+  fn -> task : queue
+else A1 already there
+  fn --> A : 0
+else
+  fn -> tours : import_tour_from_json()
+end
+
+@enduml

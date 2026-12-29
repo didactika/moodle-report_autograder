@@ -1,0 +1,23 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 25
+skinparam ranksep 90
+left to right direction
+
+package "Guided tour" {
+  rectangle "Boundary" <<viewLayer>> {
+    boundary System
+  }
+  rectangle "Control" <<controlLayer>> {
+    control GuidedTourController
+  }
+}
+
+System --> GuidedTourController
+
+legend
+  Not drawn: the entities
+end legend
+
+@enduml

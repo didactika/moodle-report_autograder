@@ -2,24 +2,29 @@
 !theme plain
 skinparam linetype polyline
 hide empty description
+skinparam nodesep 90
+skinparam ranksep 45
+top to bottom direction
 
 state "narrowReport" as narrowReport {
-  state " " as Showing
-  state " " as Searching
-  state " " as Narrowed
-
-  [*] --> Showing : Reader opens a report
-  Showing --> Searching : Reader types in an activity or course picker
-  Searching --> Showing : System lists the options the reader may see
-  Showing --> Narrowed : Reader chooses a value in the menu of a filter
-  Narrowed --> Showing : System shows the rows, the total and the counts
-  Narrowed --> Showing : Reader lifts a filter or clears every filter
-  Showing --> [*] : Reader leaves the report
-
-  note on link
-    Reader: narrows the report
-    System: counts and lists inside the filters
-  end note
+  state "Rows shown" as Shown
+  state "Choosing a value" as Choosing
+  state "Period put right" as Fixed
+  state "Asking for the first page" as Asking
+  state some <<choice>>
+  state "Rows narrowed" as Narrowed
+  state "No student matches" as None
+  [*] -down[bold]-> Shown : Teacher or administrator
+  Shown -down[bold]-> Choosing : uses a filter
+  Choosing -left[dashed]-> Choosing : searches a course or activity A1
+  Choosing -down[bold]-> Asking : chooses
+  Choosing -down[dashed]-> Fixed : [days reversed] A2
+  Fixed -down-> Asking
+  Asking -down[bold]-> some
+  some -down[bold]-> Narrowed : [students]
+  some -down[dashed]-> None : [none] A3
+  Narrowed -down[bold]-> [*] : clears the filters
+  None -down-> [*] : clears the filters
 }
 
 @enduml

@@ -1,0 +1,21 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+top to bottom direction
+
+node "Navegador" as browser {
+  component "Informe" as front
+}
+node "Servidor web con PHP" as server {
+  component "Moodle 4.0 - 5.2" as moodle
+  component "report_autograder" as plugin
+  component "local_autograder" as auto
+}
+database "Base de datos de Moodle" as db
+
+browser -down-> server : HTTPS
+moodle -right-> plugin : carga
+plugin -right-> auto : consulta
+server -down-> db : lee
+
+@enduml

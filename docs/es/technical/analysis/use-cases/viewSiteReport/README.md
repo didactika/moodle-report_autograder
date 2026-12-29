@@ -19,16 +19,21 @@ Requisitos: [README](../../../requirements/use-cases/viewSiteReport/README.md)
 
 | Clase | Estereotipo | Responsabilidad |
 | --- | --- | --- |
-| Página del informe | frontera | Dibuja los filtros y la tabla. |
-| Ámbito | control | Indica el nivel del sitio y su capacidad. |
-| Filtros | control | Se niega a ejecutar sin un filtro. |
-| Consulta del informe | control | Lee las filas de una página. |
-| Decisión | entidad | Lo que almacenó Autograder. |
+| ViewSiteReportView | frontera | La página que usa el actor. |
+| ScopeController | control | Conoce el nivel del informe y pide su capacidad. |
+| FilterController | control | Lee los filtros y busca sus opciones. |
+| ReportRowController | control | Lee una página de filas y prepara lo que muestra cada una. |
+| Capacidad de lectura | entidad | El permiso para leer un nivel del informe, o para ver los fallos. |
+| Filtro del informe | entidad | Algo que acota las filas: un nombre, un periodo, estados, un curso, una actividad o un grupo. |
+| Fila del informe | entidad | Un estudiante en una actividad con Autograder activado, tal como lo ve el lector. |
+
+## Flujos alternativos
+
+| ID | Clases y mensajes que lo atienden |
+| --- | --- |
+| A1 | `needsCourse` devuelve verdadero. |
+| A2 | `listRows` con la actividad. |
 
 ## Colaboración
 
 ![Colaboración](./collaboration.svg)
-
-## Notas
-
-La barra de filtros ofrece los selectores de curso y de actividad mediante `report_autograder_search_filter_options`.

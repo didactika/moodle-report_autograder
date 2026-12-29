@@ -1,14 +1,13 @@
 @startsalt
-{
-  {* Assignment | Settings | Submissions | Autograder report }
-  ==
-  Reflection on a learning story
-  --
-  { "Search..." | ^All groups^ | ^Status^ | ^Grading date^ }
+{+
+  <b>Grading report</b>
+  {[Status] | [Grading date] | [All groups]}
   {#
-    Name | Groups | Status | Grading date | Grade | Graded as
-    Hugo Castro | Group A | Autograded | 12/11/26 | 8 | Maria Ortega
-    Lucia Fernandez | Group A | Graded by a teacher | 12/11/26 | 9 | Maria Ortega
+    Student | Status | Grading date | Grade | Graded as | .
+    Student one | Pending | 12 March, 10:00 | 8 Provisional | Would grade as Teacher one | [i]
+    Student two | Autograded | 10 March, 09:30 | 8 | Teacher one | [i]
+    Student three | Not submitted | - | - | - | .
   }
+  1 to 3 of 3
 }
 @endsalt

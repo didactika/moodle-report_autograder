@@ -1,0 +1,36 @@
+---
+title: Read the report of an activity
+summary: Find a student, see the details of their grade and go to grade them.
+order: 10
+---
+
+This page is for teachers. You need `report/autograder:view` in the activity, which editing teachers have by default, and Autograder on in it.
+
+<Steps>
+1. Open the activity and select **Autograder report** in its menu.
+2. Type a name in **Search**, or open **Status** and tick the statuses you want to see. Each one says how many students it has.
+3. Select the round button at the end of a row to see its details.
+</Steps>
+
+<Screenshot src="asset:rp-filters.webp" alt="The report with the Status menu open, which shows how many students are in each status" caption="The Status menu, with the number of students of each status." url="/report/autograder/index.php" width={1440} height={900} />
+
+[Statuses, dates and graders](page:concepts/statuses-and-dates) says what each column means.
+
+## The filters
+
+| Filter | What it does |
+|---|---|
+| **Search** | Finds students by name as you type |
+| **Status** | Shows only the ticked statuses |
+| **All groups** | Shows one group. It appears when the activity uses groups |
+| **Grading date** | Shows a period: today, the last 7 days, this month, the last 30 days, or the days you choose |
+
+A filter in use is highlighted and has a cross to remove it. **Clear every filter**, at the end of the row, removes them all. On a narrow screen, the menus are inside **Filters**.
+
+## Order and pages
+
+Select the heading of the name or of the date to sort by it, and again to reverse the order. **Results per page**, under the table, shows more rows at once.
+
+## Grade a student from the report
+
+In an assignment, or in a forum with whole forum grading, each row has **Grade user** if you can grade. It opens the grading screen of the activity on that student. The grade you give there takes the place of the one of Autograder.

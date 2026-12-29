@@ -19,14 +19,18 @@ Requirements: [README](../../../requirements/use-cases/gradeFromReport/README.md
 
 | Class | Stereotype | Responsibility |
 | --- | --- | --- |
-| Report row | boundary | Offers the action to grade. |
-| Grader screen | control | Decides which grading screen the activity has. |
-| Activity grader | boundary | The screen of the assignment or of the forum. |
+| GradeFromReportView | boundary | The page that the actor uses. |
+| GradeFromReportController | control | Knows how to open the grading screen of each type of activity. |
+| Scope | entity | What the report covers: an activity, a course or the site. |
+| ReportRow | entity | One student in one activity with Autograder on, as the reader sees it. |
+
+## Alternative flows
+
+| ID | Classes and messages that handle it |
+| --- | --- |
+| A1 | `openGrading` for the forum. |
+| A2 | `canGrade` returns false. |
 
 ## Collaboration
 
 ![Collaboration](./collaboration.svg)
-
-## Notes
-
-Whatever the activity does when a teacher grades, such as notifying the student, still happens, because the grade is given in its own screen.

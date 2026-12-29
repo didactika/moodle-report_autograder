@@ -2,24 +2,27 @@
 !theme plain
 skinparam linetype polyline
 hide empty description
+skinparam nodesep 70
+top to bottom direction
 
-[*] --> NotSubmitted : the student has not done the activity
-NotSubmitted --> Pending : the student did it
-[*] --> Pending : decision planned
-Pending --> Autograded : Autograder gave the grade
-Pending --> GradedByTeacher : a teacher graded first
-Pending --> Failed : the grading failed
-Pending --> NotAutograded : the grading was cancelled
-Failed --> NotAutograded : the reader cannot see failures
-Autograded --> [*]
-GradedByTeacher --> [*]
-Failed --> [*]
-NotAutograded --> [*]
+state "Sin entregar" as NotSubmitted
+state "Pendiente" as Pending
+state "Autocalificado" as Autograded
+state "Calificado por un docente" as GradedByTeacher
+state "Con error" as Failed
+state "No autocalificado" as NotAutograded
 
-note right of Failed
-  The report only reads the status
-  that Autograder recorded; it never
-  changes it.
-end note
+[*] -down-> NotSubmitted
+NotSubmitted -down-> Pending : hace la actividad
+Pending -down-> Autograded : llega la fecha
+Pending -left-> GradedByTeacher : califica un docente
+Pending -down-> Failed : no se puede calificar
+Pending -right-> NotAutograded : se cancela
+
+legend
+  Autograder mueve la decisión; el informe la muestra.
+  Sin la capacidad de ver los fallos, una fila con error
+  se lee como no autocalificada.
+end legend
 
 @enduml

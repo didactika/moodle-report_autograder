@@ -19,14 +19,18 @@ Requisitos: [README](../../../requirements/use-cases/gradeFromReport/README.md)
 
 | Clase | Estereotipo | Responsabilidad |
 | --- | --- | --- |
-| Fila del informe | frontera | Ofrece la acción de calificar. |
-| Pantalla de calificación | control | Decide qué pantalla de calificación tiene la actividad. |
-| Calificador de la actividad | frontera | La pantalla de la tarea o del foro. |
+| GradeFromReportView | frontera | La página que usa el actor. |
+| GradeFromReportController | control | Sabe cómo abrir la pantalla de calificación de cada tipo de actividad. |
+| Nivel del informe | entidad | Lo que abarca el informe: una actividad, un curso o el sitio. |
+| Fila del informe | entidad | Un estudiante en una actividad con Autograder activado, tal como lo ve el lector. |
+
+## Flujos alternativos
+
+| ID | Clases y mensajes que lo atienden |
+| --- | --- |
+| A1 | `openGrading` para el foro. |
+| A2 | `canGrade` devuelve falso. |
 
 ## Colaboración
 
 ![Colaboración](./collaboration.svg)
-
-## Notas
-
-Todo lo que la actividad hace cuando un docente califica, como avisar al estudiante, sigue ocurriendo, porque la calificación se da en su propia pantalla.

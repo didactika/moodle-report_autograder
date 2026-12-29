@@ -1,12 +1,10 @@
 @startsalt
-{
-  {* Autograder report | Assignment }
-  ==
-  Autograder report
-  --
+{+
+  <b>Grading report</b>
   {#
-    Student | Status | Grade | Graded as | Action
-    Hugo Castro | Autograded | 8 | Maria Ortega | [Grade]
+    Student | Status | Grade | .
+    Student one | Pending | 8 | [Grade user]
+    Student two | Autograded | 8 | [Grade user]
   }
 }
 @endsalt

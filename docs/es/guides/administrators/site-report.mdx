@@ -1,0 +1,24 @@
+---
+title: Revisar la calificación del sitio
+summary: Lee el informe de cualquier curso o actividad desde la administración del sitio.
+order: 10
+---
+
+Esta página es para administradores. Necesitas `report/autograder:viewsite`, que los gestores tienen por defecto.
+
+<Steps>
+1. Ve a **Administración del sitio > Informes > Informe de Autograder > Informe de calificación**.
+2. Abre **Curso** o **Actividad**, escribe parte del nombre y elígelo.
+3. Usa los demás filtros como en [el informe de una actividad](page:guides/teachers/activity-report).
+</Steps>
+
+<Screenshot src="asset:rp-site.webp" alt="El informe del sitio antes de elegir un curso o una actividad, sin filas" caption="El informe del sitio espera un curso o una actividad." url="/report/autograder/index.php" width={1440} height={900} />
+
+La tabla muestra el curso y la actividad de cada fila. Hasta que eliges uno de los dos no hay filas, aunque uses otros filtros: el informe nunca lee todo el sitio a la vez.
+
+## Qué buscar
+
+| Para encontrar | Elige |
+|---|---|
+| Calificaciones que ya deberían estar puestas | **Pendiente** en **Estado**, y una **Fecha de calificación** pasada. Si hay alguna, comprueba el cron |
+| Calificaciones que no se pudieron dar | **Con error** en **Estado**, y los detalles de cada fila |

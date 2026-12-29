@@ -19,17 +19,24 @@ Requisitos: [README](../../../requirements/use-cases/viewReport/README.md)
 
 | Clase | Estereotipo | Responsabilidad |
 | --- | --- | --- |
-| Página del informe | frontera | Dibuja la tabla, los filtros y las páginas. |
-| Ámbito | control | Indica el nivel, el contexto y la capacidad. |
-| Acceso por grupos | control | Limita las filas a los grupos del lector. |
-| Consulta del informe | control | Lee las filas de una página. |
-| Formateador de filas | control | Construye estado, fecha, calificación y calificador. |
-| Decisión | entidad | Lo que almacenó Autograder. |
+| ViewReportView | frontera | La página que usa el actor. |
+| ScopeController | control | Conoce el nivel del informe y pide su capacidad. |
+| ReportRowController | control | Lee una página de filas y prepara lo que muestra cada una. |
+| Capacidad de lectura | entidad | El permiso para leer un nivel del informe, o para ver los fallos. |
+| Grupos visibles | entidad | Los grupos cuyos estudiantes puede ver el lector en una actividad. |
+| Fila del informe | entidad | Un estudiante en una actividad con Autograder activado, tal como lo ve el lector. |
+| Estado de la fila | entidad | Lo que dice la fila del estudiante: pendiente, autocalificado, calificado por un docente, con error, no autocalificado o sin entregar. |
+| Calificador posible | entidad | Un docente que podría firmar las calificaciones de un curso, o el calificador de reserva del sitio. |
+
+## Flujos alternativos
+
+| ID | Clases y mensajes que lo atienden |
+| --- | --- |
+| A1 | `checkAccess` lanza un error. |
+| A2 | `findVisible` no devuelve ningún grupo. |
+| A3 | `findFor` no devuelve a nadie. |
+| A4 | `translateDecision` oculta el fallo. |
 
 ## Colaboración
 
 ![Colaboración](./collaboration.svg)
-
-## Notas
-
-El informe solo lee. Sus tres funciones de servicio web son de tipo lectura y vuelven a comprobar la capacidad.

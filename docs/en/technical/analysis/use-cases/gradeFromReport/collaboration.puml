@@ -1,16 +1,29 @@
 @startuml
 !theme plain
-hide empty members
 skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
 top to bottom direction
 
-class "Teacher" as user <<actor>>
-class "Report row" as row <<boundary>>
-class "Grader screen" as ui <<control>>
-class "Activity grader" as grader <<boundary>>
+actor "Teacher" as actor1
 
-user --> row : 1: chooses to grade a student
-row --> ui : 2: can_use_assign_grader(cm)
-ui --> grader : 3: opens it for the student
+package "Graders" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary "GradeFromReportView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "GradeFromReportController" as GradeFromReportController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity "Scope" as Scope
+    entity "ReportRow" as ReportRow
+  }
+}
+
+actor1 -down-> view : 1: grades a student
+view -down-> GradeFromReportController : 2: canGrade(activity) : boolean
+GradeFromReportController -down-> Scope : 3: readActivity()
+view -down-> GradeFromReportController : 4: openGrading(row)
+GradeFromReportController -down-> ReportRow : 5: readStudent()
 
 @enduml

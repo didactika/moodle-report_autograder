@@ -1,20 +1,32 @@
 @startuml
 !theme plain
-hide empty members
 skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
 top to bottom direction
 
-class "Teacher" as user <<actor>>
-class "Toolbar" as toolbar <<boundary>>
-class "Option search" as search <<control>>
-class "Report query" as query <<control>>
-class "Filter" as filter <<entity>>
-class "Status" as status <<entity>>
+actor "Docente / Administrador" as actor1
 
-user --> toolbar : 1: types or chooses a value in a filter menu
-toolbar --> search : 2: search_filter_options(type, query)
-toolbar --> filter : 3: sends the filters
-toolbar --> query : 4: rows, count and status_counts
-query --> status : 5: counts each status inside the other filters
+package "Lectura del informe" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary "NarrowReportView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "FilterController" as FilterController
+    control "ReportRowController" as ReportRowController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity "Nivel del informe" as Scope
+    entity "Fila del informe" as ReportRow
+    entity "Estado de la fila" as Status
+  }
+}
+
+actor1 -down-> view : 1: filtros
+view -down-> FilterController : 2: searchOptions(text) : options
+FilterController -down-> Scope : 3: findReadable(text)
+view -down-> ReportRowController : 4: listRows(filters, page) : rows
+ReportRowController -down-> ReportRow : 5: findPage(filters, page)
+ReportRowController -down-> Status : 6: countStudents(filters)
 
 @enduml

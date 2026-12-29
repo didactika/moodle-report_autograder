@@ -19,16 +19,20 @@ Diseño: [README](../../../design/use-cases/narrowReport/README.md)
 
 | Elemento | Tipo | Ubicación | Verificado |
 | --- | --- | --- | --- |
-| `filters` | clase | `classes/local/query/filters.php` | sí |
-| `report_query` | clase | `classes/local/query/report_query.php` | sí |
-| `search_filter_options` | servicio web | `classes/external/search_filter_options.php` | sí |
-| Menús de filtro y el botón que los quita | módulo AMD | `amd/src/ui/toolbar.js`, `templates/partials/filters.mustache` | sí |
-| Paginador | módulo AMD | `amd/src/ui/pagination.js`, `templates/pagination.mustache` | sí |
-| Campo de búsqueda que se vacía y selectores dibujados como menús | Módulos AMD | `amd/src/ui/search_clear.js`, `amd/src/ui/select_menu.js` | sí |
+| `report_autograder/ui/toolbar` | script | `amd/src/ui/toolbar.js:385` | sí |
+| `filters::from_request` | método | `classes/local/query/filters.php:63` | sí |
+| `search_filter_options::execute` | servicio web | `classes/external/search_filter_options.php:113` | sí |
+| `report_query::apply_filters` | método | `classes/local/query/report_query.php:501` | sí |
+| `report_query::status_counts` | método | `classes/local/query/report_query.php:77` | sí |
 
 ## Pruebas
 
-| Prueba | Cubre | Ubicación |
-| --- | --- | --- |
-| Los recuentos de los estados, dentro de los filtros | flujo principal, RN-008 | `tests/external/get_report_test.php` |
-| Las opciones de los selectores | flujo principal | `tests/external/search_filter_options_test.php` |
+| Prueba | Cubre | Ubicación | Resultado |
+| --- | --- | --- | --- |
+| El servicio respeta los filtros | flujo principal | `tests/external/get_report_test.php:118` | pasa |
+| La búsqueda de actividades encuentra un nombre | A1 | `tests/page_test.php:193` | pasa |
+| La búsqueda de todos los cursos es solo para el informe del sitio | A1 | `tests/external/search_filter_options_test.php:36` | pasa |
+| El filtro de estado sigue lo que ve el lector | RN-003 | `tests/local/report_query_test.php:327` | pasa |
+| Los días son los de la zona horaria del lector | RN-010 | `tests/local/report_query_test.php:424` | pasa |
+| Elegir un grupo acota la tabla | RN-004 | `tests/local/group_access_test.php:223` | pasa |
+| Sin prueba automática | A2, A3 |  | sin ejecutar |

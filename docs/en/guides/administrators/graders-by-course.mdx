@@ -1,0 +1,32 @@
+---
+title: Check who could grade
+summary: Find the courses where nobody could sign the grades before any of them fails.
+order: 20
+---
+
+This page is for administrators. You need `report/autograder:viewsite` and, in the course you open, `report/autograder:viewcourse`.
+
+<Steps>
+1. Go to **Site administration > Reports > Autograder report > Graders by course**.
+2. Look at the state of each course, or type its name in **Search courses**.
+3. Select **Who grades each student** at the end of the row to open the course.
+4. In **Show**, choose **Nobody would grade them** to see only the students who have nobody.
+</Steps>
+
+<Screenshot src="asset:rp-graders.webp" alt="The Graders by course page, with the courses that use Autograder, who could grade in each and its state" caption="The courses with Autograder on." url="/report/autograder/graders.php" width={1440} height={900} />
+
+## The state of a course
+
+| State | Meaning | What to do |
+|---|---|---|
+| **Ready** | A teacher of the course can sign | Nothing |
+| **Fallback grader only** | No teacher can, so the fallback grader of the site signs | Enrol a teacher with a role that can grade, if you want one to sign |
+| **Nobody can grade** | Every grade of the course would fail | Enrol a teacher, or set a fallback grader in the settings of Autograder |
+
+## One course
+
+<Screenshot src="asset:rp-graders-course.webp" alt="The page of a course, with the teachers who could grade and the one who would sign for each student" caption="The teachers of a course and who would sign for each student." url="/report/autograder/graders.php" width={1440} height={900} />
+
+**Who could grade here** lists the teachers, with the fallback grader marked. Below, each student has the one who would sign.
+
+The page looks at the course as a whole. [The report of an activity](page:guides/teachers/activity-report) also takes in the permissions and the groups of that activity, so it can show another teacher.

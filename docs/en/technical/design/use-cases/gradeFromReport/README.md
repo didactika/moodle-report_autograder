@@ -19,9 +19,9 @@ Analysis: [README](../../../analysis/use-cases/gradeFromReport/README.md)
 
 | Design element | Kind | Code target |
 | --- | --- | --- |
-| `grader_ui::can_use_assign_grader` | service | `classes/local/page/grader_ui.php:94` |
-| `grader_ui::get_forum_grade_context` | service | `classes/local/page/grader_ui.php:52` |
-| `row_formatter::add_grading_action` | service | `classes/local/format/row_formatter.php` |
+| `row_formatter::add_grading_action` | method | `classes/local/format/row_formatter.php:250` |
+| `grader_ui::can_use_assign_grader` | method | `classes/local/page/grader_ui.php:94` |
+| `grader_ui::get_forum_grade_context` | method | `classes/local/page/grader_ui.php:52` |
 
 ## Sequence
 
@@ -31,10 +31,11 @@ Analysis: [README](../../../analysis/use-cases/gradeFromReport/README.md)
 
 | Operation | Input | Output | Errors |
 | --- | --- | --- | --- |
-| `get_report` row | the activity and the student | `grade_user_url` or `show_forum_grader` | none |
+| `grader_ui::can_use_assign_grader(cm_info)` | the activity | boolean | none |
+| `grader_ui::get_forum_grade_context(stdClass, cm_info, stdClass)` | course, activity, teacher | the data that the forum needs, or nothing | none |
 
 ## Data touched
 
 | Table or entity | Operation |
 | --- | --- |
-| No table | none: it only hands over |
+| `course_modules`, `forum` | read |

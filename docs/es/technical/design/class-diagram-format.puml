@@ -1,0 +1,35 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam nodesep 30
+skinparam ranksep 50
+top to bottom direction
+
+class row_formatter {
+  {static} format_all()
+}
+class status {
+  {static} from_decision()
+  {static} filterable()
+}
+class provisional_grade {
+  {static} for_row()
+}
+class grader_ui {
+  {static} can_use_assign_grader()
+  {static} get_forum_grade_context()
+}
+class group_names {
+  {static} for_rows()
+}
+class "grader_picker (Autograder)" as grader_picker
+
+row_formatter -down-> status
+row_formatter -down-> provisional_grade
+row_formatter -down-> grader_ui
+row_formatter -left-> group_names
+row_formatter -right-> grader_picker
+
+@enduml

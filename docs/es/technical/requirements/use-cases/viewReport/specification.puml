@@ -2,22 +2,30 @@
 !theme plain
 skinparam linetype polyline
 hide empty description
+skinparam nodesep 90
+skinparam ranksep 45
+top to bottom direction
 
 state "viewReport" as viewReport {
-  state " " as Menu
-  state " " as Table
-  state " " as Narrowed
-
-  [*] --> Menu : Teacher opens the report from the activity or from the course
-  Menu --> Table : System checks the capability and reads the first page
-  Table --> Narrowed : Teacher searches, filters or sorts
-  Narrowed --> Table : Teacher clears the filters
-  Table --> [*] : Teacher leaves the report
-
-  note on link
-    Teacher: searches and filters
-    System: reads only the groups the teacher can see
-  end note
+  state allowed <<choice>>
+  state "Leyendo las filas" as Reading
+  state some <<choice>>
+  state "Sin estudiantes" as Empty
+  state "Filas a la vista" as Shown
+  state "Detalles abiertos" as Details
+  state "Detalles con un problema" as Problem
+  [*] -down[bold]-> allowed : Docente: abre el informe
+  allowed -right[dashed]-> [*] : error: [sin capacidad] A1
+  allowed -down[bold]-> Reading : [permitido]
+  Reading -down[bold]-> some
+  some -down[dashed]-> Empty : [en ningún grupo] A2
+  some -down[bold]-> Shown : [estudiantes]
+  Shown -left[dashed]-> Shown : fallos ocultos A4
+  Shown -down[bold]-> Details : abre una fila
+  Shown -down[dashed]-> Problem : [nadie puede firmar] A3
+  Details -down[bold]-> [*]
+  Problem -down-> [*]
+  Empty -down-> [*]
 }
 
 @enduml

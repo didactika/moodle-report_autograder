@@ -1,22 +1,36 @@
 @startuml
 !theme plain
-hide empty members
 skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
 top to bottom direction
 
-class "Teacher" as user <<actor>>
-class "Report page" as screen <<boundary>>
-class "Scope" as scope <<control>>
-class "Group access" as groups <<control>>
-class "Report query" as query <<control>>
-class "Row formatter" as formatter <<control>>
-class "Decision" as decision <<entity>>
+actor "Teacher" as actor1
 
-user --> screen : 1: opens the report, sets filters
-screen --> scope : 2: which level, which capability
-screen --> groups : 3: which groups can this teacher see
-screen --> query : 4: the rows of the page
-query --> decision : 5: reads decisions and the gradebook
-query --> formatter : 6: status, date, grade and grader
+package "Reading the report" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary "ViewReportView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "ScopeController" as ScopeController
+    control "ReportRowController" as ReportRowController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity "Capability" as Capability
+    entity "GroupAccess" as GroupAccess
+    entity "ReportRow" as ReportRow
+    entity "Status" as Status
+    entity "GraderCandidate" as GraderCandidate
+  }
+}
+
+actor1 -down-> view : 1: opens the report
+view -down-> ScopeController : 2: checkAccess(activity, course)
+ScopeController -down-> Capability : 3: isAllowed(level)
+view -down-> ReportRowController : 4: listRows(scope, page) : rows
+ReportRowController -down-> GroupAccess : 5: findVisible(scope)
+ReportRowController -down-> ReportRow : 6: findPage(scope, page)
+ReportRowController -down-> Status : 7: translateDecision(decision)
+ReportRowController -down-> GraderCandidate : 8: findFor(student)
 
 @enduml

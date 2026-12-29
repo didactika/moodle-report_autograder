@@ -3,65 +3,69 @@ id: UC-005
 name: gradeFromReport
 title: Grade a student from the report
 actor: Teacher
-package: Reading
-requirement: RF-006
-includes: 
-extends: 
+package: Graders
 status: draft
 origin: code
 sourceOfTruth: code
+requirement: RF-005
+includes:
+extends:
+entryPoints:
+interface: screens
 ---
 
 # UC-005 Grade a student from the report
 
 | Overview | Requirements | Analysis | Design | Implementation | Tests |
 | --- | --- | --- | --- | --- | --- |
-| [Use cases](../../use-case-overview.svg) | **Requirements** | [Analysis](../../../analysis/use-cases/gradeFromReport/README.md) | [Design](../../../design/use-cases/gradeFromReport/README.md) | [Implementation](../../../implementation/use-cases/gradeFromReport/README.md) | [Tests](../../../implementation/use-cases/gradeFromReport/README.md#tests) |
+| [Use cases](../../../requirements/use-case-overview.svg) | **Requirements** | [Analysis](../../../analysis/use-cases/gradeFromReport/README.md) | [Design](../../../design/use-cases/gradeFromReport/README.md) | [Implementation](../../../implementation/use-cases/gradeFromReport/README.md) | [Tests](../../../implementation/use-cases/gradeFromReport/README.md#tests) |
 
 ## Use-case information
 
 | Field | Value |
 | --- | --- |
 | Actor | Teacher |
-| Package | Reading |
-| Goal | Go from a row of the report to the grading screen that the activity already has for that student. |
+| Package | Graders |
+| Goal | Reach the grading screen of a student without looking for them again. |
 | Type | Primary, essential |
 | Level | User goal |
-| Requirement | RF-006 |
+| Requirement | RF-005 |
 | Domain entities | ReportRow, Scope |
 
 ## Context
 
-The report never grades. Where a teacher wants to grade a student they are looking at, the row sends them to the screen of the activity, so that everything the activity does around a grade still happens.
+Each row of the report of an assignment or a forum has **Grade user**. The grade is given in the screen of the activity, not in the report.
+
+How it is done: [Read the report of an activity](page:guides/teachers/activity-report).
 
 ## Preconditions
 
-- The reader opened the report of one activity, which is an assignment or a forum.
+- The report of an activity is open.
 
 ## Postconditions
 
-- Success: the grading screen of the activity opens on that student.
-- Failure: the row offers no grading action.
+- Success: The grading screen of the activity opens on that student.
+- Failure: The row offers no grading.
 
 ## Main flow
 
 | Step | Actor | System |
 | --- | --- | --- |
-| 1 | Opens the report of an activity. | Gives each row the way to grade it that the type of the activity allows. |
-| 2 | Chooses to grade the student of a row. | For an assignment, goes to its grader by address; for a forum, opens the grader of the forum. |
+| 1 | Opens the report of an assignment. | Checks that the teacher can grade it and adds **Grade user** to each row. |
+| 2 | Selects **Grade user**. | Opens the grading screen of the assignment on that student. |
 
 ## Alternative flows
 
 | ID | Starts at step | Condition | Behaviour | Ends |
 | --- | --- | --- | --- | --- |
-| A1 | 1 | The report is the one of a course or of the site. | Offers no grading action: the screens are launched from the report of the activity. | End |
-| A2 | 1 | The activity is of another type. | Offers no grading action. | End |
+| A1 | 1 | It is the report of a forum with whole forum grading. | Opens the grading of the forum over the report. | Step 0 |
+| A2 | 1 | It is another type, another level, or the teacher cannot grade. | Leaves the rows without the action. | Step 0 |
 
 ## Business rules
 
 | ID | Rule |
 | --- | --- |
-| RN-006 | The report only reads: it never grades, cancels or changes a decision. |
+| RN-006 | The plugin only reads: it never grades, and never changes a decision. |
 
 ## Specification
 

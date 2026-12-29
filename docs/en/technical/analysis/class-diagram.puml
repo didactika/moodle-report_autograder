@@ -1,26 +1,42 @@
 @startuml
 !theme plain
-hide empty members
 skinparam linetype polyline
-top to bottom direction
+skinparam nodesep 25
+skinparam ranksep 90
+left to right direction
 
-class "Report page" as report <<boundary>>
-class "Graders page" as graders <<boundary>>
-class "Scope" as scope <<control>>
-class "Filters" as filters <<control>>
-class "Report query" as query <<control>>
-class "Group access" as groups <<control>>
-class "Row formatter" as formatter <<control>>
-class "Grader list" as list <<control>>
-class "Decision" as decision <<entity>>
+package "Autograder report" {
+  rectangle "Control" <<controlLayer>> {
+    control ReportRowController
+    control FilterController
+    control GraderCandidateController
+    control GradeFromReportController
+    control GuidedTourController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity "GroupAccess" as GroupAccess
+    entity "ReportRow" as ReportRow
+    entity "Status" as Status
+    entity "Filter" as Filter
+    entity "GraderCandidate" as GraderCandidate
+    entity "Scope" as Scope
+    entity "GuidedTour" as GuidedTour
+  }
+}
 
-report --> scope
-report --> filters
-report --> query
-report --> groups
-query --> decision
-query --> formatter
-graders --> list
-list --> decision
+ReportRowController --> GroupAccess
+ReportRowController --> ReportRow
+ReportRowController --> Status
+FilterController --> Filter
+GraderCandidateController --> GraderCandidate
+FilterController --> Scope
+GradeFromReportController --> Scope
+GradeFromReportController --> ReportRow
+GuidedTourController --> GuidedTour
+
+legend
+  Not drawn: the boundaries, in the diagram of each package,
+and the links of a single use case, in its collaboration
+end legend
 
 @enduml

@@ -1,13 +1,13 @@
 ---
 id: UC-003
 name: viewGraders
-title: See who would grade each course
+title: View who could grade each course
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-003 See who would grade each course — implementation
+# UC-003 View who could grade each course — implementation
 
 | Overview | Requirements | Analysis | Design | Implementation | Tests |
 | --- | --- | --- | --- | --- | --- |
@@ -19,12 +19,17 @@ Design: [README](../../../design/use-cases/viewGraders/README.md)
 
 | Element | Kind | Location | Verified |
 | --- | --- | --- | --- |
-| Page of the graders | page | `graders.php` | yes |
-| Graders screen | AMD module and template | `amd/src/ui/graders.js`, `templates/graders.mustache` | yes |
+| `graders.php` | page | `graders.php:109` | yes |
+| `report_autograder/graders` | template | `@templates/graders.mustache` | yes |
+| `grader_list::overview` | method | `classes/local/page/grader_list.php:251` | yes |
+| `grader_list::students_of` | method | `classes/local/page/grader_list.php:129` | yes |
 
 ## Tests
 
-| Test | Covers | Location |
-| --- | --- | --- |
-| The list of graders | main flow | `tests/local/grader_list_test.php` |
-| The grader a pending student would get | RN-005 | `tests/local/prospective_grader_test.php` |
+| Test | Covers | Location | Result |
+| --- | --- | --- | --- |
+| Only current enrolments count | main flow | `tests/local/grader_list_test.php:34` | passing |
+| The list honours the roles chosen by hand | main flow | `tests/local/grader_list_test.php:68` | passing |
+| The list of students says the range it shows | main flow, step 2 | `tests/local/grader_list_test.php:125` | passing |
+| A page size that is not offered becomes the default | RN-009 | `tests/local/grader_list_test.php:165` | passing |
+| No automated test | A1, A2, A3 |  | not run |

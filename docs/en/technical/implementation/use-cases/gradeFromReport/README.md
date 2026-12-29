@@ -19,12 +19,12 @@ Design: [README](../../../design/use-cases/gradeFromReport/README.md)
 
 | Element | Kind | Location | Verified |
 | --- | --- | --- | --- |
-| `grader_ui` | class | `classes/local/page/grader_ui.php` | yes |
-| `row_formatter` | class | `classes/local/format/row_formatter.php` | yes |
-| Row template | file | `templates/table/_row.mustache` | yes |
+| `row_formatter::add_grading_action` | method | `classes/local/format/row_formatter.php:250` | yes |
+| `grader_ui::can_use_assign_grader` | method | `classes/local/page/grader_ui.php:94` | yes |
+| `grader_ui::get_forum_grade_context` | method | `classes/local/page/grader_ui.php:52` | yes |
 
 ## Tests
 
-| Test | Covers | Location |
-| --- | --- | --- |
-| The behat journey of the report | main flow | `tests/behat/report.feature` |
+| Test | Covers | Location | Result |
+| --- | --- | --- | --- |
+| No automated test | A1, A2 |  | not run |

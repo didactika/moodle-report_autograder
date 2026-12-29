@@ -9,17 +9,23 @@ sourceOfTruth: code
 
 | Elemento del modelo | Tipo | Ubicación en el código | Verificado |
 | --- | --- | --- | --- |
-| Scope | clase | `classes/local/query/scope.php:77` | sí |
-| Filters | clase | `classes/local/query/filters.php` | sí |
-| Filas del informe | método | `classes/local/query/report_query.php:106` | sí |
-| Estudiantes de cada estado | método | `classes/local/query/report_query.php:77` | sí |
-| Status | clase | `classes/local/format/status.php:64` | sí |
-| Calificación provisional | método | `classes/local/format/provisional_grade.php:46` | sí |
-| Acceso por grupos | método | `classes/local/groups/group_access.php:100` | sí |
-| Calificadores de un curso | método | `classes/local/page/grader_list.php:66` | sí |
-| Página del informe | archivo | `index.php` | sí |
-| Página de calificadores | archivo | `graders.php` | sí |
-| Servicios web | archivos | `classes/external/get_report.php`, `classes/external/search_filter_options.php`, `db/services.php` | sí |
-| Pantallas | carpetas | `amd/src/ui/`, `templates/` | sí |
-| Capacidades del plugin | archivo | `db/access.php` | sí |
-| Privacidad | clase | `classes/privacy/provider.php` | sí |
+| Fila del informe | entidad | `classes/local/format/row_formatter.php:35` | sí |
+| Nivel del informe | entidad | `classes/local/query/scope.php:33` | sí |
+| Estado de la fila | entidad | `classes/local/format/status.php:36` | sí |
+| Filtro del informe | entidad | `classes/local/query/filters.php:34` | sí |
+| Grupos visibles | entidad | `classes/local/groups/group_access.php:50` | sí |
+| Calificador posible | entidad | `classes/local/page/grader_list.php:44` | sí |
+| Capacidad de lectura | entidad | `db/access.php:33` | sí |
+| Recorrido guiado | entidad | `lib.php:97` | sí |
+| ReportRowController | clase | `classes/local/format/row_formatter.php:35` | sí |
+| ScopeController | clase | `classes/local/query/scope.php:33` | sí |
+| FilterController | clase | `classes/local/query/filters.php:34` | sí |
+| GraderCandidateController | clase | `classes/local/page/grader_list.php:44` | sí |
+| GradeFromReportController | clase | `classes/local/page/grader_ui.php:38` | sí |
+| GuidedTourController | clase | `classes/task/import_tours.php:27` | sí |
+| Consulta del informe | clase | `classes/local/query/report_query.php:46` | sí |
+| Calificación de una fila pendiente | clase | `classes/local/format/provisional_grade.php:37` | sí |
+| Restricciones de acceso | clase | `classes/local/availability/availability_access.php:49` | sí |
+| Nombres de los grupos | clase | `classes/local/groups/group_names.php:38` | sí |
+| Datos de la página | clase | `classes/local/page/page_context.php:37` | sí |
+| Proveedor de privacidad | clase | `classes/privacy/provider.php:35` | sí |

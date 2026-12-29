@@ -19,16 +19,21 @@ Requisitos: [README](../../../requirements/use-cases/narrowReport/README.md)
 
 | Clase | Estereotipo | Responsabilidad |
 | --- | --- | --- |
-| Barra de herramientas | frontera | Recoge la búsqueda y el valor de cada menú de filtro, y quita un filtro o todos. |
-| Búsqueda de opciones | control | Enumera los cursos y actividades que el lector puede ver. |
-| Consulta del informe | control | Cuenta las filas y cada estado dentro de los filtros. |
-| Filtro | entidad | A qué se acota el informe. |
-| Estado | entidad | El estado de una decisión tal como el lector puede verlo. |
+| NarrowReportView | frontera | La página que usa el actor. |
+| FilterController | control | Lee los filtros y busca sus opciones. |
+| ReportRowController | control | Lee una página de filas y prepara lo que muestra cada una. |
+| Nivel del informe | entidad | Lo que abarca el informe: una actividad, un curso o el sitio. |
+| Fila del informe | entidad | Un estudiante en una actividad con Autograder activado, tal como lo ve el lector. |
+| Estado de la fila | entidad | Lo que dice la fila del estudiante: pendiente, autocalificado, calificado por un docente, con error, no autocalificado o sin entregar. |
+
+## Flujos alternativos
+
+| ID | Clases y mensajes que lo atienden |
+| --- | --- |
+| A1 | `searchOptions` los devuelve. |
+| A2 | La vista arregla el periodo antes de pedir. |
+| A3 | `listRows` no devuelve filas. |
 
 ## Colaboración
 
 ![Colaboración](./collaboration.svg)
-
-## Notas
-
-Los recuentos se piden una vez por cada conjunto de filtros y no se piden de nuevo al cambiar de página.

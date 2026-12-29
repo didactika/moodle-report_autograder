@@ -2,25 +2,25 @@
 !theme plain
 skinparam linetype polyline
 skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
 
-actor "Teacher" as actor
-participant "report.js" as js
-participant "get_report" as service
-participant "scope" as scope
-participant "group_access" as groups
-participant "report_query" as query
-database "local_autograder_decision" as table
+actor "Docente" as A
+participant "index.php" as page
+participant "main.js" as js
+participant "get_report" as ws
+participant "report_query" as q
+participant "row_formatter" as f
 
-actor -> js : filters, page, sort
-js -> service : cmid, courseid, filters, page
-service -> scope : require_capability()
-service -> groups : for_scope(scope)
-service -> query : rows(scope, filters, groups)
-query -> table : read decisions and the students not yet engaged
-query --> service : rows
-service -> query : status_counts(scope, filters without the status)
-query --> service : the students of each status
-service --> js : formatted rows (status, date, grade, grader) and the counts
-js --> actor : the table
+A -> page : cmid / courseid
+page -> page : require_capability() (A1)
+page --> A : filtros y tabla vacía
+js -> ws : cmid, courseid, filters
+ws -> q : count(), rows()
+q -> q : grupos visibles (A2)
+ws -> f : format_all()
+f -> f : calificación provisional, o A3 nadie firma
+f -> f : estado, con A4 fallos ocultos
+ws --> js : data, totalrecords
+js --> A : filas y sus detalles
 
 @enduml

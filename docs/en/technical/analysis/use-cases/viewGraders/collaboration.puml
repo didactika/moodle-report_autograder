@@ -1,19 +1,32 @@
 @startuml
 !theme plain
-hide empty members
 skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
 top to bottom direction
 
-class "Administrator" as user <<actor>>
-class "Graders page" as screen <<boundary>>
-class "Grader list" as list <<control>>
-class "Grader picker" as picker <<control>>
-class "Decision" as decision <<entity>>
+actor "Administrator" as actor1
 
-user --> screen : 1: chooses a course
-screen --> list : 2: the teachers of the course
-list --> picker : 3: who may grade, who is the fallback
-user --> screen : 4: asks for the students
-screen --> list : 5: a page of students with their grader
+package "Graders" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary "ViewGradersView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "GraderCandidateController" as GraderCandidateController
+    control "ScopeController" as ScopeController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity "GraderCandidate" as GraderCandidate
+    entity "Capability" as Capability
+  }
+}
+
+actor1 -down-> view : 1: opens a course
+view -down-> GraderCandidateController : 2: listCourses(text, page) : courses
+GraderCandidateController -down-> GraderCandidate : 3: findByCourse(course)
+view -down-> ScopeController : 4: checkAccess(course)
+ScopeController -down-> Capability : 5: isAllowed(course)
+view -down-> GraderCandidateController : 6: listStudents(course, filter) : students
+GraderCandidateController -down-> GraderCandidate : 7: findForStudents(students)
 
 @enduml

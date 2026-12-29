@@ -1,10 +1,9 @@
 @startsalt
-{
-  {* Reports | Autograder report | Grading report }
-  ==
-  Autograder across the site
-  --
-  { "Search..." | ^Course^ | ^Activity^ | ^Status^ | ^Grading date^ }
-  Choose a course, an activity or another filter to run this report.
+{+
+  <b>Informe de calificación</b>
+  {[Curso] | [Actividad] | [Estado] | [Fecha de calificación]}
+  .
+  Elige un curso o una actividad para ver el informe.
+  .
 }
 @endsalt

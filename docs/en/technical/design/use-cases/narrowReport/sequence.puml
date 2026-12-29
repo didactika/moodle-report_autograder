@@ -2,24 +2,23 @@
 !theme plain
 skinparam linetype polyline
 skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
 
-actor "Teacher" as actor
-participant "Toolbar" as ui
-participant "search_filter_options" as search
-participant "get_report" as service
-participant "report_query" as query
-database "local_autograder_decision" as table
+actor "Reader" as A
+participant "toolbar.js" as js
+participant "search_filter_options" as opt
+participant "get_report" as ws
+participant "report_query" as q
 
-actor -> ui : types in a picker
-ui -> search : type, query
-search --> ui : the options the reader may see
-actor -> ui : chooses a value in a filter menu
-ui -> service : filters, page, withtotal
-service -> query : count(scope, filters)
-service -> query : rows(scope, filters, page)
-service -> query : status_counts(scope, filters without the status)
-query -> table : read
-service --> ui : rows, total, the students of each status
-ui --> actor : the table, the counts and the pager
+A -> js : name, status, group or period
+opt A1 course or activity
+  js -> opt : type, query
+  opt --> js : up to 30
+end
+js -> js : A2 days reversed
+js -> ws : filters, withtotal
+ws -> q : count(), rows(), status_counts()
+ws --> js : data, totalrecords, statuscounts
+js --> A : rows, or none (A3)
 
 @enduml

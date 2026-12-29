@@ -1,14 +1,13 @@
 @startsalt
-{
-  {* Assignment | Settings | Submissions | Autograder report }
-  ==
-  Reflection on a learning story
-  --
-  { "Search..." | ^All groups^ | ^Status^ | ^Grading date^ }
+{+
+  <b>Informe de calificación</b>
+  {[Estado] | [Fecha de calificación] | [Todos los grupos]}
   {#
-    Name | Groups | Status | Grading date | Grade | Graded as
-    Hugo Castro | Group A | Autograded | 12/11/26 | 8 | Maria Ortega
-    Lucia Fernandez | Group A | Graded by a teacher | 12/11/26 | 9 | Maria Ortega
+    Estudiante | Estado | Fecha de calificación | Calificación | Calificado como | .
+    Estudiante uno | Pendiente | 12 de marzo, 10:00 | 8 Provisional | Calificaría como Docente uno | [i]
+    Estudiante dos | Autocalificado | 10 de marzo, 9:30 | 8 | Docente uno | [i]
+    Estudiante tres | Sin entregar | - | - | - | .
   }
+  1 a 3 de 3
 }
 @endsalt

@@ -1,0 +1,24 @@
+---
+title: Check the grading of the site
+summary: Read the report of any course or activity from the site administration.
+order: 10
+---
+
+This page is for administrators. You need `report/autograder:viewsite`, which managers have by default.
+
+<Steps>
+1. Go to **Site administration > Reports > Autograder report > Grading report**.
+2. Open **Course** or **Activity**, type part of the name and choose it.
+3. Use the other filters as in [the report of an activity](page:guides/teachers/activity-report).
+</Steps>
+
+<Screenshot src="asset:rp-site.webp" alt="The report of the site before a course or an activity is chosen, without rows" caption="The report of the site waits for a course or an activity." url="/report/autograder/index.php" width={1440} height={900} />
+
+The table shows the course and the activity of each row. Until you choose one of them there are no rows, even with other filters: the report never reads the whole site at once.
+
+## What to look for
+
+| To find | Choose |
+|---|---|
+| Grades that should have been given | **Pending** in **Status**, and a **Grading date** in the past. If there are any, check cron |
+| Grades that could not be given | **Failed** in **Status**, and the details of each row |

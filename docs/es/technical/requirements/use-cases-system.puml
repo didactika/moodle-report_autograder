@@ -1,0 +1,21 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Sistema" as A_System
+
+rectangle "report_autograder" {
+  package "Recorrido guiado" {
+    usecase "Importar el recorrido guiado" as UC_importTour
+  }
+}
+
+A_System --> UC_importTour
+
+legend
+  No dibujados: 5 casos de uso de otros actores
+end legend
+
+@enduml

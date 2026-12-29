@@ -19,9 +19,9 @@ Análisis: [README](../../../analysis/use-cases/gradeFromReport/README.md)
 
 | Elemento de diseño | Tipo | Código |
 | --- | --- | --- |
-| `grader_ui::can_use_assign_grader` | servicio | `classes/local/page/grader_ui.php:94` |
-| `grader_ui::get_forum_grade_context` | servicio | `classes/local/page/grader_ui.php:52` |
-| `row_formatter::add_grading_action` | servicio | `classes/local/format/row_formatter.php` |
+| `row_formatter::add_grading_action` | método | `classes/local/format/row_formatter.php:250` |
+| `grader_ui::can_use_assign_grader` | método | `classes/local/page/grader_ui.php:94` |
+| `grader_ui::get_forum_grade_context` | método | `classes/local/page/grader_ui.php:52` |
 
 ## Secuencia
 
@@ -31,10 +31,11 @@ Análisis: [README](../../../analysis/use-cases/gradeFromReport/README.md)
 
 | Operación | Entrada | Salida | Errores |
 | --- | --- | --- | --- |
-| `get_report` row | la actividad y el estudiante | `grade_user_url` o `show_forum_grader` | ninguno |
+| `grader_ui::can_use_assign_grader(cm_info)` | la actividad | booleano | ninguno |
+| `grader_ui::get_forum_grade_context(stdClass, cm_info, stdClass)` | curso, actividad, docente | los datos que necesita el foro, o nada | ninguno |
 
 ## Datos que toca
 
 | Tabla o entidad | Operación |
 | --- | --- |
-| No table | ninguna: solo traspasa |
+| `course_modules`, `forum` | lectura |

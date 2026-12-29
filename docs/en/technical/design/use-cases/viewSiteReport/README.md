@@ -19,9 +19,11 @@ Analysis: [README](../../../analysis/use-cases/viewSiteReport/README.md)
 
 | Design element | Kind | Code target |
 | --- | --- | --- |
-| `scope::from_params` | service | `classes/local/query/scope.php:77` |
-| `filters` | service | `classes/local/query/filters.php` |
-| `search_filter_options::execute` | service | `classes/external/search_filter_options.php:113` |
+| `index.php` | page | `index.php:77` |
+| `settings.php` | link of the site reports | `settings.php:38` |
+| `get_report::needs_a_filter` | method | `classes/external/get_report.php:213` |
+| `filters::narrows_anything` | method | `classes/local/query/filters.php:250` |
+| `report_query::filtered_scope` | method | `classes/local/query/report_query.php:279` |
 
 ## Sequence
 
@@ -31,11 +33,11 @@ Analysis: [README](../../../analysis/use-cases/viewSiteReport/README.md)
 
 | Operation | Input | Output | Errors |
 | --- | --- | --- | --- |
-| `report_autograder_search_filter_options(type, query, cmid, courseid, filtercourseid)` | the type of picker and what the reader typed | the matching courses or activities | no capability |
+| `report_autograder_get_report` | `cmid` = 0, `courseid` = 0, `filters` | `needsfilter` true with no rows, or the rows | `report/autograder:viewsite` is missing |
 
 ## Data touched
 
 | Table or entity | Operation |
 | --- | --- |
-| `local_autograder_decision` | read |
-| `course` | read (the picker) |
+| `local_autograder_config`, `local_autograder_decision` | read |
+| `course`, `course_modules`, `user`, `grade_grades` | read |

@@ -19,16 +19,21 @@ Requirements: [README](../../../requirements/use-cases/narrowReport/README.md)
 
 | Class | Stereotype | Responsibility |
 | --- | --- | --- |
-| Toolbar | boundary | Collects the search and the value of each filter menu, and clears one filter or all of them. |
-| Option search | control | Lists the courses and activities the reader may see. |
-| Report query | control | Counts the rows and each status inside the filters. |
-| Filter | entity | What the report is narrowed to. |
-| Status | entity | The state of a decision as the reader may see it. |
+| NarrowReportView | boundary | The page that the actor uses. |
+| FilterController | control | Reads the filters and searches their options. |
+| ReportRowController | control | Reads a page of rows and prepares what each one shows. |
+| Scope | entity | What the report covers: an activity, a course or the site. |
+| ReportRow | entity | One student in one activity with Autograder on, as the reader sees it. |
+| Status | entity | What the row says of the student: pending, autograded, graded by a teacher, failed, not autograded or not submitted. |
+
+## Alternative flows
+
+| ID | Classes and messages that handle it |
+| --- | --- |
+| A1 | `searchOptions` returns them. |
+| A2 | The view fixes the period before it asks. |
+| A3 | `listRows` returns no rows. |
 
 ## Collaboration
 
 ![Collaboration](./collaboration.svg)
-
-## Notes
-
-The counts are asked once for each set of filters and are not asked again when a page is turned.

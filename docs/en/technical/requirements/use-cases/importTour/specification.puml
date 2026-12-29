@@ -1,0 +1,24 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 40
+skinparam ranksep 45
+top to bottom direction
+
+state "importTour" as importTour {
+  state tours <<choice>>
+  state there <<choice>>
+  state "Task for the next cron" as Postponed
+  state "Tour added" as Added
+  [*] -down[bold]-> tours : System: installs or updates
+  tours -down[dashed]-> [*] : [no user tours] A3
+  tours -left[dashed]-> Postponed : [not installed yet] A2
+  tours -down[bold]-> there : [installed]
+  there -right[dashed]-> [*] : [already there] A1
+  there -down[bold]-> Added : [new]
+  Added -down[bold]-> [*]
+  Postponed -down-> [*]
+}
+
+@enduml

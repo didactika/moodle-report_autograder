@@ -9,7 +9,7 @@ sourceOfTruth: code
 
 ## Purpose
 
-Autograder decides and grades; this plugin lets people see what was decided. Its model names what a reader sees: one row per student and autograded activity, the level at which they read it and the status that classifies each row.
+Autograder decides and grades; this plugin shows what it decided. The model names what a reader sees: one row for each student and activity, the level at which it is read and the status of the row. The words are in the [glossary](./glossary.md).
 
 ## Hierarchy of entities
 
@@ -17,10 +17,10 @@ The vertical position of an entity expresses its importance to the project objec
 
 | Level | Meaning | Entities | Why they are here |
 | --- | --- | --- | --- |
-| 1 | Core: the project cannot exist without them | ReportRow | The plugin exists to show, for a student and an activity, the status, the date, the grade and the grader. |
+| 1 | Core: the project cannot exist without them | ReportRow | The plugin exists to show the status, the date, the grade and the grader of a student in an activity. |
 | 2 | Structural: depend directly on the core | Scope, Status | A row belongs to a level of reading and has a status. |
-| 3 | Detail: qualify or specialise level 2 | Filter, GroupAccess, GraderCandidate | They narrow what a reader sees and name who would grade. |
-| 4 | Support: catalogues, audit, configuration | Capability | It decides who may read each level. |
+| 3 | Detail: qualify or specialize level 2 | Filter, GroupAccess, GraderCandidate | They narrow what a reader sees, or name who would grade. |
+| 4 | Support: catalogues, audit, configuration | Capability, GuidedTour | They decide who reads each level and present the page. |
 
 ## Diagrams
 
@@ -32,37 +32,32 @@ The vertical position of an entity expresses its importance to the project objec
 
 | Entity | Level | Definition | Key attributes | Omitted attributes and why |
 | --- | --- | --- | --- | --- |
-| ReportRow | 1 | One student in one autograded activity, as the reader sees it. | status, grading date, grade, grader | It is not stored: it is built from the decisions of Autograder and the gradebook. |
-| Scope | 2 | The level at which the report is read: activity, course or site. | level, activity, course | It is calculated from the address of the page. |
-| Status | 2 | What the row says about the student: pending, autograded, graded by a teacher, failed, not autograded or not submitted. | the status | It is the status that Autograder recorded, translated into words for teachers. |
-| Filter | 3 | A narrowing of the table: a search text, a period, statuses, a course, an activity or a group. | name, value | |
-| GroupAccess | 3 | The groups a teacher can see in an activity with separate groups. | group ids | It follows Moodle's own rules for groups. |
-| GraderCandidate | 3 | A teacher who could grade a course, or the fallback grader. | Moodle user | It is computed by Autograder. |
-| Capability | 4 | The permission to read a level or to see failures. | the capability | They are defined in `db/access.php`. |
+| ReportRow | 1 | One student in one activity with Autograder on, as the reader sees it. | date, grade, grader, groups | It is not saved: it comes from the decisions of Autograder and from the gradebook. |
+| Scope | 2 | What the report covers: an activity, a course or the site. | level, activity, course | It is not saved: it comes from the address of the page. |
+| Status | 2 | What the row says of the student: pending, autograded, graded by a teacher, failed, not autograded or not submitted. | the status | None. |
+| Filter | 3 | Something that narrows the rows: a name, a period, statuses, a course, an activity or a group. | name, value | It is not saved: it travels with each request. |
+| GroupAccess | 3 | The groups whose students the reader can see in an activity. | groups | It follows the group mode of Moodle and is not saved. |
+| GraderCandidate | 3 | A teacher who could sign the grades of a course, or the fallback grader of the site. | Moodle user | Autograder works it out; it is not saved. |
+| Capability | 4 | The permission to read a level of the report, or to see the failures. | name | It belongs to the roles of Moodle. |
+| GuidedTour | 4 | The seven steps that present the report the first time it is opened. | name, steps | It is a user tour of Moodle, not a table of the plugin. |
 
 ## Business rules
 
 | ID | Rule | Entities | Source |
 | --- | --- | --- | --- |
-| RN-001 | There is one row per student and autograded activity; a student who has not done the activity appears as not submitted. | ReportRow, Status | `report_query::rows` |
-| RN-002 | The report of the site does not run without a filter, so it never asks about every enrolment of the site at once. | Scope, Filter | `classes/local/query/filters.php` |
-| RN-003 | Failed gradings and their reasons are shown only to readers who can see failures; the others see those students as not autograded. | Status, Capability | `status::from_decision`, `scope::can_see_failures` |
-| RN-004 | A teacher sees only the students of the groups they can see in the activity. | GroupAccess | `group_access::for_scope` |
-| RN-005 | A pending row shows the grade the student would receive and the teacher who would sign it if it were given now. | ReportRow, GraderCandidate | `provisional_grade::for_row` |
-| RN-006 | The report only reads: it never grades, cancels or changes a decision. | all | read-only web services |
-| RN-007 | A student that the access restrictions of the activity leave out is not listed as not submitted: they cannot open the activity, so the report says nothing about them. | ReportRow, Scope | `availability_access::for_scope` |
-| RN-008 | The count of each status is computed inside every other filter except the status, so that choosing a status does not hide the numbers of the others. | Filter, Status | `report_query::status_counts` |
-| RN-009 | The pager offers only the sizes of page smaller than the list, and All: up to 12 rows, All; 13 to 24, 12 and All; and so on up to 12, 24, 48, 96 and All. A list starts with 12 rows; All is sent to the services as -1, which they cap. | Filter | `amd/src/ui/pagination.js`, `get_report::normalise_limit`, `grader_list::page_size` |
-| RN-010 | Each filter is a menu that never offers its base state as an option; once a value is chosen, the menu is highlighted and a cross takes the place of its arrow to clear it. A button at the end of the row clears every filter. | Filter | `amd/src/ui/toolbar.js` |
-| RN-011 | The first time a person opens the report of an activity or of a course, a guided tour presents it, managed on the user tours page of Moodle. | Scope | `tours/report.json`, `report_autograder_import_tours` |
-| RN-012 | The button that opens the details of a row takes the colour of the most serious thing in them: information, a problem that can still be solved, or a failed grading. A grade that is not in the gradebook yet carries the label Provisional, and a row without a grade shows a dash. | ReportRow | `templates/table/_row.mustache`, `templates/table/row_details.mustache`, `amd/src/ui/report.js` |
-| RN-013 | The columns of the table keep the width they had the first time the table had rows; a filter, a sort or another page never moves them. They are measured again only when the box of the table changes width. | ReportRow | `amd/src/ui/report.js` |
-| RN-014 | The row of filters is never split in two lines: when the menus do not fit beside the search (10 rem), they are gathered in one menu, Filters, with the funnel icon and the number of filters in use, and they come apart again when there is room. A long value is cut with an ellipsis before the cross of its menu. | Filter | `amd/src/ui/toolbar.js` |
-| RN-015 | A period of grading dates never goes the wrong way round: a first day chosen after the last one moves the last one to it, and a last day chosen before the first one moves the first one to it. | Filter | `amd/src/ui/toolbar.js` |
-| RN-016 | The box of the table takes the height the window leaves it under the filters, less the pager, and at least 18rem, so on a computer the filters, the table and the pager fit the window. The lines of the rows reach the end of the box and the last row keeps its line. | ReportRow | `amd/src/fit_tables.js` |
+| RN-001 | There is one row for each student and activity with Autograder on. A student with no decision appears as not submitted. | ReportRow, Status | `classes/local/query/report_query.php:106`, `classes/local/format/status.php:64` |
+| RN-002 | The site report shows rows only when a course or an activity is chosen, so it never asks about every enrolment of the site at once. | Scope, Filter | `classes/local/query/filters.php:250`, `classes/external/get_report.php:213` |
+| RN-003 | Only those with `report/autograder:viewfailed` see the failures and their reasons. The others see those students as not autograded. | Status, Capability | `classes/local/format/status.php:64`, `classes/local/query/scope.php:169` |
+| RN-004 | In an activity with separate groups, a teacher sees only the students of the groups they can see. | GroupAccess, ReportRow | `classes/local/groups/group_access.php:100`, `classes/local/query/report_query.php:443` |
+| RN-005 | A pending row shows the grade that the student would receive now and the teacher who would sign it. | ReportRow, GraderCandidate | `classes/local/format/provisional_grade.php:46`, `classes/local/format/row_formatter.php:230` |
+| RN-006 | The plugin only reads: it never grades, and never changes a decision. | ReportRow | `db/services.php:28` |
+| RN-007 | A student who cannot open the activity because of its access restrictions is not listed as not submitted. | ReportRow, Scope | `classes/local/availability/availability_access.php:72`, `classes/local/query/report_query.php:312` |
+| RN-008 | The number of students of each status takes in every other filter, but not the status. | Filter, Status | `classes/local/query/report_query.php:77` |
+| RN-009 | A list shows 12 rows a page, and offers 24, 48, 96 and all. All is up to 1,000 rows in the report and 2,000 in the graders page. | Filter | `classes/external/get_report.php:227`, `classes/local/page/grader_list.php:232` |
+| RN-010 | The days of a period are those of the time zone of the reader. | Filter | `classes/local/query/filters.php:128` |
+| RN-011 | The guided tour is added once. If the site already has it, changed or not, it stays as it is. | GuidedTour | `lib.php:97` |
+| RN-012 | Each course of the graders page has one state: a teacher can sign, only the fallback grader can, or nobody can. | GraderCandidate | `classes/local/page/grader_list.php:251` |
 
-## Lifecycles
-
-### Status of a row
+## Life cycles
 
 ![Status of a row](./entity-states/entity-states.svg)

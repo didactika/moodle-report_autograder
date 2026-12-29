@@ -1,32 +1,61 @@
 ---
 title: Installation
-summary: Requirements, and how to install the report from a release or from Git.
+summary: Requirements, and how to install, update and remove the report.
 order: 10
 ---
 
-**Requirements:** Moodle 5.3, PHP 8.3 or later and [Autograder](https://github.com/didactika/moodle-local_autograder). Moodle 4.0 to 5.2 have a line of their own with the same features.
+This page is for site administrators.
 
-| Moodle | Branch | Releases |
-|---|---|---|
-| 4.0 to 5.2 | `MOODLE_400_STABLE` | `X.Y.Z-m400` |
-| 5.3 | `main` | `X.Y.Z-m503` |
+## Requirements
+
+- Moodle 4.0 to 5.2, with the PHP version your Moodle release requires.
+- Moodle 5.3 has a line of its own. See [Compatibility](page:reference/compatibility).
+- [Autograder](https://github.com/didactika/moodle-local_autograder) of the same line, installed before or together with the report.
+
+## Install
 
 <Tabs>
   <TabItem label="From a release">
-    Download the latest release ZIP files of Autograder and of this report, go to **Site administration > Plugins > Install plugins**, upload each file and follow the prompts.
+
+1. Download the latest `-m400` ZIP of [Autograder](https://github.com/didactika/moodle-local_autograder/releases) and of the [report](https://github.com/didactika/moodle-report_autograder/releases).
+2. Go to **Site administration > Plugins > Install plugins** and choose the ZIP of Autograder.
+3. Select **Install plugin from the ZIP file** and follow the prompts.
+4. Do the same with the ZIP of the report.
+
   </TabItem>
-  <TabItem label="From Git">
+  <TabItem label="With Git">
+
+Run these commands from the root of Moodle:
+
 ```bash
-cd /path/to/moodle
-# Moodle 5.3
-git clone https://github.com/didactika/moodle-local_autograder.git local/autograder
-git clone https://github.com/didactika/moodle-report_autograder.git report/autograder
-# Moodle 4.0 to 5.2
+# Moodle 4.0 to 5.0
 git clone -b MOODLE_400_STABLE https://github.com/didactika/moodle-local_autograder.git local/autograder
 git clone -b MOODLE_400_STABLE https://github.com/didactika/moodle-report_autograder.git report/autograder
+
+# Moodle 5.1 and 5.2
+git clone -b MOODLE_400_STABLE https://github.com/didactika/moodle-local_autograder.git public/local/autograder
+git clone -b MOODLE_400_STABLE https://github.com/didactika/moodle-report_autograder.git public/report/autograder
+
 php admin/cli/upgrade.php
 ```
+
   </TabItem>
 </Tabs>
 
-After installing, managers and editing teachers can already open the report where Autograder is enabled. The next step is to [open it for the first time](page:getting-started/quick-start).
+The installation adds a [guided tour](page:guides/guided-tour) of the report.
+
+## Update
+
+Update Autograder first and then the report: install the newer ZIP the same way, or run `git pull` in the folder of each and then `php admin/cli/upgrade.php`.
+
+## Uninstall
+
+The report keeps no data, so nothing is lost: Autograder goes on grading.
+
+1. Go to **Site administration > Plugins > Plugins overview**.
+2. Find **Autograder report** and select **Uninstall**. Moodle asks you to confirm.
+3. If you do not want the tour either, delete **Autograder report** in **Site administration > Appearance > User tours**.
+
+## Next
+
+[Open the report for the first time](page:getting-started/quick-start).

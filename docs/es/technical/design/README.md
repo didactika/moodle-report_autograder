@@ -9,17 +9,48 @@ sourceOfTruth: code
 
 ## Arquitectura
 
-El informe de Autograder es un plugin de informe de Moodle con tres capas:
+El informe de Autograder es un plugin de informe de Moodle que lee las tablas de [Autograder](https://github.com/didactika/moodle-local_autograder) y no guarda nada. Tiene tres capas:
 
-- **Puntos de entrada**: `index.php` y `graders.php`, que dibujan la página, dos funciones de servicio web de solo lectura que alimentan sus módulos AMD, y las plantillas Mustache.
-- **Servicios**: clases en `classes/local/`. `scope` y `filters` leen la petición, `report_query` lee las filas, `group_access` las limita, `row_formatter` las convierte en palabras y `grader_list` lista los calificadores de un curso.
-- **Persistencia**: ninguna propia. Lee las tablas de Autograder y el libro de calificaciones.
+- **Puntos de entrada**: dos páginas (`index.php`, `graders.php`), los enlaces en los menús de la actividad, el curso y el sitio, dos servicios web y la instalación, que añade el recorrido guiado.
+- **Consulta**: `local\query` conoce el nivel, los filtros y la consulta; `local\groups` y `local\availability` quitan lo que el lector o el estudiante no pueden ver.
+- **Presentación**: `local\format` convierte cada fila en lo que se lee, con su estado, su calificación provisional y su calificador.
 
-Dos decisiones dan forma al diseño. Primero, **la capacidad se comprueba en cada nivel y de nuevo en cada función de servicio web**, de modo que una página abierta no puede leer más de lo que su lector puede. Segundo, **el informe del sitio nunca se ejecuta sin filtros**, de modo que no puede preguntar por todas las matriculaciones a la vez.
+La página del informe es una plantilla Mustache que los scripts AMD (`amd/src`) rellenan con los servicios web. La página de calificadores la dibuja el servidor.
+
+## Niveles
+
+| Nivel | Dirección | Capacidad |
+| --- | --- | --- |
+| Actividad | `index.php?cmid=` | `report/autograder:view` |
+| Curso | `index.php?courseid=` | `report/autograder:viewcourse` |
+| Sitio | `index.php` | `report/autograder:viewsite` |
+
+El nivel sale de `classes/local/query/scope.php:77`, y la página y los servicios piden su capacidad con `classes/local/query/scope.php:160`.
+
+## Estado de cada fila
+
+| Decisión de Autograder | Estado |
+| --- | --- |
+| Ninguna | Sin entregar |
+| `pending` | Pendiente |
+| `graded` | Autocalificado |
+| `manual` | Calificado por un docente |
+| `failed` | Con error, o No autocalificado sin la capacidad |
+| `cancelled`, `skipped` | No autocalificado |
+
+La traducción está en `classes/local/format/status.php:64`.
 
 ## Clases de diseño
 
-![Clases de diseño](./class-diagram.svg)
+![Paquetes](./class-diagram.svg)
+
+### Consulta del informe
+
+![Consulta del informe](./class-diagram-query.svg)
+
+### Lo que muestra cada fila
+
+![Lo que muestra cada fila](./class-diagram-format.svg)
 
 ## Componentes
 
@@ -29,7 +60,13 @@ Dos decisiones dan forma al diseño. Primero, **la capacidad se comprueba en cad
 
 ![Modelo de datos](./data-model/data-model.svg)
 
-El informe no añade ninguna tabla: el modelo muestra lo que lee.
+## Despliegue
+
+![Despliegue](./deployment/deployment.svg)
+
+## Configuración del proyecto
+
+[Lenguajes, framework, pruebas y ajustes](./project-configuration.md)
 
 ## Realizaciones de casos de uso
 
@@ -37,6 +74,7 @@ El informe no añade ninguna tabla: el modelo muestra lo que lee.
 | --- | --- | --- |
 | UC-001 | [Ver el informe de una actividad o de un curso](./use-cases/viewReport/README.md) | [secuencia](./use-cases/viewReport/sequence.svg) |
 | UC-002 | [Ver el informe del sitio](./use-cases/viewSiteReport/README.md) | [secuencia](./use-cases/viewSiteReport/sequence.svg) |
-| UC-003 | [Ver quién calificaría cada curso](./use-cases/viewGraders/README.md) | [secuencia](./use-cases/viewGraders/sequence.svg) |
+| UC-003 | [Ver quién podría calificar en cada curso](./use-cases/viewGraders/README.md) | [secuencia](./use-cases/viewGraders/sequence.svg) |
 | UC-004 | [Acotar el informe](./use-cases/narrowReport/README.md) | [secuencia](./use-cases/narrowReport/sequence.svg) |
 | UC-005 | [Calificar a un estudiante desde el informe](./use-cases/gradeFromReport/README.md) | [secuencia](./use-cases/gradeFromReport/sequence.svg) |
+| UC-006 | [Importar el recorrido guiado](./use-cases/importTour/README.md) | [secuencia](./use-cases/importTour/sequence.svg) |

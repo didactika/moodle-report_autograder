@@ -1,13 +1,13 @@
 ---
 id: UC-003
 name: viewGraders
-title: See who would grade each course
+title: View who could grade each course
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-003 See who would grade each course — design realization
+# UC-003 View who could grade each course — design realization
 
 | Overview | Requirements | Analysis | Design | Implementation | Tests |
 | --- | --- | --- | --- | --- | --- |
@@ -19,9 +19,10 @@ Analysis: [README](../../../analysis/use-cases/viewGraders/README.md)
 
 | Design element | Kind | Code target |
 | --- | --- | --- |
-| `graders.php` | page | `graders.php` |
-| `grader_list::graders_of` | service | `classes/local/page/grader_list.php:66` |
-| `grader_list::students_of` | service | `classes/local/page/grader_list.php:103` |
+| `graders.php` | page | `graders.php:109` |
+| `report_autograder/graders` | template | `@templates/graders.mustache` |
+| `grader_list::overview` | method | `classes/local/page/grader_list.php:251` |
+| `grader_list::students_of` | method | `classes/local/page/grader_list.php:129` |
 
 ## Sequence
 
@@ -31,11 +32,11 @@ Analysis: [README](../../../analysis/use-cases/viewGraders/README.md)
 
 | Operation | Input | Output | Errors |
 | --- | --- | --- | --- |
-| `graders.php?courseid=&students=` | the course and, when asked, the students | the page with the graders, the counts and the students | no capability, course not found |
+| `graders.php` | `courseid`, `search`, `filter`, `page`, `perpage` | the page | `report/autograder:viewsite` or `report/autograder:viewcourse` is missing |
 
 ## Data touched
 
 | Table or entity | Operation |
 | --- | --- |
-| `local_autograder_decision` | read |
-| `user_enrolments` | read |
+| `local_autograder_config`, `course` | read |
+| `user`, `user_enrolments`, `role_assignments` | read |

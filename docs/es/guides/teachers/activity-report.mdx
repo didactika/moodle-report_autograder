@@ -1,0 +1,36 @@
+---
+title: Leer el informe de una actividad
+summary: Encuentra a un estudiante, mira los detalles de su calificación y ve a calificarlo.
+order: 10
+---
+
+Esta página es para docentes. Necesitas `report/autograder:view` en la actividad, que los profesores con edición tienen por defecto, y Autograder activado en ella.
+
+<Steps>
+1. Abre la actividad y selecciona **Informe de Autograder** en su menú.
+2. Escribe un nombre en **Buscar**, o abre **Estado** y marca los estados que quieres ver. Cada uno dice cuántos estudiantes tiene.
+3. Pulsa el botón redondo del final de una fila para ver sus detalles.
+</Steps>
+
+<Screenshot src="asset:rp-filters.webp" alt="El informe con el menú Estado abierto, que muestra cuántos estudiantes hay en cada estado" caption="El menú Estado, con el número de estudiantes de cada estado." url="/report/autograder/index.php" width={1440} height={900} />
+
+[Estados, fechas y calificadores](page:concepts/statuses-and-dates) dice qué significa cada columna.
+
+## Los filtros
+
+| Filtro | Qué hace |
+|---|---|
+| **Buscar** | Encuentra estudiantes por su nombre mientras escribes |
+| **Estado** | Muestra solo los estados marcados |
+| **Todos los grupos** | Muestra un grupo. Aparece cuando la actividad usa grupos |
+| **Fecha de calificación** | Muestra un periodo: hoy, los últimos 7 días, este mes, los últimos 30 días o los días que elijas |
+
+Un filtro en uso se resalta y tiene una cruz para quitarlo. **Limpiar todos los filtros**, al final de la fila, los quita todos. En una pantalla estrecha, los menús están dentro de **Filtros**.
+
+## Orden y páginas
+
+Pulsa la cabecera del nombre o de la fecha para ordenar por ella, y otra vez para invertir el orden. **Resultados por página**, bajo la tabla, muestra más filas a la vez.
+
+## Calificar a un estudiante desde el informe
+
+En una tarea, o en un foro con calificación de todo el foro, cada fila tiene **Calificar al usuario** si puedes calificar. Abre la pantalla de calificación de la actividad en ese estudiante. La calificación que pongas ahí ocupa el lugar de la de Autograder.

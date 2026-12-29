@@ -1,9 +1,19 @@
 ---
-title: Settings
-summary: Where the report is configured.
-order: 42
+title: Settings and tasks
+summary: Where what the report shows is set, and the task of the plugin.
+order: 10
 ---
 
-The report has no settings of its own. Its [guided tour](page:guides/guided-tour) is managed in **Site administration > Appearance > User tours**, like every tour of Moodle.
+## Settings
 
-Everything else that decides what the report shows is set in Autograder and in the capabilities of the report (see [Capabilities](page:reference/capabilities)).
+The plugin has no settings of its own. What it shows depends on:
+
+| What | Where it is set |
+|---|---|
+| Who is graded, when and by whom | The settings of [Autograder](https://github.com/didactika/moodle-local_autograder), in the site and in each activity |
+| Who reads each level | The [permissions](page:reference/permissions) |
+| The guided tour | **Site administration > Appearance > User tours** |
+
+## Tasks
+
+The plugin has no scheduled tasks. On a new site, the ad hoc task `report_autograder\task\import_tours` adds the tour the first time cron runs.

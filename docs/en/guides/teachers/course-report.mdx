@@ -1,0 +1,23 @@
+---
+title: Follow a whole course
+summary: See every activity of a course with Autograder on in one table.
+order: 20
+---
+
+This page is for teachers. You need `report/autograder:viewcourse` in the course, which editing teachers have by default, and Autograder on in at least one activity.
+
+<Steps>
+1. Open the course and select **Reports** in its menu.
+2. Select **Autograder report**.
+3. To see one activity, open **Activity** and choose it. You can type part of its name.
+</Steps>
+
+<Screenshot src="asset:rp-course.webp" alt="The Autograder report of a course, with one row per student and activity, and the status, date, grade and grader" caption="The report of a course." url="/report/autograder/index.php" width={1440} height={900} />
+
+There is a row for each student and activity, so a student with two activities has two rows. The search, the other filters and the pages work as in [the report of an activity](page:guides/teachers/activity-report).
+
+## Find what failed
+
+If you have `report/autograder:viewfailed`, tick **Failed** in **Status**. The red button of each row says why the grade could not be given.
+
+<Screenshot src="asset:rp-failed.webp" alt="The report of a course with only the failed students, each with the red button of its details" caption="The students whose grade failed." url="/report/autograder/index.php" width={1440} height={900} />

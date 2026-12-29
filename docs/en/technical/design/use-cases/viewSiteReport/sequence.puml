@@ -2,26 +2,25 @@
 !theme plain
 skinparam linetype polyline
 skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
 
-actor "Administrator" as actor
+actor "Administrator" as A
 participant "index.php" as page
-participant "scope" as scope
-participant "report.js" as js
-participant "get_report" as service
-participant "report_query" as query
+participant "main.js" as js
+participant "get_report" as ws
+participant "report_query" as q
 
-actor -> page : opens the report of the site
-page -> scope : site level, require_capability(viewsite)
-page --> js : the filters, with no rows
-alt no filter chosen
-  js --> actor : asks for a course, an activity or another filter
+A -> page : opens the report
+page --> A : filters
+A -> js : course, or A2 activity
+js -> ws : filters
+ws -> ws : needs_a_filter()
+alt A1 no course or activity
+  ws --> js : needsfilter
 else
-  actor -> js : chooses a filter
-  js -> service : filters, page
-  service -> query : rows(scope, filters)
-  query --> service : rows
-  service --> js : formatted rows
-  js --> actor : the table
+  ws -> q : count(), rows()
+  ws --> js : data, totalrecords
 end
+js --> A : rows, or the notice
 
 @enduml

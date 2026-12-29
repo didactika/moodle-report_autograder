@@ -2,21 +2,20 @@
 !theme plain
 skinparam linetype polyline
 skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
 
-actor "Teacher" as actor
-participant "Report row" as row
-participant "row_formatter" as formatter
+actor "Docente" as A
+participant "informe" as page
+participant "row_formatter" as f
 participant "grader_ui" as ui
+participant "pantalla de calificación de Moodle" as core
 
-formatter -> ui : can_use_assign_grader(cm)
-alt an assignment
-  formatter --> row : grade_user_url
-  actor -> row : grades the student
-  row --> actor : the grader of the assignment
-else a forum
-  formatter --> row : show_forum_grader
-  actor -> row : grades the student
-  row --> actor : the grader of the forum
-end
+A -> page : cmid
+page -> ui : get_forum_grade_context() (A1)
+page -> f : format_all()
+f -> ui : can_use_assign_grader()
+f --> page : enlace, o ninguno (A2)
+A -> page : Calificar al usuario
+page -> core : se abre en el estudiante
 
 @enduml

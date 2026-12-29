@@ -1,20 +1,34 @@
 @startuml
 !theme plain
-hide empty members
 skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
 top to bottom direction
 
-class "Administrator" as user <<actor>>
-class "Report page" as screen <<boundary>>
-class "Scope" as scope <<control>>
-class "Filters" as filters <<control>>
-class "Report query" as query <<control>>
-class "Decision" as decision <<entity>>
+actor "Administrator" as actor1
 
-user --> screen : 1: opens the report, chooses a filter
-screen --> scope : 2: site level, viewsite
-screen --> filters : 3: at least one filter?
-screen --> query : 4: the rows of the page
-query --> decision : 5: reads decisions and the gradebook
+package "Reading the report" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary "ViewSiteReportView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "ScopeController" as ScopeController
+    control "FilterController" as FilterController
+    control "ReportRowController" as ReportRowController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity "Capability" as Capability
+    entity "Filter" as Filter
+    entity "ReportRow" as ReportRow
+  }
+}
+
+actor1 -down-> view : 1: chooses a course
+view -down-> ScopeController : 2: checkAccess(site)
+ScopeController -down-> Capability : 3: isAllowed(site)
+view -down-> FilterController : 4: needsCourse(filters) : boolean
+FilterController -down-> Filter : 5: narrows()
+view -down-> ReportRowController : 6: listRows(filters, page) : rows
+ReportRowController -down-> ReportRow : 7: findPage(filters, page)
 
 @enduml

@@ -1,15 +1,27 @@
 @startuml
 !theme plain
+skinparam linetype polyline
 hide empty members
 hide circle
-skinparam linetype polyline
+skinparam nodesep 45
+skinparam ranksep 60
 top to bottom direction
 
-class Scope
-class ReportRow
-class Status
+class "ReportRow" as ReportRow
+class "Scope" as Scope
+class "Status" as Status
+class "Filter" as Filter
+class "GroupAccess" as GroupAccess
+class "GraderCandidate" as GraderCandidate
+class "Capability" as Capability
+class "GuidedTour" as GuidedTour
 
-Scope "1" -down- "0..*" ReportRow
-Status "1" -down- "0..*" ReportRow
+Scope "1" -up- "0..*" ReportRow : covers
+Status "1" -up- "0..*" ReportRow : classifies
+ReportRow "0..*" -down- "0..1" GraderCandidate : would be signed by
+Filter "0..*" .up.> "1" Scope : narrows
+GroupAccess "0..1" .up.> "1" Scope : limits
+Capability "1..*" .up.> "1" Scope : opens
+GuidedTour "0..1" .up.> "1" Scope : presents
 
 @enduml

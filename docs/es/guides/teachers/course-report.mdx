@@ -1,0 +1,23 @@
+---
+title: Seguir un curso entero
+summary: Mira en una sola tabla todas las actividades de un curso con Autograder activado.
+order: 20
+---
+
+Esta página es para docentes. Necesitas `report/autograder:viewcourse` en el curso, que los profesores con edición tienen por defecto, y Autograder activado en al menos una actividad.
+
+<Steps>
+1. Abre el curso y selecciona **Informes** en su menú.
+2. Selecciona **Informe de Autograder**.
+3. Para ver una actividad, abre **Actividad** y elígela. Puedes escribir parte de su nombre.
+</Steps>
+
+<Screenshot src="asset:rp-course.webp" alt="El informe de Autograder de un curso, con una fila por estudiante y actividad, y el estado, la fecha, la calificación y el calificador" caption="El informe de un curso." url="/report/autograder/index.php" width={1440} height={900} />
+
+Hay una fila por estudiante y actividad, así que un estudiante con dos actividades tiene dos filas. La búsqueda, los demás filtros y las páginas funcionan como en [el informe de una actividad](page:guides/teachers/activity-report).
+
+## Encontrar lo que falló
+
+Si tienes `report/autograder:viewfailed`, marca **Con error** en **Estado**. El botón rojo de cada fila dice por qué no se pudo dar la calificación.
+
+<Screenshot src="asset:rp-failed.webp" alt="El informe de un curso solo con los estudiantes con error, cada uno con el botón rojo de sus detalles" caption="Los estudiantes cuya calificación falló." url="/report/autograder/index.php" width={1440} height={900} />

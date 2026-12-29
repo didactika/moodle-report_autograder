@@ -19,17 +19,24 @@ Requirements: [README](../../../requirements/use-cases/viewReport/README.md)
 
 | Class | Stereotype | Responsibility |
 | --- | --- | --- |
-| Report page | boundary | Draws the table, the filters and the pages. |
-| Scope | control | Tells the level, the context and the capability. |
-| Group access | control | Limits the rows to the groups of the reader. |
-| Report query | control | Reads the rows of a page. |
-| Row formatter | control | Builds status, date, grade and grader. |
-| Decision | entity | What Autograder stored. |
+| ViewReportView | boundary | The page that the actor uses. |
+| ScopeController | control | Knows the level of the report and asks for its capability. |
+| ReportRowController | control | Reads a page of rows and prepares what each one shows. |
+| Capability | entity | The permission to read a level of the report, or to see the failures. |
+| GroupAccess | entity | The groups whose students the reader can see in an activity. |
+| ReportRow | entity | One student in one activity with Autograder on, as the reader sees it. |
+| Status | entity | What the row says of the student: pending, autograded, graded by a teacher, failed, not autograded or not submitted. |
+| GraderCandidate | entity | A teacher who could sign the grades of a course, or the fallback grader of the site. |
+
+## Alternative flows
+
+| ID | Classes and messages that handle it |
+| --- | --- |
+| A1 | `checkAccess` raises an error. |
+| A2 | `findVisible` returns no group. |
+| A3 | `findFor` returns nobody. |
+| A4 | `translateDecision` hides the failure. |
 
 ## Collaboration
 
 ![Collaboration](./collaboration.svg)
-
-## Notes
-
-The report reads only. Its three web-service functions are of type read and check the capability again.

@@ -1,13 +1,13 @@
 ---
 id: UC-003
 name: viewGraders
-title: Ver quién calificaría cada curso
+title: Ver quién podría calificar en cada curso
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-003 Ver quién calificaría cada curso — realización del diseño
+# UC-003 Ver quién podría calificar en cada curso — realización del diseño
 
 | Resumen | Requisitos | Análisis | Diseño | Implementación | Pruebas |
 | --- | --- | --- | --- | --- | --- |
@@ -19,9 +19,10 @@ Análisis: [README](../../../analysis/use-cases/viewGraders/README.md)
 
 | Elemento de diseño | Tipo | Código |
 | --- | --- | --- |
-| `graders.php` | página | `graders.php` |
-| `grader_list::graders_of` | servicio | `classes/local/page/grader_list.php:66` |
-| `grader_list::students_of` | servicio | `classes/local/page/grader_list.php:103` |
+| `graders.php` | página | `graders.php:109` |
+| `report_autograder/graders` | plantilla | `@templates/graders.mustache` |
+| `grader_list::overview` | método | `classes/local/page/grader_list.php:251` |
+| `grader_list::students_of` | método | `classes/local/page/grader_list.php:129` |
 
 ## Secuencia
 
@@ -31,11 +32,11 @@ Análisis: [README](../../../analysis/use-cases/viewGraders/README.md)
 
 | Operación | Entrada | Salida | Errores |
 | --- | --- | --- | --- |
-| `graders.php?courseid=&students=` | el curso y, si se piden, los estudiantes | la página con los calificadores, los recuentos y los estudiantes | sin capacidad, curso no encontrado |
+| `graders.php` | `courseid`, `search`, `filter`, `page`, `perpage` | la página | falta `report/autograder:viewsite` o `report/autograder:viewcourse` |
 
 ## Datos que toca
 
 | Tabla o entidad | Operación |
 | --- | --- |
-| `local_autograder_decision` | lectura |
-| `user_enrolments` | lectura |
+| `local_autograder_config`, `course` | lectura |
+| `user`, `user_enrolments`, `role_assignments` | lectura |
