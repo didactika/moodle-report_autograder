@@ -23,7 +23,7 @@ The pages of the report use these functions, over AJAX. They only read, need a s
 | `sortcolumn`, `sortdir` | `user_name` or `completed_at_sort`, and `asc` or `desc` |
 | `withtotal` | Whether to count the rows and the students of each status. Not needed to turn a page |
 
-It returns `data`, `totalrecords`, `statuscounts`, `page`, `limit` and `needsfilter`, which is true when the site report has no course or activity.
+It returns `data`, `totalrecords`, `statuscounts` (how many rows the filter of each status returns), `page`, `limit` and `needsfilter`, which is true when the site report has no course or activity.
 
 ## `report_autograder_search_filter_options`
 

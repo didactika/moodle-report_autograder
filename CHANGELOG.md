@@ -25,6 +25,10 @@ its own $plugin->release line -- no need to reconcile entries across branches.
 
 ### Fixed
 
+- The message of the site report that waits for a filter asks only for a course or an activity, the two filters that show its rows.
+- The number beside **Not autograded** in the status filter counts the failed rows that the filter lists for those who may see failures.
+- The grade that a forum is going to get with a scale is read from the scale of the whole forum grade, not from the one of its ratings.
+- The Spanish interface says **guía de evaluación** for a marking guide.
 - The usual periods of the date filter, such as **Today**, are counted from the current day in the time zone of the person in Moodle, not in the one of the browser. The days of the filter are also read in that time zone, not in the one of the server, and a date that does not exist is ignored.
 
 ## [1.3.2-m503] - 2026-12-28

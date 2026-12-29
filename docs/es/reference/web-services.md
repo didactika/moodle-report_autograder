@@ -23,7 +23,7 @@ Las páginas del informe usan estas funciones, por AJAX. Solo leen, necesitan un
 | `sortcolumn`, `sortdir` | `user_name` o `completed_at_sort`, y `asc` o `desc` |
 | `withtotal` | Si se cuentan las filas y los estudiantes de cada estado. No hace falta al pasar de página |
 
-Devuelve `data`, `totalrecords`, `statuscounts`, `page`, `limit` y `needsfilter`, que es verdadero cuando el informe del sitio no tiene curso ni actividad.
+Devuelve `data`, `totalrecords`, `statuscounts` (cuántas filas devuelve el filtro de cada estado), `page`, `limit` y `needsfilter`, que es verdadero cuando el informe del sitio no tiene curso ni actividad.
 
 ## `report_autograder_search_filter_options`
 

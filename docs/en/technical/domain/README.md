@@ -49,10 +49,10 @@ The vertical position of an entity expresses its importance to the project objec
 | RN-002 | The site report shows rows only when a course or an activity is chosen, so it never asks about every enrolment of the site at once. | Scope, Filter | `classes/local/query/filters.php:250`, `classes/external/get_report.php:209` |
 | RN-003 | Only those with `report/autograder:viewfailed` see the failures and their reasons. The others see those students as not autograded. | Status, Capability | `classes/local/format/status.php:64`, `classes/local/query/scope.php:169` |
 | RN-004 | In an activity with separate groups, a teacher sees only the students of the groups they can see. | GroupAccess, ReportRow | `classes/local/groups/group_access.php:100`, `classes/local/query/report_query.php:443` |
-| RN-005 | A pending row shows the grade that the student would receive now and the teacher who would sign it. | ReportRow, GraderCandidate | `classes/local/format/provisional_grade.php:46`, `classes/local/format/row_formatter.php:231` |
+| RN-005 | A pending row shows the grade that the student would receive now and the teacher who would sign it. That of a forum is its whole forum grade, not that of its ratings. | ReportRow, GraderCandidate | `classes/local/format/provisional_grade.php:46`, `classes/local/format/row_formatter.php:231` |
 | RN-006 | The plugin only reads: it never grades, and never changes a decision. | ReportRow | `db/services.php:28` |
 | RN-007 | A student who cannot open the activity because of its access restrictions is not listed as not submitted. | ReportRow, Scope | `classes/local/availability/availability_access.php:72`, `classes/local/query/report_query.php:312` |
-| RN-008 | The number of students of each status takes in every other filter, but not the status. | Filter, Status | `classes/local/query/report_query.php:77` |
+| RN-008 | The number of students of each status takes in every other filter, but not the status. It is the number of rows that the filter of that status lists. | Filter, Status | `classes/local/query/report_query.php:77` |
 | RN-009 | A list shows 12 rows a page, and offers 24, 48, 96 and all. All is up to 1,000 rows in the report and 2,000 in the graders page. | Filter | `classes/external/get_report.php:223`, `classes/local/page/grader_list.php:232` |
 | RN-010 | The days of a period are those of the time zone of the reader. | Filter | `classes/local/query/filters.php:128` |
 | RN-011 | The guided tour is added once. If the site already has it, changed or not, it stays as it is. | GuidedTour | `lib.php:97` |

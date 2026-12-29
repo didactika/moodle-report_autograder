@@ -27,4 +27,7 @@ Design: [README](../../../design/use-cases/gradeFromReport/README.md)
 
 | Test | Covers | Location | Result |
 | --- | --- | --- | --- |
-| No automated test | A1, A2 |  | not run |
+| Each row of an assignment links to its grader | main flow | `tests/external/get_report_test.php:190` | passing |
+| The rows of a forum offer its grader | A1 | `tests/external/get_report_test.php:239` | passing |
+| Who cannot grade gets no link | A2 | `tests/external/get_report_test.php:206` | passing |
+| The course report has no grading links | A2 | `tests/external/get_report_test.php:226` | passing |

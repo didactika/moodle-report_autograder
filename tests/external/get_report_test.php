@@ -132,6 +132,134 @@ final class get_report_test extends \advanced_testcase {
     }
 
     /**
+     * The number of each status is the number of rows that filtering by it returns, whether or not failures can be seen.
+     *
+     * @param bool $canseefailures Whether the reader holds report/autograder:viewfailed.
+     * @dataProvider failure_visibility_provider
+     */
+    public function test_each_status_count_matches_the_rows_of_its_filter(bool $canseefailures): void {
+        global $DB;
+
+        $userids = array_keys(get_enrolled_users(\context_course::instance($this->course->id), 'mod/assign:submit'));
+        sort($userids);
+        foreach (['failed', 'cancelled'] as $index => $decision) {
+            $DB->insert_record('local_autograder_decision', (object) [
+                'cmid' => (int) $this->cm->id,
+                'courseid' => (int) $this->course->id,
+                'userid' => $userids[$index],
+                'status' => $decision,
+                'baselineduedate' => time(),
+                'duedatereason' => 'submission',
+                'scheduledgradetime' => time(),
+                'timecreated' => time(),
+                'timemodified' => time(),
+            ]);
+        }
+        if (!$canseefailures) {
+            $reader = $this->getDataGenerator()->create_and_enrol($this->course, 'editingteacher');
+            $this->setUser($reader);
+        }
+
+        $counts = array_column($this->call(['cmid' => (int) $this->cm->id])['statuscounts'], 'count', 'key');
+
+        $this->assertSame(2, $counts['notautograded'], 'The cancelled and the failed decision.');
+        foreach ($counts as $status => $count) {
+            $filtered = $this->call([
+                'cmid' => (int) $this->cm->id,
+                'filters' => [['name' => 'status', 'value' => $status]],
+            ]);
+            $this->assertSame($count, $filtered['totalrecords'], "The rows of {$status}.");
+        }
+    }
+
+    /**
+     * Whether the reader may see the failures.
+     *
+     * @return array<string, array{bool}>
+     */
+    public static function failure_visibility_provider(): array {
+        return [
+            'with the capability' => [true],
+            'without the capability' => [false],
+        ];
+    }
+
+    /**
+     * On the report of an assignment, each row links to the grading screen for that student.
+     */
+    public function test_each_row_of_an_assignment_links_to_its_grader(): void {
+        $rows = $this->call(['cmid' => (int) $this->cm->id])['data'];
+
+        $this->assertCount(3, $rows);
+        foreach ($rows as $row) {
+            $url = new \moodle_url($row['grade_user_url']);
+            $this->assertStringContainsString('/mod/assign/view.php', $url->out_omit_querystring());
+            $this->assertEquals((int) $this->cm->id, $url->get_param('id'));
+            $this->assertSame('grader', $url->get_param('action'));
+        }
+        $this->assertCount(3, array_unique(array_column($rows, 'grade_user_url')));
+    }
+
+    /**
+     * A reader who may not grade the assignment is offered no link to the grader.
+     */
+    public function test_a_reader_who_cannot_grade_gets_no_grading_link(): void {
+        global $DB;
+
+        $context = \context_module::instance($this->cm->id);
+        $roleid = (int) $DB->get_field('role', 'id', ['shortname' => 'editingteacher'], MUST_EXIST);
+        assign_capability('mod/assign:grade', CAP_PROHIBIT, $roleid, $context->id, true);
+        $reader = $this->getDataGenerator()->create_and_enrol($this->course, 'editingteacher');
+        $this->setUser($reader);
+
+        $rows = $this->call(['cmid' => (int) $this->cm->id])['data'];
+
+        $this->assertCount(3, $rows);
+        foreach ($rows as $row) {
+            $this->assertArrayNotHasKey('grade_user_url', $row);
+        }
+    }
+
+    /**
+     * The course report offers no grading link: the grading screens are opened from the report of the activity.
+     */
+    public function test_the_course_report_has_no_grading_links(): void {
+        $rows = $this->call(['courseid' => (int) $this->course->id])['data'];
+
+        $this->assertNotEmpty($rows);
+        foreach ($rows as $row) {
+            $this->assertArrayNotHasKey('grade_user_url', $row);
+            $this->assertArrayNotHasKey('show_forum_grader', $row);
+        }
+    }
+
+    /**
+     * On the report of a forum, the rows offer the grader of the forum instead of a link.
+     */
+    public function test_the_rows_of_a_forum_offer_the_forum_grader(): void {
+        $forum = $this->getDataGenerator()->create_module('forum', ['course' => $this->course->id, 'grade_forum' => 100]);
+        $cm = get_coursemodule_from_instance('forum', $forum->id, $this->course->id, false, MUST_EXIST);
+        config_repository::upsert_for_cm(
+            (int) $cm->id,
+            (int) $this->course->id,
+            true,
+            'point',
+            70.0,
+            null,
+            DAYSECS,
+            (int) $this->teacher->id
+        );
+
+        $rows = $this->call(['cmid' => (int) $cm->id])['data'];
+
+        $this->assertNotEmpty($rows);
+        foreach ($rows as $row) {
+            $this->assertTrue($row['show_forum_grader']);
+            $this->assertArrayNotHasKey('grade_user_url', $row);
+        }
+    }
+
+    /**
      * Paging is the server's job, so it has to be the server that limits.
      */
     public function test_it_pages_on_the_server(): void {
@@ -188,7 +316,7 @@ final class get_report_test extends \advanced_testcase {
      *
      * Unfiltered it asks the database about every gradable enrolment on the
      * site at once, which is the one question here big enough to hold the
-     * database down on its own. Any filter is enough to let it run.
+     * database down on its own. A course or an activity lets it run.
      */
     public function test_the_site_report_waits_for_a_filter(): void {
         $waiting = $this->call([]);
