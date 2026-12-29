@@ -28,4 +28,6 @@ Diseño: [README](../../../design/use-cases/importTour/README.md)
 
 | Prueba | Cubre | Ubicación | Resultado |
 | --- | --- | --- | --- |
+| El recorrido se añade una sola vez | flujo principal, A1, RN-011 | `tests/tour_test.php:68` | pasa |
+| La definición usa textos que existen y dice a qué apunta | flujo principal | `tests/tour_test.php:40` | pasa |
 | Sin prueba automática | A1, A2, A3 |  | sin ejecutar |

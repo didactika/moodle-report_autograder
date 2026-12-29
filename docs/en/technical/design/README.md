@@ -38,6 +38,8 @@ The level comes from `classes/local/query/scope.php:77`, and the page and the se
 | `failed` | Failed, or Not autograded without the capability |
 | `cancelled`, `skipped` | Not autograded |
 
+The **Not autograded** filter also lists the `failed` rows to whoever may see failures, and its number counts them.
+
 The translation is in `classes/local/format/status.php:64`.
 
 ## Design classes

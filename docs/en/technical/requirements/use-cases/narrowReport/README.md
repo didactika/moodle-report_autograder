@@ -70,7 +70,7 @@ How it is done: [Follow a whole course](page:guides/teachers/course-report).
 | RN-002 | The site report shows rows only when a course or an activity is chosen, so it never asks about every enrolment of the site at once. |
 | RN-003 | Only those with `report/autograder:viewfailed` see the failures and their reasons. The others see those students as not autograded. |
 | RN-004 | In an activity with separate groups, a teacher sees only the students of the groups they can see. |
-| RN-008 | The number of students of each status takes in every other filter, but not the status. |
+| RN-008 | The number of students of each status takes in every other filter, but not the status. It is the number of rows that the filter of that status lists. |
 | RN-009 | A list shows 12 rows a page, and offers 24, 48, 96 and all. All is up to 1,000 rows in the report and 2,000 in the graders page. |
 | RN-010 | The days of a period are those of the time zone of the reader. |
 

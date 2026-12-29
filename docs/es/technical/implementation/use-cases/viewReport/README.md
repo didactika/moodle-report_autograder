@@ -33,9 +33,10 @@ Diseño: [README](../../../design/use-cases/viewReport/README.md)
 | --- | --- | --- | --- |
 | El informe de una actividad muestra a todos los estudiantes | flujo principal, RN-001 | `tests/local/report_query_test.php:101` | pasa |
 | El informe de un curso abarca sus actividades | flujo principal | `tests/local/report_query_test.php:136` | pasa |
-| Se rechaza a quien no puede ver el informe | A1 | `tests/external/get_report_test.php:132` | pasa |
+| Se rechaza a quien no puede ver el informe | A1 | `tests/external/get_report_test.php:260` | pasa |
 | Un docente sin grupo no ve estudiantes | A2, RN-004 | `tests/local/group_access_test.php:191` | pasa |
 | Una fila que nadie puede calificar lo dice | A3 | `tests/local/prospective_grader_test.php:100` | pasa |
 | Los fallos solo los filtra quien los ve | A4, RN-003 | `tests/local/report_query_test.php:351` | pasa |
 | Una fila pendiente nombra al docente que firmará | RN-005 | `tests/local/prospective_grader_test.php:85` | pasa |
 | Una actividad restringida muestra solo a los estudiantes que admite | RN-007 | `tests/local/availability_access_test.php:37` | pasa |
+| Un foro con dos escalas promete la calificación de todo el foro | RN-005 | `tests/local/provisional_grade_test.php:102` | pasa |

@@ -70,7 +70,7 @@ Cómo se hace: [Seguir un curso entero](page:guides/teachers/course-report).
 | RN-002 | El informe del sitio muestra filas solo cuando se elige un curso o una actividad, de modo que nunca pregunta por todas las matrículas del sitio a la vez. |
 | RN-003 | Solo quien tiene `report/autograder:viewfailed` ve los fallos y sus motivos. Los demás ven a esos estudiantes como no autocalificados. |
 | RN-004 | En una actividad con grupos separados, un docente ve solo a los estudiantes de los grupos que puede ver. |
-| RN-008 | El número de estudiantes de cada estado tiene en cuenta todos los demás filtros, pero no el estado. |
+| RN-008 | El número de estudiantes de cada estado tiene en cuenta todos los demás filtros, pero no el estado. Es el número de filas que muestra el filtro de ese estado. |
 | RN-009 | Una lista muestra 12 filas por página, y ofrece 24, 48, 96 y todas. Todas son hasta 1000 filas en el informe y 2000 en la página de calificadores. |
 | RN-010 | Los días de un periodo son los de la zona horaria del lector. |
 

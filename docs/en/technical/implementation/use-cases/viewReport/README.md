@@ -33,9 +33,10 @@ Design: [README](../../../design/use-cases/viewReport/README.md)
 | --- | --- | --- | --- |
 | The report of an activity lists every student | main flow, RN-001 | `tests/local/report_query_test.php:101` | passing |
 | The report of a course covers its activities | main flow | `tests/local/report_query_test.php:136` | passing |
-| Who may not see the report is refused | A1 | `tests/external/get_report_test.php:132` | passing |
+| Who may not see the report is refused | A1 | `tests/external/get_report_test.php:260` | passing |
 | A teacher in no group sees no students | A2, RN-004 | `tests/local/group_access_test.php:191` | passing |
 | A row that nobody can grade says so | A3 | `tests/local/prospective_grader_test.php:100` | passing |
 | Failures can be filtered only by those who see them | A4, RN-003 | `tests/local/report_query_test.php:351` | passing |
 | A pending row names the teacher who will sign | RN-005 | `tests/local/prospective_grader_test.php:85` | passing |
 | A restricted activity lists only the students it admits | RN-007 | `tests/local/availability_access_test.php:37` | passing |
+| A forum with two scales promises the whole forum grade | RN-005 | `tests/local/provisional_grade_test.php:102` | passing |

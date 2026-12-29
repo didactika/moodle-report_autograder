@@ -98,6 +98,7 @@ final class provisional_grade {
             'itemmodule' => $row->modname,
             'iteminstance' => $row->instance,
             'courseid' => $row->courseid,
+            'itemnumber' => eligibility::grade_itemnumber($row->modname),
         ]);
 
         if (!$item || empty($item->scaleid)) {

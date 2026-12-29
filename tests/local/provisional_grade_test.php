@@ -97,6 +97,40 @@ final class provisional_grade_test extends \advanced_testcase {
     }
 
     /**
+     * A forum with a scale for its ratings and another for the whole forum grade promises the item of the whole forum scale.
+     */
+    public function test_a_forum_scale_grade_is_read_from_the_whole_forum_scale(): void {
+        global $CFG;
+        require_once($CFG->dirroot . '/rating/lib.php');
+
+        $generator = $this->getDataGenerator();
+        $ratings = $generator->create_scale(['scale' => 'Weak,Fine,Strong']);
+        $whole = $generator->create_scale(['scale' => 'Fail,Pass,Merit']);
+        $forum = $generator->create_module('forum', [
+            'course' => $this->course->id,
+            'assessed' => RATING_AGGREGATE_AVERAGE,
+            'scale' => -$ratings->id,
+            'grade_forum' => -$whole->id,
+        ]);
+        $cm = get_coursemodule_from_instance('forum', $forum->id, $this->course->id, false, MUST_EXIST);
+        config_repository::upsert_for_cm(
+            (int) $cm->id,
+            (int) $this->course->id,
+            true,
+            'scale',
+            2.0,
+            null,
+            0,
+            (int) $this->teacher->id
+        );
+
+        $result = provisional_grade::for_row($this->row($cm));
+
+        $this->assertNull($result['problem']);
+        $this->assertSame('Pass', $result['display']);
+    }
+
+    /**
      * With no grade configured there is nothing to promise, and the column
      * says so instead of inventing one.
      */

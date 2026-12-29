@@ -28,4 +28,6 @@ Design: [README](../../../design/use-cases/importTour/README.md)
 
 | Test | Covers | Location | Result |
 | --- | --- | --- | --- |
+| The tour is added only once | main flow, A1, RN-011 | `tests/tour_test.php:68` | passing |
+| The definition uses existing texts and says what it points at | main flow | `tests/tour_test.php:40` | passing |
 | No automated test | A1, A2, A3 |  | not run |

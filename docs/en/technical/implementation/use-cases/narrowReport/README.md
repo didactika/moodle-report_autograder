@@ -29,10 +29,11 @@ Design: [README](../../../design/use-cases/narrowReport/README.md)
 
 | Test | Covers | Location | Result |
 | --- | --- | --- | --- |
-| The service honours the filters | main flow | `tests/external/get_report_test.php:118` | passing |
+| The service honours the filters | main flow | `tests/external/get_report_test.php:246` | passing |
 | The activity search finds a name | A1 | `tests/page_test.php:193` | passing |
 | The search of every course is only for the site report | A1 | `tests/external/search_filter_options_test.php:36` | passing |
 | The status filter follows what the reader sees | RN-003 | `tests/local/report_query_test.php:327` | passing |
 | The days are those of the time zone of the reader | RN-010 | `tests/local/report_query_test.php:424` | passing |
 | Choosing a group narrows the table | RN-004 | `tests/local/group_access_test.php:223` | passing |
+| The number of each status is that of the rows its filter lists | RN-003, RN-008 | `tests/external/get_report_test.php:108` | passing |
 | No automated test | A2, A3 |  | not run |

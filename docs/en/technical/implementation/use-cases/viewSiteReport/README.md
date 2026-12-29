@@ -29,8 +29,8 @@ Design: [README](../../../design/use-cases/viewSiteReport/README.md)
 
 | Test | Covers | Location | Result |
 | --- | --- | --- | --- |
-| The site report waits for a filter | main flow, A1, RN-002 | `tests/external/get_report_test.php:161` | passing |
-| The course and the site reports answer too | main flow | `tests/external/get_report_test.php:143` | passing |
+| The site report waits for a filter | main flow, A1, RN-002 | `tests/external/get_report_test.php:289` | passing |
+| The course and the site reports answer too | main flow | `tests/external/get_report_test.php:271` | passing |
 | The site report covers every course | main flow | `tests/local/report_query_test.php:156` | passing |
 | The extra columns show only where they mean something | main flow, step 3 | `tests/page_test.php:119` | passing |
 | No automated test | A2 |  | not run |

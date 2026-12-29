@@ -38,6 +38,8 @@ El nivel sale de `classes/local/query/scope.php:77`, y la página y los servicio
 | `failed` | Con error, o No autocalificado sin la capacidad |
 | `cancelled`, `skipped` | No autocalificado |
 
+El filtro **No autocalificado** muestra además las filas `failed` a quien puede ver los fallos, y su número las cuenta.
+
 La traducción está en `classes/local/format/status.php:64`.
 
 ## Clases de diseño

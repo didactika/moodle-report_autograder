@@ -177,22 +177,24 @@ class get_report extends external_api {
     /**
      * The students of each status, in the order that the status filter lists them.
      *
+     * Each number is the count of rows that filtering by that status returns, so a failed decision counts both as failed and as
+     * not autograded for a viewer who may see failures.
+     *
      * @param scope $scope
      * @param filters $filters
      * @return array[] The key, the label and the count of each status.
      */
     private static function status_counts(scope $scope, filters $filters): array {
         $canseefailures = $scope->can_see_failures();
-        $totals = [];
-
-        foreach (report_query::status_counts($scope, $filters) as $decisionstatus => $count) {
-            $key = status::from_decision($decisionstatus, $canseefailures);
-            $totals[$key] = ($totals[$key] ?? 0) + $count;
-        }
+        $bydecision = report_query::status_counts($scope, $filters);
 
         $counts = [];
         foreach (status::filterable($canseefailures) as $key) {
-            $counts[] = ['key' => $key, 'label' => status::label($key), 'count' => $totals[$key] ?? 0];
+            $count = $key === status::NOT_ENGAGED ? ($bydecision[''] ?? 0) : 0;
+            foreach (status::decision_statuses($key) as $decisionstatus) {
+                $count += $bydecision[$decisionstatus] ?? 0;
+            }
+            $counts[] = ['key' => $key, 'label' => status::label($key), 'count' => $count];
         }
 
         return $counts;
@@ -201,10 +203,8 @@ class get_report extends external_api {
     /**
      * Whether this report refuses to run until it is narrowed.
      *
-     * Only the site-wide one ever does, and only while nothing narrows it.
-     * Any filter is enough — a course, an activity, a status, a name — since
-     * each of them cuts the query down to something a database can answer
-     * without being held down by it.
+     * Only the site-wide one ever does, and only while neither a course nor an activity is chosen: any other filter narrows what
+     * comes back but not what the database has to look at.
      *
      * @param scope $scope
      * @param filters $filters

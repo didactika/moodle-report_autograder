@@ -73,7 +73,7 @@ How it is done: [Read the report of an activity](page:guides/teachers/activity-r
 | RN-001 | There is one row for each student and activity with Autograder on. A student with no decision appears as not submitted. |
 | RN-003 | Only those with `report/autograder:viewfailed` see the failures and their reasons. The others see those students as not autograded. |
 | RN-004 | In an activity with separate groups, a teacher sees only the students of the groups they can see. |
-| RN-005 | A pending row shows the grade that the student would receive now and the teacher who would sign it. |
+| RN-005 | A pending row shows the grade that the student would receive now and the teacher who would sign it. That of a forum is its whole forum grade, not that of its ratings. |
 | RN-006 | The plugin only reads: it never grades, and never changes a decision. |
 | RN-007 | A student who cannot open the activity because of its access restrictions is not listed as not submitted. |
 | RN-009 | A list shows 12 rows a page, and offers 24, 48, 96 and all. All is up to 1,000 rows in the report and 2,000 in the graders page. |

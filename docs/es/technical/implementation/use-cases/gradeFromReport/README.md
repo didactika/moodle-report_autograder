@@ -27,4 +27,7 @@ Diseño: [README](../../../design/use-cases/gradeFromReport/README.md)
 
 | Prueba | Cubre | Ubicación | Resultado |
 | --- | --- | --- | --- |
-| Sin prueba automática | A1, A2 |  | sin ejecutar |
+| Cada fila de una tarea enlaza con su calificador | flujo principal | `tests/external/get_report_test.php:158` | pasa |
+| Las filas de un foro ofrecen su calificador | A1 | `tests/external/get_report_test.php:207` | pasa |
+| Quien no puede calificar no recibe el enlace | A2 | `tests/external/get_report_test.php:174` | pasa |
+| El informe del curso no tiene enlaces para calificar | A2 | `tests/external/get_report_test.php:194` | pasa |

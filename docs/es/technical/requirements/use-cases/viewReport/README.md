@@ -73,7 +73,7 @@ Cómo se hace: [Leer el informe de una actividad](page:guides/teachers/activity-
 | RN-001 | Hay una fila por cada estudiante y actividad con Autograder activado. Un estudiante sin decisión aparece como sin entregar. |
 | RN-003 | Solo quien tiene `report/autograder:viewfailed` ve los fallos y sus motivos. Los demás ven a esos estudiantes como no autocalificados. |
 | RN-004 | En una actividad con grupos separados, un docente ve solo a los estudiantes de los grupos que puede ver. |
-| RN-005 | Una fila pendiente muestra la calificación que recibiría ahora el estudiante y el docente que la firmaría. |
+| RN-005 | Una fila pendiente muestra la calificación que recibiría ahora el estudiante y el docente que la firmaría. La de un foro es la calificación de todo el foro, no la de sus valoraciones. |
 | RN-006 | El plugin solo lee: nunca califica y nunca cambia una decisión. |
 | RN-007 | Un estudiante que no puede abrir la actividad por sus restricciones de acceso no aparece como sin entregar. |
 | RN-009 | Una lista muestra 12 filas por página, y ofrece 24, 48, 96 y todas. Todas son hasta 1000 filas en el informe y 2000 en la página de calificadores. |

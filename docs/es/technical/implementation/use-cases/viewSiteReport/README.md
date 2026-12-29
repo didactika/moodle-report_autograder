@@ -29,8 +29,8 @@ Diseño: [README](../../../design/use-cases/viewSiteReport/README.md)
 
 | Prueba | Cubre | Ubicación | Resultado |
 | --- | --- | --- | --- |
-| El informe del sitio espera un filtro | flujo principal, A1, RN-002 | `tests/external/get_report_test.php:161` | pasa |
-| Los informes del curso y del sitio también responden | flujo principal | `tests/external/get_report_test.php:143` | pasa |
+| El informe del sitio espera un filtro | flujo principal, A1, RN-002 | `tests/external/get_report_test.php:289` | pasa |
+| Los informes del curso y del sitio también responden | flujo principal | `tests/external/get_report_test.php:271` | pasa |
 | El informe del sitio abarca todos los cursos | flujo principal | `tests/local/report_query_test.php:156` | pasa |
 | Las columnas añadidas aparecen solo donde aportan algo | flujo principal, step 3 | `tests/page_test.php:119` | pasa |
 | Sin prueba automática | A2 |  | sin ejecutar |
