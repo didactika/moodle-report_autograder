@@ -19,17 +19,23 @@ Diseño: [README](../../../design/use-cases/narrowReport/README.md)
 
 | Elemento | Tipo | Ubicación | Verificado |
 | --- | --- | --- | --- |
-| `filters` | clase | `classes/local/query/filters.php` | sí |
-| `report_query` | clase | `classes/local/query/report_query.php` | sí |
-| `search_filter_options` | servicio web | `classes/external/search_filter_options.php` | sí |
-| Menús de filtro y el botón que los quita | componente React | `js/esm/src/components/Filters.tsx`, `js/esm/src/components/ui.tsx` (`Menu`, `SelectMenu`), `js/esm/src/Report.tsx` | sí |
-| Paginador | componente React | `js/esm/src/components/ui.tsx` (`Pager`), `js/esm/src/lib/paging.ts` | sí |
-| Campo de búsqueda con el botón que lo vacía | Componente React | `js/esm/src/components/ui.tsx` (`SearchBox`) | sí |
+| `StatusMenu` | componente de React | `js/esm/src/components/Filters.tsx:30` | sí |
+| `filters::from_request` | método | `classes/local/query/filters.php:63` | sí |
+| `search_filter_options::execute` | servicio web | `classes/external/search_filter_options.php:109` | sí |
+| `report_query::apply_filters` | método | `classes/local/query/report_query.php:501` | sí |
+| `report_query::status_counts` | método | `classes/local/query/report_query.php:77` | sí |
 
 ## Pruebas
 
-| Prueba | Cubre | Ubicación |
-| --- | --- | --- |
-| Los recuentos de los estados, dentro de los filtros | flujo principal, RN-008 | `tests/external/get_report_test.php` |
-| Las opciones de los selectores | flujo principal | `tests/external/search_filter_options_test.php` |
-| Un estado puede elegirse y volver a limpiarse | flujo principal | `tests/behat/report.feature` |
+| Prueba | Cubre | Ubicación | Resultado |
+| --- | --- | --- | --- |
+| La búsqueda acota la tabla al escribir el nombre | flujo principal, step 1 | `tests/behat/report.feature:45` | pasa |
+| Un estado se elige y se quita | flujo principal, step 3 | `tests/behat/report.feature:53` | pasa |
+| Se cuentan los estudiantes de cada estado | RN-008 | `tests/external/get_report_test.php:105` | pasa |
+| El servicio respeta los filtros | flujo principal | `tests/external/get_report_test.php:150` | pasa |
+| La búsqueda de actividades encuentra un nombre | A1 | `tests/page_test.php:195` | pasa |
+| La búsqueda de todos los cursos es solo para el informe del sitio | A1 | `tests/external/search_filter_options_test.php:36` | pasa |
+| El filtro de estado sigue lo que ve el lector | RN-003 | `tests/local/report_query_test.php:327` | pasa |
+| Los días son los de la zona horaria del lector | RN-010 | `tests/local/report_query_test.php:424` | pasa |
+| Elegir un grupo acota la tabla | RN-004 | `tests/local/group_access_test.php:223` | pasa |
+| Sin prueba automática | A2, A3 |  | sin ejecutar |

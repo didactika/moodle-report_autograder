@@ -1,0 +1,13 @@
+entry_point,kind,location,use_case,reason
+report_autograder_get_graders_overview,web service,classes/external/get_graders_overview.php:59,viewGraders,
+report_autograder_get_graders,web service,classes/external/get_graders.php:67,viewGraders,
+report_autograder_get_report,web service,classes/external/get_report.php:99,viewReport,
+report_autograder_search_filter_options,web service,classes/external/search_filter_options.php:109,narrowReport,
+privacy provider,privacy,classes/privacy/provider.php:35,,It declares that the plugin saves no personal data; there is nothing to export or delete
+xmldb_report_autograder_install,setup,db/install.php:31,importTour,
+xmldb_report_autograder_upgrade,setup,db/upgrade.php:32,importTour,
+graders.php,page,graders.php:29,viewGraders,
+index.php,page,index.php:29,viewReport,
+extend_navigation_module,event,lib.php:34,viewReport,
+extend_navigation_course,event,lib.php:66,viewReport,
+settings.php,settings,settings.php:33,viewSiteReport,

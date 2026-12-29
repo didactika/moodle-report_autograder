@@ -2,6 +2,10 @@
   "project": "report_autograder",
   "outDir": "docs/en/technical",
   "docLanguage": "en",
+  "languages": {
+    "en": "docs/en/technical",
+    "es": "docs/es/technical"
+  },
   "codeRoot": "classes",
   "paths": {
     "domain": "domain",
@@ -54,9 +58,17 @@
   },
   "targetStack": {
     "language": "PHP, TypeScript",
-    "framework": "Moodle report plugin, React",
-    "persistence": "Moodle XMLDB (read only)",
+    "framework": "Moodle report plugin",
+    "persistence": "Moodle XMLDB",
     "testing": "PHPUnit, Behat"
   },
-  "traceTag": "@rup"
+  "traceTag": "@rup",
+  "profile": "complete",
+  "interface": "screens",
+  "origin": "code",
+  "writtenBy": {
+    "edition": "pro",
+    "version": "2.2.1"
+  },
+  "base": "origin/MOODLE_400_STABLE"
 }

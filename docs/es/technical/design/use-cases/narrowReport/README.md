@@ -19,12 +19,11 @@ Análisis: [README](../../../analysis/use-cases/narrowReport/README.md)
 
 | Elemento de diseño | Tipo | Código |
 | --- | --- | --- |
-| `get_report::execute` | servicio web | `classes/external/get_report.php:93` |
-| `filters::from_request` | servicio | `classes/local/query/filters.php:63` |
-| `filters::without_statuses` | servicio | `classes/local/query/filters.php:172` |
-| `report_query::status_counts` | servicio | `classes/local/query/report_query.php:77` |
+| `StatusMenu` | componente de React | `js/esm/src/components/Filters.tsx:30` |
+| `filters::from_request` | método | `classes/local/query/filters.php:63` |
 | `search_filter_options::execute` | servicio web | `classes/external/search_filter_options.php:109` |
-| `page_context::filters` | servicio | `classes/local/page/page_context.php:51` |
+| `report_query::apply_filters` | método | `classes/local/query/report_query.php:501` |
+| `report_query::status_counts` | método | `classes/local/query/report_query.php:77` |
 
 ## Secuencia
 
@@ -34,12 +33,12 @@ Análisis: [README](../../../analysis/use-cases/narrowReport/README.md)
 
 | Operación | Entrada | Salida | Errores |
 | --- | --- | --- | --- |
-| `report_autograder_search_filter_options(type, query, cmid, courseid, filtercourseid)` | lo que se busca y el informe al que pertenece | hasta treinta opciones | sin capacidad |
-| `report_autograder_get_report(..., filters, withtotal)` | los filtros | las filas, el total y `statuscounts` | sin capacidad, filtro no válido |
+| `report_autograder_search_filter_options` | `type` (`course`, `activity`, `anycourse`), `query`, `cmid`, `courseid`, `filtercourseid` | 30 opciones como mucho | falta la capacidad del nivel |
+| `report_autograder_get_report` | `filters`: `searchname`, `grading_date_from`, `grading_date_to`, `status`, `courseid`, `cmid`, `groupid` | `data`, `totalrecords`, `statuscounts` | falta la capacidad del nivel |
 
 ## Datos que toca
 
 | Tabla o entidad | Operación |
 | --- | --- |
-| `local_autograder_decision` | lectura |
-| `local_autograder_config` | lectura |
+| `local_autograder_config`, `local_autograder_decision` | lectura |
+| `course`, `course_modules`, `user`, `groups_members` | lectura |
