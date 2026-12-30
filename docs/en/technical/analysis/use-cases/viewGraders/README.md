@@ -1,13 +1,13 @@
 ---
 id: UC-003
 name: viewGraders
-title: See who would grade each course
+title: View who could grade each course
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-003 See who would grade each course — analysis realization
+# UC-003 View who could grade each course — analysis realization
 
 | Overview | Requirements | Analysis | Design | Implementation | Tests |
 | --- | --- | --- | --- | --- | --- |
@@ -19,15 +19,20 @@ Requirements: [README](../../../requirements/use-cases/viewGraders/README.md)
 
 | Class | Stereotype | Responsibility |
 | --- | --- | --- |
-| Graders page | boundary | Draws the teachers and the students. |
-| Grader list | control | Lists the graders and a page of students. |
-| Grader picker | control | Chooses the teacher of Autograder. |
-| Decision | entity | What Autograder stored. |
+| ViewGradersView | boundary | The page that the actor uses. |
+| GraderCandidateController | control | Says who could sign in a course and for a student. |
+| ScopeController | control | Knows the level of the report and asks for its capability. |
+| GraderCandidate | entity | A teacher who could sign the grades of a course, or the fallback grader of the site. |
+| Capability | entity | The permission to read a level of the report, or to see the failures. |
+
+## Alternative flows
+
+| ID | Classes and messages that handle it |
+| --- | --- |
+| A1 | `listCourses` gives the state. |
+| A2 | `checkAccess` raises an error. |
+| A3 | `findForStudents` returns nothing. |
 
 ## Collaboration
 
 ![Collaboration](./collaboration.svg)
-
-## Notes
-
-The list works from the course; the report of an activity checks that activity before it shows the grader that applies.

@@ -19,13 +19,18 @@ Design: [README](../../../design/use-cases/viewSiteReport/README.md)
 
 | Element | Kind | Location | Verified |
 | --- | --- | --- | --- |
-| Page of the report | page | `index.php` | yes |
-| `search_filter_options` | web service | `classes/external/search_filter_options.php` | yes |
-| Filter bar | AMD modules | `amd/src/ui/filters.js` | yes |
+| `index.php` | page | `index.php:77` | yes |
+| `settings.php` | link of the site reports | `settings.php:38` | yes |
+| `get_report::needs_a_filter` | method | `classes/external/get_report.php:213` | yes |
+| `filters::narrows_anything` | method | `classes/local/query/filters.php:250` | yes |
+| `report_query::filtered_scope` | method | `classes/local/query/report_query.php:279` | yes |
 
 ## Tests
 
-| Test | Covers | Location |
-| --- | --- | --- |
-| The options of the pickers | main flow | `tests/external/search_filter_options_test.php` |
-| The page of the report | main flow | `tests/page_test.php` |
+| Test | Covers | Location | Result |
+| --- | --- | --- | --- |
+| The site report waits for a filter | main flow, A1, RN-002 | `tests/external/get_report_test.php:289` | passing |
+| The course and the site reports answer too | main flow | `tests/external/get_report_test.php:271` | passing |
+| The site report covers every course | main flow | `tests/local/report_query_test.php:156` | passing |
+| The extra columns show only where they mean something | main flow, step 3 | `tests/page_test.php:119` | passing |
+| No automated test | A2 |  | not run |

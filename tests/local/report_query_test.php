@@ -419,6 +419,26 @@ final class report_query_test extends \advanced_testcase {
     }
 
     /**
+     * The days of the date filter are the days of the viewer's time zone, whole, also when the clocks change.
+     */
+    public function test_the_date_filter_reads_the_days_in_the_time_zone_of_the_viewer(): void {
+        global $USER;
+
+        $this->setTimezone('Australia/Perth', 'Australia/Perth');
+        $this->setAdminUser();
+        $USER->timezone = 'America/New_York';
+
+        $zone = new \DateTimeZone('America/New_York');
+        $from = $this->filter('grading_date_from', '2030-03-10');
+        $to = $this->filter('grading_date_to', '2030-03-10');
+
+        $this->assertSame((new \DateTimeImmutable('2030-03-10 00:00:00', $zone))->getTimestamp(), $from->datefrom());
+        $this->assertSame((new \DateTimeImmutable('2030-03-10 23:59:59', $zone))->getTimestamp(), $to->dateto());
+        $this->assertSame(23 * HOURSECS - 1, $to->dateto() - $from->datefrom());
+        $this->assertNull($this->filter('grading_date_from', '2030-13-45')->datefrom());
+    }
+
+    /**
      * Paging returns each row once and never twice, whatever the sort.
      *
      * @param string $column

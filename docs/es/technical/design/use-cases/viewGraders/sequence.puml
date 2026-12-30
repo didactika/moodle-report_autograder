@@ -2,19 +2,20 @@
 !theme plain
 skinparam linetype polyline
 skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
 
-actor "Administrator" as actor
+actor "Administrador" as A
 participant "graders.php" as page
 participant "grader_list" as list
-participant "grader_picker" as picker
+participant "grader_picker\n(Autograder)" as pick
 
-actor -> page : opens Graders by course and chooses a course
-page -> page : require viewsite and viewcourse
-page -> list : graders_of(courseid)
-list -> picker : candidates, fallback
-page --> actor : the teachers and the counts
-actor -> page : asks for the students
-page -> list : students_of(courseid, page)
-page --> actor : a page of students with their grader
+A -> page : search, page
+page -> list : overview()
+list -> pick : quién podría firmar
+page --> A : cursos y estado (A1)
+A -> page : courseid, filter
+page -> page : require_capability() (A2)
+page -> list : graders_of(), students_of()
+page --> A : estudiantes, o ninguno (A3)
 
 @enduml

@@ -1,12 +1,13 @@
 @startsalt
-{
-  {* Autograder report | Activity }
-  ==
-  Autograder report
-  --
+{+
+  <b>Informe de calificación</b>
+  {Buscar | "Estudiante    " | [Estado: Pendiente x] | [Fecha de calificación] | [Limpiar todos los filtros]}
   {
-    [All 24] | [Pending 11] | [Autograded 9] | [Graded by a teacher 1] | [Failed 1] | [Not submitted 2]
-    "Search..." | [Activity v] | [Group v] | [Grading date v] | [Clear every filter]
+    [X] Pendiente | 4
+    [ ] Autocalificado | 12
+    [ ] Calificado por un docente | 3
+    [ ] Sin entregar | 5
   }
+  1 a 4 de 4
 }
 @endsalt

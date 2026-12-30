@@ -8,75 +8,75 @@ status: draft
 origin: code
 sourceOfTruth: code
 requirement: RF-001
-includes: 
-extends: 
+includes:
+extends:
+entryPoints:
+interface: screens
 ---
 
 # UC-001 View the report of an activity or a course
 
 | Overview | Requirements | Analysis | Design | Implementation | Tests |
 | --- | --- | --- | --- | --- | --- |
-| [Use cases](../../use-case-overview.svg) | **Requirements** | [Analysis](../../../analysis/use-cases/viewReport/README.md) | [Design](../../../design/use-cases/viewReport/README.md) | [Implementation](../../../implementation/use-cases/viewReport/README.md) | [Tests](../../../implementation/use-cases/viewReport/README.md#tests) |
+| [Use cases](../../../requirements/use-case-overview.svg) | **Requirements** | [Analysis](../../../analysis/use-cases/viewReport/README.md) | [Design](../../../design/use-cases/viewReport/README.md) | [Implementation](../../../implementation/use-cases/viewReport/README.md) | [Tests](../../../implementation/use-cases/viewReport/README.md#tests) |
 
 ## Use-case information
 
 | Field | Value |
 | --- | --- |
 | Actor | Teacher |
-| Package | Reading |
-| Goal | Follow the students of an activity or of a course and know who is waiting. |
+| Package | Reading the report |
+| Goal | Know what Autograder decided for each student, and who is waiting. |
 | Type | Primary, essential |
 | Level | User goal |
 | Requirement | RF-001 |
-| Domain entities | ReportRow, Scope, Status, Filter, GroupAccess |
+| Domain entities | ReportRow, Scope, Status, GroupAccess, Capability, GraderCandidate |
 
 ## Context
 
-A teacher needs to see, for each student, what Autograder decided: the status, the grading date, the grade and who signs it. The report appears where the teacher already works, in the menu of the activity or of the course.
+The menu of the activity and the reports of the course have the link **Autograder report**.
+
+How it is done: [Read the report of an activity](page:guides/teachers/activity-report).
 
 ## Preconditions
 
-- The teacher holds `report/autograder:view` in the activity, or `report/autograder:viewcourse` in the course.
-- Autograder is enabled in the activity, or in at least one activity of the course.
+- The teacher has `report/autograder:view` in the activity, or `report/autograder:viewcourse` in the course.
+- Autograder is on in the activity, or in one of the course.
 
 ## Postconditions
 
-- Success: the table shows the students the teacher may see, narrowed by what the teacher chose.
-- Failure: the page refuses to open without the capability.
+- Success: The table shows the students whom the teacher can see.
+- Failure: The page does not open.
 
 ## Main flow
 
 | Step | Actor | System |
 | --- | --- | --- |
-| 1 | Opens **Autograder report** in the menu of the activity or of the course. | Checks the capability of the level. |
-| 2 |  | Reads the first page of rows, limited to the groups the teacher can see. |
-| 3 | Searches, filters or sorts. | Reads the page again with the new filters. |
-| 4 |  | Shows each row with its status, date, grade and grader; a pending row shows the grade and the teacher it would have now; above the rows, the menu of the statuses shows how many students are in each, counted inside the other filters; under them, the pager offers the sizes of page that fit the list. |
+| 1 | Opens **Autograder report**. | Checks the capability of the level. |
+| 2 |  | Reads the first 12 rows, of the groups that the teacher can see. |
+| 3 |  | Shows each student with the status, the date, the grade and the grader. |
+| 4 | Opens the details of a row. | Explains the date, the provisional grade or what went wrong. |
 
 ## Alternative flows
 
 | ID | Starts at step | Condition | Behaviour | Ends |
 | --- | --- | --- | --- | --- |
-| A1 | 1 | The teacher has no capability. | Refuses the page. | End |
-| A2 | 2 | The activity has separate groups. | Leaves out the students of groups the teacher cannot see. | Step 3 |
-| A3 | 4 | The reader cannot see failures. | Shows a failed student as not autograded. | Step 3 |
-| A4 | 1 | It is the first time the reader opens the report of an activity or of a course. | Presents the report with a guided tour of seven steps; when the site requires the tour, it has no button to skip it before its last step. | Step 2 |
-| A5 | 4 | The reader presses the button at the end of a row. | Opens the details of the row in a dialog: first what went wrong, then the status, the grading date and what it is based on, the grade and the day it will be recorded, and the grader and how that grader is chosen. | Step 3 |
+| A1 | 1 | The teacher does not have the capability. | Refuses the page. | Step 0 |
+| A2 | 2 | The teacher is in no group of an activity with separate groups. | Shows no student of that activity. | Step 0 |
+| A3 | 3 | Nobody could sign the grade of a pending student. | Marks the details of the row as a problem. | Step 4 |
+| A4 | 3 | The teacher cannot see the failures. | Shows the failed students as not autograded. | Step 4 |
 
 ## Business rules
 
 | ID | Rule |
 | --- | --- |
-| RN-001 | There is one row per student and autograded activity. |
-| RN-003 | Failures are shown only to readers who can see them. |
-| RN-004 | A teacher sees only the groups they can see. |
-| RN-005 | A pending row shows the provisional grade and grader. |
-| RN-007 | A student that the access restrictions of the activity leave out is not listed as not submitted: they cannot open the activity, so the report says nothing about them. |
-| RN-009 | The pager offers only the sizes of page smaller than the list, and All: up to 12 rows, All; 13 to 24, 12 and All; and so on up to 12, 24, 48, 96 and All. A list starts with 12 rows; All is sent to the services as -1, which they cap. |
-| RN-011 | The first time a person opens the report of an activity or of a course, a guided tour presents it; when the site requires it, the tour cannot be skipped before its last step. |
-| RN-012 | The button that opens the details of a row takes the colour of the most serious thing in them: information, a problem that can still be solved, or a failed grading. A grade that is not in the gradebook yet carries the label Provisional, and a row without a grade shows a dash. |
-| RN-013 | The columns of the table keep the width they had the first time the table had rows; a filter, a sort or another page never moves them. They are measured again only when the box of the table changes width. |
-| RN-016 | The box of the table takes the height the window leaves it under the filters, less the pager, and at least 18rem, so on a computer the filters, the table and the pager fit the window. The lines of the rows reach the end of the box and the last row keeps its line. |
+| RN-001 | There is one row for each student and activity with Autograder on. A student with no decision appears as not submitted. |
+| RN-003 | Only those with `report/autograder:viewfailed` see the failures and their reasons. The others see those students as not autograded. |
+| RN-004 | In an activity with separate groups, a teacher sees only the students of the groups they can see. |
+| RN-005 | A pending row shows the grade that the student would receive now and the teacher who would sign it. That of a forum is its whole forum grade, not that of its ratings. |
+| RN-006 | The plugin only reads: it never grades, and never changes a decision. |
+| RN-007 | A student who cannot open the activity because of its access restrictions is not listed as not submitted. |
+| RN-009 | A list shows 12 rows a page, and offers 24, 48, 96 and all. All is up to 1,000 rows in the report and 2,000 in the graders page. |
 
 ## Specification
 

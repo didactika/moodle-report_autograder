@@ -1,13 +1,15 @@
 ---
 title: Solución de problemas
-summary: Qué comprobar cuando algo no funciona como se espera.
-order: 70
+summary: Qué comprobar cuando algo no funciona como esperas.
+order: 90
 ---
 
-| Problema | Causa posible |
-|---|---|
-| El informe no está en el menú de la actividad ni en el del curso | Autograder no está activado en esa actividad, ni en ninguna actividad del curso, o no tiene la capacidad de ese nivel |
-| Un estudiante pendiente muestra a nadie como calificador | Ninguno de los docentes del estudiante puede calificar la actividad o ver el grupo del estudiante, y no hay calificador de reserva configurado en Autograder |
-| Falta un estudiante en el informe | No está matriculado de forma activa con un rol que el libro de calificaciones califique, o, en una actividad con grupos separados, no está en uno de sus grupos |
-| El informe del sitio pide un filtro | Es lo esperado: elija un curso, una actividad u otro filtro |
-| Un estudiante aparece como **No autocalificado** y un gestor ve **Con error** | Las calificaciones fallidas y sus motivos solo se muestran a los usuarios que tienen `report/autograder:viewfailed` |
+| Síntoma | Causa | Solución |
+|---|---|---|
+| El informe no está en el menú de la actividad o del curso | Autograder está desactivado ahí, o no tienes la capacidad de ese nivel | Activa Autograder en la actividad, o pide la [capacidad](page:reference/permissions) |
+| El informe del sitio no muestra filas | No hay un curso o una actividad elegidos | [Elige uno](page:guides/administrators/site-report). Los demás filtros no bastan |
+| Falta un estudiante | No está en tus grupos, no tiene una matrícula activa o no puede abrir la actividad | Consulta [Quién ve qué](page:concepts/who-sees-what) |
+| Un estudiante que espera no tiene quien firme | Ningún docente puede calificar la actividad y ver al estudiante, y no hay calificador de reserva | Da el rol o el grupo a un docente, o fija un calificador de reserva en Autograder |
+| Tú ves **No autocalificado** y un gestor ve **Con error** | Solo quien tiene `report/autograder:viewfailed` ve los fallos | Pide la capacidad si te toca resolverlos |
+| La fecha ha pasado y el estudiante sigue pendiente | El cron no se ejecuta | Pide al administrador que compruebe el cron |
+| El recorrido no aparece | Ya lo viste, o está desactivado en el sitio | [Vuelve a verlo](page:guides/guided-tour), o pregunta al administrador |

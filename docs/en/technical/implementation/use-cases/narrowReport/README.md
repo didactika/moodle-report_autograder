@@ -19,16 +19,21 @@ Design: [README](../../../design/use-cases/narrowReport/README.md)
 
 | Element | Kind | Location | Verified |
 | --- | --- | --- | --- |
-| `filters` | class | `classes/local/query/filters.php` | yes |
-| `report_query` | class | `classes/local/query/report_query.php` | yes |
-| `search_filter_options` | web service | `classes/external/search_filter_options.php` | yes |
-| Filter menus and the button that clears them | AMD module | `amd/src/ui/toolbar.js`, `templates/partials/filters.mustache` | yes |
-| Pager | AMD module | `amd/src/ui/pagination.js`, `templates/pagination.mustache` | yes |
-| Search field that empties and selects drawn as menus | AMD modules | `amd/src/ui/search_clear.js`, `amd/src/ui/select_menu.js` | yes |
+| `report_autograder/ui/toolbar` | script | `amd/src/ui/toolbar.js:385` | yes |
+| `filters::from_request` | method | `classes/local/query/filters.php:63` | yes |
+| `search_filter_options::execute` | web service | `classes/external/search_filter_options.php:113` | yes |
+| `report_query::apply_filters` | method | `classes/local/query/report_query.php:501` | yes |
+| `report_query::status_counts` | method | `classes/local/query/report_query.php:77` | yes |
 
 ## Tests
 
-| Test | Covers | Location |
-| --- | --- | --- |
-| The counts of the statuses, inside the filters | main flow, RN-008 | `tests/external/get_report_test.php` |
-| The options of the pickers | main flow | `tests/external/search_filter_options_test.php` |
+| Test | Covers | Location | Result |
+| --- | --- | --- | --- |
+| The service honours the filters | main flow | `tests/external/get_report_test.php:246` | passing |
+| The activity search finds a name | A1 | `tests/page_test.php:193` | passing |
+| The search of every course is only for the site report | A1 | `tests/external/search_filter_options_test.php:36` | passing |
+| The status filter follows what the reader sees | RN-003 | `tests/local/report_query_test.php:327` | passing |
+| The days are those of the time zone of the reader | RN-010 | `tests/local/report_query_test.php:424` | passing |
+| Choosing a group narrows the table | RN-004 | `tests/local/group_access_test.php:223` | passing |
+| The number of each status is that of the rows its filter lists | RN-003, RN-008 | `tests/external/get_report_test.php:108` | passing |
+| No automated test | A2, A3 |  | not run |

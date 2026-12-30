@@ -19,12 +19,15 @@ Diseño: [README](../../../design/use-cases/gradeFromReport/README.md)
 
 | Elemento | Tipo | Ubicación | Verificado |
 | --- | --- | --- | --- |
-| `grader_ui` | clase | `classes/local/page/grader_ui.php` | sí |
-| `row_formatter` | clase | `classes/local/format/row_formatter.php` | sí |
-| Row template | archivo | `templates/table/_row.mustache` | sí |
+| `row_formatter::add_grading_action` | método | `classes/local/format/row_formatter.php:250` | sí |
+| `grader_ui::can_use_assign_grader` | método | `classes/local/page/grader_ui.php:94` | sí |
+| `grader_ui::get_forum_grade_context` | método | `classes/local/page/grader_ui.php:52` | sí |
 
 ## Pruebas
 
-| Prueba | Cubre | Ubicación |
-| --- | --- | --- |
-| El recorrido behat del informe | flujo principal | `tests/behat/report.feature` |
+| Prueba | Cubre | Ubicación | Resultado |
+| --- | --- | --- | --- |
+| Cada fila de una tarea enlaza con su calificador | flujo principal | `tests/external/get_report_test.php:158` | pasa |
+| Las filas de un foro ofrecen su calificador | A1 | `tests/external/get_report_test.php:207` | pasa |
+| Quien no puede calificar no recibe el enlace | A2 | `tests/external/get_report_test.php:174` | pasa |
+| El informe del curso no tiene enlaces para calificar | A2 | `tests/external/get_report_test.php:194` | pasa |

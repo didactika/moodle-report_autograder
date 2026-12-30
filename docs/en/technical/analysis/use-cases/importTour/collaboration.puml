@@ -1,0 +1,28 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
+top to bottom direction
+
+actor "System" as actor1
+
+package "Guided tour" as pkg {
+  rectangle "Incoming" <<externalLayer>> {
+    boundary "System" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "GuidedTourController" as GuidedTourController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity "GuidedTour" as GuidedTour
+  }
+}
+
+actor1 -down-> view : 1: installs or updates
+view -down-> GuidedTourController : 2: importTour()
+GuidedTourController -down-> GuidedTour : 3: findByName(name)
+GuidedTourController -down-> GuidedTour : 4: create(steps)
+GuidedTourController -down-> GuidedTour : 5: postpone()
+
+@enduml

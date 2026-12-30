@@ -1,29 +1,27 @@
 ---
 title: Who sees what
-summary: The levels of the report, the capabilities of each level, groups and failures.
+summary: The levels of the report, and what the groups and the capabilities hide.
 order: 20
 ---
 
-The report has three levels, and each one has its own capability and its own place in Moodle.
+The report has three levels. Each has its own place in Moodle and its own capability.
 
-| Report | Where to find it | Capability | Typical use |
-|---|---|---|---|
-| Activity | The menu of the activity | `report/autograder:view` | A teacher following the students of one activity |
-| Course | The **Reports** menu of the course | `report/autograder:viewcourse` | A teacher or a course manager reviewing every activity of a course |
-| Site | **Site administration > Reports > Autograder report > Grading report** | `report/autograder:viewsite` | An administrator checking that nothing is stuck |
+| Level | Where it is | Capability |
+|---|---|---|
+| Activity | The menu of the activity | `report/autograder:view` |
+| Course | **Reports**, in the menu of the course | `report/autograder:viewcourse` |
+| Site | **Site administration > Reports > Autograder report** | `report/autograder:viewsite` |
 
-The activity and course reports only appear where Autograder is enabled in the activity, or in at least one activity of the course.
+The links of the activity and of the course only appear where Autograder is on.
 
 ## Groups
 
-In an activity with separate groups, teachers see only the students of their own groups, exactly as they would in the activity itself.
+In an activity with separate groups, you see the students of the groups that Moodle lets you see there. In a course, each activity follows its own group mode.
 
 ## Failures
 
-Failed gradings, and the reason for each, are only shown to the users who have `report/autograder:viewfailed`, which only managers have by default. The other users see those students as **Not autograded**.
+Only those with `report/autograder:viewfailed` see the status **Failed** and its reason. By default, only managers have it. The others see those students as **Not autograded**.
 
-The page **Graders by course** needs `report/autograder:viewsite` and, in the course it shows, `report/autograder:viewcourse`.
+## Students who are not listed
 
-## What the report does not do
-
-The report only reads. It does not grade, cancel or change a decision, and it stores no personal data of its own.
+Those without an active enrolment or a role that the gradebook grades, and those who cannot open the activity because of its access restrictions and have no decision in it.

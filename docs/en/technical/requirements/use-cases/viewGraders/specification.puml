@@ -2,22 +2,25 @@
 !theme plain
 skinparam linetype polyline
 hide empty description
+skinparam nodesep 40
+skinparam ranksep 45
+top to bottom direction
 
 state "viewGraders" as viewGraders {
-  state " " as Choosing
-  state " " as Teachers
-  state " " as Students
-
-  [*] --> Choosing : Administrator opens Graders by course
-  Choosing --> Teachers : Administrator chooses a course
-  Teachers --> Students : Administrator asks which grader each student would get
-  Students --> Teachers : Administrator goes back to the teachers
-  Teachers --> [*] : Administrator leaves the page
-
-  note on link
-    Administrator: chooses a course
-    System: lists the teachers who could grade there
-  end note
+  state "Courses listed" as Courses
+  state allowed <<choice>>
+  state "Course open" as Course
+  state some <<choice>>
+  state "Students without a grader" as Found
+  [*] -down[bold]-> Courses : Administrator: opens the page
+  Courses -left[dashed]-> Courses : [no teacher] A1
+  Courses -down[bold]-> allowed : opens a course
+  allowed -right[dashed]-> [*] : error: [no capability] A2
+  allowed -down[bold]-> Course : [allowed]
+  Course -down[bold]-> some : filters
+  some -right[dashed]-> [*] : [none] A3
+  some -down[bold]-> Found : [some]
+  Found -down[bold]-> [*]
 }
 
 @enduml

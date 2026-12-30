@@ -9,20 +9,21 @@ sourceOfTruth: code
 
 ## Analysis classes
 
+Each use case has one boundary. Each main concept has a control, the only one that changes it. A boundary talks to controls, never to the concepts.
+
 ![Analysis classes](./class-diagram.svg)
 
-Stereotypes: `<<boundary>>` interface, `<<control>>` coordination, `<<entity>>` domain information.
+### Reading the report
 
-| Class | Stereotype | Responsibility |
-| --- | --- | --- |
-| Report page, Graders page | boundary | The screens through which teachers and administrators read. |
-| Scope | control | Tells the level of the report, its context and the capability it needs. |
-| Filters | control | Reads the filters of the request and refuses a site report without one. |
-| Report query | control | Reads the rows of a page from the decisions and the gradebook. |
-| Group access | control | Limits the rows to the groups the reader can see. |
-| Row formatter | control | Turns a row into status, date, grade and grader. |
-| Grader list | control | Lists the teachers who could grade a course and a page of its students. |
-| Decision | entity | The information that Autograder stored. |
+![Analysis classes of Reading the report](./class-diagram-reading.svg)
+
+### Graders
+
+![Analysis classes of Graders](./class-diagram-graders.svg)
+
+### Guided tour
+
+![Analysis classes of Guided tour](./class-diagram-tour.svg)
 
 ## Use-case realizations
 
@@ -30,6 +31,7 @@ Stereotypes: `<<boundary>>` interface, `<<control>>` coordination, `<<entity>>` 
 | --- | --- | --- |
 | UC-001 | [View the report of an activity or a course](./use-cases/viewReport/README.md) | [collaboration](./use-cases/viewReport/collaboration.svg) |
 | UC-002 | [View the report of the site](./use-cases/viewSiteReport/README.md) | [collaboration](./use-cases/viewSiteReport/collaboration.svg) |
-| UC-003 | [See who would grade each course](./use-cases/viewGraders/README.md) | [collaboration](./use-cases/viewGraders/collaboration.svg) |
+| UC-003 | [View who could grade each course](./use-cases/viewGraders/README.md) | [collaboration](./use-cases/viewGraders/collaboration.svg) |
 | UC-004 | [Narrow the report](./use-cases/narrowReport/README.md) | [collaboration](./use-cases/narrowReport/collaboration.svg) |
 | UC-005 | [Grade a student from the report](./use-cases/gradeFromReport/README.md) | [collaboration](./use-cases/gradeFromReport/collaboration.svg) |
+| UC-006 | [Import the guided tour](./use-cases/importTour/README.md) | [collaboration](./use-cases/importTour/collaboration.svg) |

@@ -422,4 +422,33 @@ final class page_test extends \advanced_testcase {
         $this->assertSame('', $context['filters']['searchname']);
         $this->assertSame('', $context['filters']['grading_date_from']);
     }
+
+    /**
+     * The bar gets the time zone of the viewer, and the days of the link are read and written in it.
+     */
+    public function test_the_filter_bar_counts_the_days_in_the_time_zone_of_the_viewer(): void {
+        global $OUTPUT, $USER;
+
+        $this->resetAfterTest();
+        $this->setTimezone('Australia/Perth', 'Australia/Perth');
+        $this->setAdminUser();
+        $USER->timezone = 'America/New_York';
+
+        $course = $this->getDataGenerator()->create_course();
+        $context = page_context::filters(
+            scope::from_params(0, (int) $course->id),
+            \report_autograder\local\query\filters::from_request([
+                ['name' => 'grading_date_from', 'value' => '2026-03-05'],
+                ['name' => 'grading_date_to', 'value' => '2026-03-06'],
+            ], true)
+        );
+
+        $this->assertSame('America/New_York', $context['timezone']);
+        $this->assertSame('2026-03-05', $context['filters']['grading_date_from']);
+        $this->assertSame('2026-03-06', $context['filters']['grading_date_to']);
+        $this->assertStringContainsString(
+            'data-timezone="America/New_York"',
+            $OUTPUT->render_from_template('report_autograder/partials/filters', $context)
+        );
+    }
 }

@@ -1,29 +1,27 @@
 ---
 title: Quién ve qué
-summary: Los niveles del informe, las capacidades de cada nivel, los grupos y los fallos.
+summary: Los niveles del informe, y lo que ocultan los grupos y las capacidades.
 order: 20
 ---
 
-El informe tiene tres niveles, y cada uno tiene su propia capacidad y su propio lugar en Moodle.
+El informe tiene tres niveles. Cada uno tiene su sitio en Moodle y su capacidad.
 
-| Informe | Dónde encontrarlo | Capacidad | Uso habitual |
-|---|---|---|---|
-| Actividad | El menú de la actividad | `report/autograder:view` | Un docente que sigue a los estudiantes de una actividad |
-| Curso | El menú **Informes** del curso | `report/autograder:viewcourse` | Un docente o un gestor del curso que revisa todas las actividades de un curso |
-| Sitio | **Administración del sitio > Informes > Informe de Autograder > Informe de calificación** | `report/autograder:viewsite` | Un administrador que comprueba que nada está bloqueado |
+| Nivel | Dónde está | Capacidad |
+|---|---|---|
+| Actividad | El menú de la actividad | `report/autograder:view` |
+| Curso | **Informes**, en el menú del curso | `report/autograder:viewcourse` |
+| Sitio | **Administración del sitio > Informes > Informe de Autograder** | `report/autograder:viewsite` |
 
-Los informes de actividad y de curso solo aparecen donde Autograder está activado en la actividad, o en al menos una actividad del curso.
+Los enlaces de la actividad y del curso solo aparecen donde Autograder está activado.
 
 ## Grupos
 
-En una actividad con grupos separados, los docentes ven solo a los estudiantes de sus propios grupos, exactamente como los verían en la propia actividad.
+En una actividad con grupos separados, ves a los estudiantes de los grupos que Moodle te deja ver en ella. En un curso, cada actividad sigue su propio modo de grupos.
 
 ## Fallos
 
-Las calificaciones fallidas, y el motivo de cada una, solo se muestran a los usuarios que tienen `report/autograder:viewfailed`, que de forma predeterminada solo tienen los gestores. Los demás usuarios ven a esos estudiantes como **No autocalificado**.
+Solo quien tiene `report/autograder:viewfailed` ve el estado **Con error** y su motivo. Por defecto, solo la tienen los gestores. Los demás ven a esos estudiantes como **No autocalificado**.
 
-La página **Calificadores por curso** necesita `report/autograder:viewsite` y, en el curso que muestra, `report/autograder:viewcourse`.
+## Estudiantes que no aparecen
 
-## Qué no hace el informe
-
-El informe solo lee. No califica, no cancela ni cambia una decisión, y no almacena datos personales propios.
+Los que no tienen una matrícula activa o un rol que el libro de calificaciones califique, y los que no pueden abrir la actividad por sus restricciones de acceso y no tienen ninguna decisión en ella.

@@ -1,47 +1,42 @@
 ---
 title: Estados, fechas y calificadores
-summary: Qué significa cada estado, fecha, calificación y calificador de una fila.
+summary: Qué significan el estado, la fecha, la calificación y el calificador de una fila.
 order: 10
 ---
 
-Cada fila del informe es un estudiante en una actividad. Sus columnas responden a cuatro preguntas.
+Cada fila es un estudiante en una actividad.
 
 ## Estado
 
 | Estado | Significado |
 |---|---|
-| <Badge text="Pendiente" variant="note" /> | El estudiante está programado para calificarse en la fecha indicada |
-| <Badge text="Autocalificado" variant="success" /> | Autograder ha calificado al estudiante |
-| <Badge text="Calificado por un docente" variant="tip" /> | Un docente calificó antes al estudiante, de modo que Autograder no lo hizo |
-| <Badge text="Con error" variant="danger" /> | Autograder intentó calificar al estudiante y no pudo. Solo se muestra a los usuarios que pueden ver los fallos |
-| <Badge text="No autocalificado" variant="caution" /> | Autograder no calificará al estudiante, por ejemplo porque la calificación se canceló |
-| <Badge text="Sin entregar" variant="caution" /> | El estudiante todavía no ha hecho la actividad |
+| <Badge text="Pendiente" variant="note" /> | El estudiante hizo la actividad y espera la fecha |
+| <Badge text="Autocalificado" variant="success" /> | Autograder calificó al estudiante |
+| <Badge text="Calificado por un docente" variant="tip" /> | Un docente calificó antes, así que Autograder no lo hizo |
+| <Badge text="Con error" variant="danger" /> | Autograder intentó calificar al estudiante y no pudo. Solo lo ve quien puede ver los fallos |
+| <Badge text="No autocalificado" variant="caution" /> | La calificación se canceló |
+| <Badge text="Sin entregar" variant="caution" /> | El estudiante no ha hecho la actividad |
 
-Sobre la tabla, el menú **Estado** indica cuántos estudiantes hay en cada estado. Los números respetan los demás filtros, de modo que siempre suman las filas que mostraría el informe. El estado **Con error** solo aparece a los usuarios que pueden ver los fallos.
+Si puedes ver los fallos, el filtro **No autocalificado** muestra también las filas **Con error**, y su número las cuenta.
 
-## Fecha
+## Fecha de calificación
 
-La fecha es el momento en que se calificará al estudiante, o en que se le calificó. El [detalle de la fila](#el-detalle-de-una-fila) indica en qué se basa:
-
-- la **fecha límite** de la actividad,
-- una **excepción** de un usuario o de un grupo, o
-- el **momento en que el estudiante terminó**, cuando la actividad no tiene fecha de cierre.
+Cuándo se calificará al estudiante, o cuándo se le calificó. Los detalles de la fila dicen de dónde sale la fecha: la fecha de cierre de la actividad, una excepción del usuario o de un grupo, o el momento en que el estudiante hizo la actividad, si no hay fecha de cierre.
 
 ## Calificación
 
-Para un estudiante pendiente, la calificación es la que recibirá. Se muestra en gris con la etiqueta **Provisional**, porque aún no está en el libro de calificaciones, y el docente a cuyo nombre se registrará también aparece en gris. Un guion indica que aún no hay calificación.
+- Con la etiqueta **Provisional**, es la calificación que tendría ahora el estudiante. Aún no está en el libro de calificaciones.
+- Sin ella, es la del libro de calificaciones.
+- Un guion significa que no hay ninguna.
 
-## El detalle de una fila
+## Calificado como
 
-El botón situado al final de una fila abre su detalle en un diálogo: primero lo que falló, cuando algo falló, y después el estado, la fecha de calificación con aquello en lo que se basa, la calificación con el día en que se registrará, y el docente con la forma en que se elige. Su color indica la gravedad de lo más importante: azul cuando solo informa, ámbar cuando hay una incidencia y rojo cuando la calificación falló.
+El docente que firma la calificación. Para un estudiante que espera, es el que firmaría ahora, o el calificador de reserva del sitio si no puede ningún docente. Si no hay nadie, la fila lo dice, y la calificación falla cuando llega la fecha. [Calificadores por curso](page:guides/administrators/graders-by-course) ayuda a verlo a tiempo.
 
-<Screenshot src="asset:rp-details.webp" alt="El detalle de una fila con error en un diálogo: por qué falló, el estado, la fecha de calificación, la calificación y el calificador" caption="El detalle de una fila cuya calificación falló." url="/report/autograder/index.php" />
+## Los detalles de una fila
 
-## Calificador
+Los abre el botón redondo del final de la fila. Su color dice lo que hay dentro: azul para información, ámbar para un problema que aún se puede resolver y rojo para una calificación que falló.
 
-El docente a cuyo nombre se registra la calificación. Para un estudiante pendiente, es el docente a cuyo nombre se registraría si la calificación se diera ahora. Cuando nadie cumple, la columna muestra el calificador de reserva del sitio, si lo hay, y en caso contrario indica que no hay nadie.
+<Screenshot src="asset:rp-details.webp" alt="Los detalles de una fila con error: por qué falló, la actividad, el estado, la fecha de calificación, la calificación y el calificador" caption="Los detalles de una calificación que falló." url="/report/autograder/index.php" width={1440} height={900} />
 
-> [!WARNING]
-> Un estudiante pendiente con **nadie** como calificador no llegará a calificarse cuando llegue la fecha. El informe muestra a estos estudiantes para que el problema pueda corregirse con antelación. Consulte [Calificadores por curso](page:guides/graders-by-course).
-
-Las reglas con las que Autograder elige al calificador y la fecha se explican en la documentación de [Autograder](https://github.com/didactika/moodle-local_autograder).
+Cómo calcula Autograder la fecha y elige al docente está en la documentación de [Autograder](https://github.com/didactika/moodle-local_autograder).

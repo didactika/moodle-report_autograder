@@ -1,12 +1,12 @@
 @startsalt
-{
-  {* Reports | Autograder report | Graders by course }
-  ==
-  Graders by course
-  --
-  ^PED101 - Digital pedagogy 101^
-  2 possible graders | 12 gradable students
-  { Daniel Reyes | Maria Ortega (Fallback) }
-  [ See which grader each student would get ]
+{+
+  <b>Graders by course</b>
+  {#
+    Course | Who could grade here | Students
+    Course one | Teacher one | 24
+    Course two | Fallback grader only | 8
+    Course three | Nobody | 15
+  }
+  1 to 3 of 3
 }
 @endsalt

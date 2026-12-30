@@ -1,20 +1,24 @@
 ---
 title: Inicio rápido
-summary: Abra el informe de una actividad y lea lo que decidió Autograder.
+summary: Abre el informe de una actividad y mira quién espera.
 order: 20
 ---
 
-Esta tarea lleva unos cinco minutos. Necesita una actividad donde Autograder ya esté activado.
+Esta página es para docentes. Necesitas una actividad de tu curso con Autograder activado.
 
 <Steps>
-1. Abra la actividad y seleccione **Informe de Autograder** en su menú. La primera vez, un recorrido guiado presenta el informe; sígalo u omítalo.
-2. Lea la tabla: cada fila es un estudiante, con el estado, la fecha de calificación, la calificación y el docente a cuyo nombre se registra.
-3. Use el cuadro de búsqueda y los filtros que hay sobre la tabla para acotarla, por ejemplo a los estudiantes que siguen pendientes.
+1. Abre la actividad y selecciona **Informe de Autograder** en su menú. En una ventana estrecha está en **Más**.
+2. La primera vez, un recorrido presenta el informe. Síguelo con **Siguiente** o ciérralo con **Omitir recorrido**.
+3. Abre **Estado** y marca **Pendiente**.
 </Steps>
 
-<Screenshot src="asset:rp-activity.webp" alt="El informe de Autograder de una tarea, con una fila por estudiante" caption="El informe de una actividad, con una fila por estudiante." url="/report/autograder/index.php" />
+<Screenshot src="asset:rp-tour.webp" alt="El informe de una tarea con el tercer paso del recorrido guiado, que señala el menú Estado" caption="La primera vez, un recorrido presenta el informe." url="/report/autograder/index.php" width={1440} height={900} />
 
-El informe aparece en el menú de una actividad solo cuando Autograder está activado en ella, y se necesita la capacidad `report/autograder:view` en la actividad. Los docentes con permiso de edición y los gestores la tienen de forma predeterminada.
+La tabla muestra a los estudiantes que hicieron la actividad y esperan su calificación, con la fecha, la calificación que tendrían y el docente que la firmaría.
 
 > [!TIP]
-> Un estudiante pendiente con **nadie** como calificador no llegará a calificarse cuando llegue la fecha, porque ningún docente puede calificarlo en este momento. Consulte [Calificadores por curso](page:guides/graders-by-course) para corregirlo con antelación.
+> Si nadie podría firmar para un estudiante que espera, su calificación falla cuando llega la fecha. Avisa al administrador, que puede [verlo para todo el curso](page:guides/administrators/graders-by-course).
+
+## Siguiente paso
+
+[Leer el informe de una actividad](page:guides/teachers/activity-report) explica cada parte.

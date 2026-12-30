@@ -9,7 +9,7 @@ sourceOfTruth: code
 
 ## Propósito
 
-Autograder decide y califica; este plugin permite ver lo que se decidió. Su modelo nombra lo que ve un lector: una fila por estudiante y actividad autocalificada, el nivel en el que la lee y el estado que clasifica cada fila.
+Autograder decide y califica; este plugin muestra lo que decidió. El modelo nombra lo que ve un lector: una fila por estudiante y actividad, el nivel en que se lee y el estado de la fila. Las palabras están en el [glosario](./glossary.md).
 
 ## Jerarquía de entidades
 
@@ -17,10 +17,10 @@ La posición vertical de una entidad expresa su importancia para el objetivo del
 
 | Nivel | Significado | Entidades | Por qué están aquí |
 | --- | --- | --- | --- |
-| 1 | Núcleo: el proyecto no puede existir sin ellas | ReportRow | El plugin existe para mostrar, para un estudiante y una actividad, el estado, la fecha, la calificación y el calificador. |
-| 2 | Estructurales: dependen directamente del núcleo | Scope, Status | Una fila pertenece a un nivel de lectura y tiene un estado. |
-| 3 | Detalle: cualifican o especializan el nivel 2 | Filter, GroupAccess, GraderCandidate | Acotan lo que ve un lector y nombran quién calificaría. |
-| 4 | Soporte: catálogos, auditoría, configuración | Capability | Decide quién puede leer cada nivel. |
+| 1 | Núcleo: el proyecto no puede existir sin ellas | Fila del informe | El plugin existe para mostrar el estado, la fecha, la calificación y el calificador de un estudiante en una actividad. |
+| 2 | Estructurales: dependen directamente del núcleo | Nivel del informe, Estado de la fila | Una fila pertenece a un nivel de lectura y tiene un estado. |
+| 3 | Detalle: cualifican o especializan el nivel 2 | Filtro del informe, Grupos visibles, Calificador posible | Acotan lo que ve un lector, o nombran a quien calificaría. |
+| 4 | Apoyo: catálogos, auditoría, configuración | Capacidad de lectura, Recorrido guiado | Deciden quién lee cada nivel y presentan la página. |
 
 ## Diagramas
 
@@ -32,37 +32,32 @@ La posición vertical de una entidad expresa su importancia para el objetivo del
 
 | Entidad | Nivel | Definición | Atributos clave | Atributos omitidos y motivo |
 | --- | --- | --- | --- | --- |
-| ReportRow | 1 | Un estudiante en una actividad autocalificada, tal como lo ve el lector. | estado, fecha de calificación, calificación, calificador | No se almacena: se construye a partir de las decisiones de Autograder y del libro de calificaciones. |
-| Scope | 2 | El nivel en el que se lee el informe: actividad, curso o sitio. | nivel, actividad, curso | Se calcula a partir de la dirección de la página. |
-| Status | 2 | Lo que dice la fila sobre el estudiante: pendiente, autocalificado, calificado por un docente, con error, no autocalificado o sin entregar. | el estado | Es el estado que registró Autograder, traducido a palabras para los docentes. |
-| Filter | 3 | Una restricción de la tabla: un texto de búsqueda, un periodo, estados, un curso, una actividad o un grupo. | nombre, valor | |
-| GroupAccess | 3 | Los grupos que un docente puede ver en una actividad con grupos separados. | ids de grupo | Sigue las reglas de grupos de Moodle. |
-| GraderCandidate | 3 | Un docente que podría calificar un curso, o el calificador de reserva. | usuario de Moodle | Lo calcula Autograder. |
-| Capability | 4 | El permiso para leer un nivel o para ver los fallos. | la capacidad | Están definidas en `db/access.php`. |
+| Fila del informe | 1 | Un estudiante en una actividad con Autograder activado, tal como lo ve el lector. | fecha, calificación, calificador, grupos | No se guarda: sale de las decisiones de Autograder y del libro de calificaciones. |
+| Nivel del informe | 2 | Lo que abarca el informe: una actividad, un curso o el sitio. | nivel, actividad, curso | No se guarda: sale de la dirección de la página. |
+| Estado de la fila | 2 | Lo que dice la fila del estudiante: pendiente, autocalificado, calificado por un docente, con error, no autocalificado o sin entregar. | el estado | Ninguno. |
+| Filtro del informe | 3 | Algo que acota las filas: un nombre, un periodo, estados, un curso, una actividad o un grupo. | nombre, valor | No se guarda: viaja con cada petición. |
+| Grupos visibles | 3 | Los grupos cuyos estudiantes puede ver el lector en una actividad. | grupos | Sigue el modo de grupos de Moodle y no se guarda. |
+| Calificador posible | 3 | Un docente que podría firmar las calificaciones de un curso, o el calificador de reserva del sitio. | usuario de Moodle | Lo calcula Autograder; no se guarda. |
+| Capacidad de lectura | 4 | El permiso para leer un nivel del informe, o para ver los fallos. | nombre | Pertenece a los roles de Moodle. |
+| Recorrido guiado | 4 | Los siete pasos que presentan el informe la primera vez que se abre. | nombre, pasos | Es un recorrido de usuario de Moodle, no una tabla del plugin. |
 
 ## Reglas de negocio
 
 | ID | Regla | Entidades | Fuente |
 | --- | --- | --- | --- |
-| RN-001 | Hay una fila por estudiante y actividad autocalificada; un estudiante que no ha hecho la actividad aparece como sin entregar. | ReportRow, Status | `report_query::rows` |
-| RN-002 | El informe del sitio no se ejecuta sin un filtro, de modo que nunca pregunta por todas las matriculaciones del sitio a la vez. | Scope, Filter | `classes/local/query/filters.php` |
-| RN-003 | Las calificaciones fallidas y sus motivos solo se muestran a los lectores que pueden ver los fallos; los demás ven a esos estudiantes como no autocalificados. | Status, Capability | `status::from_decision`, `scope::can_see_failures` |
-| RN-004 | Un docente ve solo a los estudiantes de los grupos que puede ver en la actividad. | GroupAccess | `group_access::for_scope` |
-| RN-005 | Una fila pendiente muestra la calificación que recibiría el estudiante y el docente que la firmaría si se diera ahora. | ReportRow, GraderCandidate | `provisional_grade::for_row` |
-| RN-006 | El informe solo lee: nunca califica, cancela ni cambia una decisión. | todas | servicios web de solo lectura |
-| RN-007 | Un estudiante al que las restricciones de acceso de la actividad dejan fuera no se enumera como sin entregar: no puede abrir la actividad, de modo que el informe no dice nada de él. | ReportRow, Scope | `availability_access::for_scope` |
-| RN-008 | El recuento de cada estado se calcula dentro de todos los demás filtros salvo el propio estado, de modo que elegir un estado no oculte los números de los demás. | Filter, Status | `report_query::status_counts` |
-| RN-009 | El paginador ofrece solo los tamaños de página menores que la lista, y Todos: hasta 12 filas, Todos; de 13 a 24, 12 y Todos; y así hasta 12, 24, 48, 96 y Todos. Una lista empieza con 12 filas; Todos se envía a los servicios como -1, que estos limitan. | Filter | `amd/src/ui/pagination.js`, `get_report::normalise_limit`, `grader_list::page_size` |
-| RN-010 | Cada filtro es un menú que nunca ofrece su estado base como opción; al elegir un valor, el menú se resalta y una cruz ocupa el lugar de su flecha para quitarlo. Un botón al final de la fila quita todos los filtros. | Filter | `amd/src/ui/toolbar.js` |
-| RN-011 | La primera vez que una persona abre el informe de una actividad o de un curso, un recorrido guiado lo presenta, que se gestiona en la página de recorridos de usuario de Moodle. | Scope | `tours/report.json`, `report_autograder_import_tours` |
-| RN-012 | El botón que abre el detalle de una fila toma el color de lo más grave que contiene: información, un problema que aún puede resolverse o una calificación con error. Una calificación que aún no está en el libro de calificaciones lleva la etiqueta Provisional, y una fila sin calificación muestra un guion. | ReportRow | `templates/table/_row.mustache`, `templates/table/row_details.mustache`, `amd/src/ui/report.js` |
-| RN-013 | Las columnas de la tabla conservan el ancho que tenían la primera vez que la tabla tuvo filas; un filtro, una ordenación u otra página nunca las mueven. Se miden de nuevo solo cuando cambia el ancho del recuadro de la tabla. | ReportRow | `amd/src/ui/report.js` |
-| RN-014 | La fila de filtros nunca se divide en dos líneas: cuando los menús no caben junto a la búsqueda (10 rem), se reúnen en un único menú, Filtros, con el icono del embudo y el número de filtros en uso, y se separan de nuevo cuando hay espacio. Un valor largo se corta con puntos suspensivos antes de la cruz de su menú. | Filter | `amd/src/ui/toolbar.js` |
-| RN-015 | Un periodo de fechas de calificación nunca queda al revés: un primer día elegido después del último mueve el último hasta él, y un último día elegido antes del primero mueve el primero hasta él. | Filter | `amd/src/ui/toolbar.js` |
-| RN-016 | La caja de la tabla toma la altura que le deja la ventana bajo los filtros, menos el paginador, y al menos 18rem, de modo que en un ordenador los filtros, la tabla y el paginador caben en la ventana. Las líneas de las filas llegan al final de la caja y la última fila conserva su línea. | ReportRow | `amd/src/fit_tables.js` |
+| RN-001 | Hay una fila por cada estudiante y actividad con Autograder activado. Un estudiante sin decisión aparece como sin entregar. | Fila del informe, Estado de la fila | `classes/local/query/report_query.php:106`, `classes/local/format/status.php:64` |
+| RN-002 | El informe del sitio muestra filas solo cuando se elige un curso o una actividad, de modo que nunca pregunta por todas las matrículas del sitio a la vez. | Nivel del informe, Filtro del informe | `classes/local/query/filters.php:250`, `classes/external/get_report.php:213` |
+| RN-003 | Solo quien tiene `report/autograder:viewfailed` ve los fallos y sus motivos. Los demás ven a esos estudiantes como no autocalificados. | Estado de la fila, Capacidad de lectura | `classes/local/format/status.php:64`, `classes/local/query/scope.php:169` |
+| RN-004 | En una actividad con grupos separados, un docente ve solo a los estudiantes de los grupos que puede ver. | Grupos visibles, Fila del informe | `classes/local/groups/group_access.php:100`, `classes/local/query/report_query.php:443` |
+| RN-005 | Una fila pendiente muestra la calificación que recibiría ahora el estudiante y el docente que la firmaría. La de un foro es la calificación de todo el foro, no la de sus valoraciones. | Fila del informe, Calificador posible | `classes/local/format/provisional_grade.php:46`, `classes/local/format/row_formatter.php:230` |
+| RN-006 | El plugin solo lee: nunca califica y nunca cambia una decisión. | Fila del informe | `db/services.php:28` |
+| RN-007 | Un estudiante que no puede abrir la actividad por sus restricciones de acceso no aparece como sin entregar. | Fila del informe, Nivel del informe | `classes/local/availability/availability_access.php:72`, `classes/local/query/report_query.php:312` |
+| RN-008 | El número de estudiantes de cada estado tiene en cuenta todos los demás filtros, pero no el estado. Es el número de filas que muestra el filtro de ese estado. | Filtro del informe, Estado de la fila | `classes/local/query/report_query.php:77` |
+| RN-009 | Una lista muestra 12 filas por página, y ofrece 24, 48, 96 y todas. Todas son hasta 1000 filas en el informe y 2000 en la página de calificadores. | Filtro del informe | `classes/external/get_report.php:227`, `classes/local/page/grader_list.php:232` |
+| RN-010 | Los días de un periodo son los de la zona horaria del lector. | Filtro del informe | `classes/local/query/filters.php:128` |
+| RN-011 | El recorrido guiado se añade una vez. Si el sitio ya lo tiene, cambiado o no, se queda como está. | Recorrido guiado | `lib.php:97` |
+| RN-012 | Cada curso de la página de calificadores tiene un estado: puede firmar un docente, solo puede el calificador de reserva, o no puede nadie. | Calificador posible | `classes/local/page/grader_list.php:251` |
 
 ## Ciclos de vida
-
-### Estado de una fila
 
 ![Estado de una fila](./entity-states/entity-states.svg)

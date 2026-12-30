@@ -1,0 +1,40 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam nodesep 30
+skinparam ranksep 50
+top to bottom direction
+
+class get_report {
+  {static} execute()
+}
+class report_query {
+  {static} count()
+  {static} rows()
+  {static} status_counts()
+}
+class scope {
+  {static} from_params()
+  require_capability()
+  can_see_failures()
+}
+class filters {
+  {static} from_request()
+  narrows_anything()
+}
+class group_access {
+  {static} for_scope()
+}
+class availability_access {
+  {static} for_scope()
+}
+
+get_report -down-> scope
+get_report -down-> filters
+get_report -down-> report_query
+report_query -down-> group_access
+report_query -down-> availability_access
+
+@enduml

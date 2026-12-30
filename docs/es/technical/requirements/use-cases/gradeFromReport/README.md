@@ -3,65 +3,69 @@ id: UC-005
 name: gradeFromReport
 title: Calificar a un estudiante desde el informe
 actor: Teacher
-package: Reading
-requirement: RF-006
-includes: 
-extends: 
+package: Graders
 status: draft
 origin: code
 sourceOfTruth: code
+requirement: RF-005
+includes:
+extends:
+entryPoints:
+interface: screens
 ---
 
 # UC-005 Calificar a un estudiante desde el informe
 
 | Resumen | Requisitos | Análisis | Diseño | Implementación | Pruebas |
 | --- | --- | --- | --- | --- | --- |
-| [Casos de uso](../../use-case-overview.svg) | **Requisitos** | [Análisis](../../../analysis/use-cases/gradeFromReport/README.md) | [Diseño](../../../design/use-cases/gradeFromReport/README.md) | [Implementación](../../../implementation/use-cases/gradeFromReport/README.md) | [Pruebas](../../../implementation/use-cases/gradeFromReport/README.md#pruebas) |
+| [Casos de uso](../../../requirements/use-case-overview.svg) | **Requisitos** | [Análisis](../../../analysis/use-cases/gradeFromReport/README.md) | [Diseño](../../../design/use-cases/gradeFromReport/README.md) | [Implementación](../../../implementation/use-cases/gradeFromReport/README.md) | [Pruebas](../../../implementation/use-cases/gradeFromReport/README.md#pruebas) |
 
 ## Información del caso de uso
 
 | Campo | Valor |
 | --- | --- |
 | Actor | Docente |
-| Paquete | Reading |
-| Objetivo | Pasar de una fila del informe a la pantalla de calificación que la actividad ya tiene para ese estudiante. |
+| Paquete | Calificadores |
+| Objetivo | Llegar a la pantalla de calificación de un estudiante sin volver a buscarlo. |
 | Tipo | Primario, esencial |
 | Nivel | Objetivo de usuario |
-| Requisito | RF-006 |
-| Entidades del dominio | ReportRow, Scope |
+| Requisito | RF-005 |
+| Entidades del dominio | Fila del informe, Nivel del informe |
 
 ## Contexto
 
-El informe nunca califica. Cuando un docente quiere calificar a un estudiante que está viendo, la fila lo envía a la pantalla de la actividad, de modo que todo lo que la actividad hace en torno a una calificación siga ocurriendo.
+Cada fila del informe de una tarea o de un foro tiene **Calificar al usuario**. La calificación se pone en la pantalla de la actividad, no en el informe.
+
+Cómo se hace: [Leer el informe de una actividad](page:guides/teachers/activity-report).
 
 ## Precondiciones
 
-- El lector abrió el informe de una actividad, que es una tarea o un foro.
+- El informe de una actividad está abierto.
 
 ## Postcondiciones
 
-- Éxito: la pantalla de calificación de la actividad se abre sobre ese estudiante.
-- Fallo: la fila no ofrece ninguna acción de calificación.
+- Éxito: La pantalla de calificación de la actividad se abre en ese estudiante.
+- Fallo: La fila no ofrece calificar.
 
 ## Flujo principal
 
 | Paso | Actor | Sistema |
 | --- | --- | --- |
-| 1 | Abre el informe de una actividad. | Da a cada fila la forma de calificar que permite el tipo de la actividad. |
-| 2 | Elige calificar al estudiante de una fila. | Para una tarea, va a su calificador por dirección; para un foro, abre el calificador del foro. |
+| 1 | Abre el informe de una tarea. | Comprueba que el docente puede calificarla y añade **Calificar al usuario** a cada fila. |
+| 2 | Selecciona **Calificar al usuario**. | Abre la pantalla de calificación de la tarea en ese estudiante. |
 
 ## Flujos alternativos
 
 | ID | Empieza en el paso | Condición | Comportamiento | Termina |
 | --- | --- | --- | --- | --- |
-| A1 | 1 | El informe es el de un curso o el del sitio. | No ofrece ninguna acción de calificación: las pantallas se lanzan desde el informe de la actividad. | Fin |
-| A2 | 1 | La actividad es de otro tipo. | No ofrece ninguna acción de calificación. | Fin |
+| A1 | 1 | Es el informe de un foro con calificación de todo el foro. | Abre la calificación del foro sobre el informe. | Paso 0 |
+| A2 | 1 | Es otro tipo, otro nivel, o el docente no puede calificar. | Deja las filas sin la acción. | Paso 0 |
 
 ## Reglas de negocio
 
 | ID | Regla |
 | --- | --- |
-| RN-006 | El informe solo lee: nunca califica, cancela ni cambia una decisión. |
+| RN-006 | El plugin solo lee: nunca califica y nunca cambia una decisión. |
 
 ## Especificación
 

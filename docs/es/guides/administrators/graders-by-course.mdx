@@ -1,0 +1,32 @@
+---
+title: Comprobar quién podría calificar
+summary: Encuentra los cursos donde nadie podría firmar las calificaciones antes de que falle ninguna.
+order: 20
+---
+
+Esta página es para administradores. Necesitas `report/autograder:viewsite` y, en el curso que abras, `report/autograder:viewcourse`.
+
+<Steps>
+1. Ve a **Administración del sitio > Informes > Informe de Autograder > Calificadores por curso**.
+2. Mira el estado de cada curso, o escribe su nombre en **Buscar cursos**.
+3. Pulsa **Quién califica a cada estudiante**, al final de la fila, para abrir el curso.
+4. En **Mostrar**, elige **Que nadie calificaría** para ver solo a los estudiantes que no tienen a nadie.
+</Steps>
+
+<Screenshot src="asset:rp-graders.webp" alt="La página Calificadores por curso, con los cursos que usan Autograder, quién podría calificar en cada uno y su estado" caption="Los cursos con Autograder activado." url="/report/autograder/graders.php" width={1440} height={900} />
+
+## El estado de un curso
+
+| Estado | Significado | Qué hacer |
+|---|---|---|
+| **Lista** | Un docente del curso puede firmar | Nada |
+| **Solo el calificador de reserva** | No puede ningún docente, así que firma el calificador de reserva del sitio | Matricula a un docente con un rol que pueda calificar, si quieres que firme uno |
+| **Nadie puede calificar** | Todas las calificaciones del curso fallarían | Matricula a un docente, o fija un calificador de reserva en los ajustes de Autograder |
+
+## Un curso
+
+<Screenshot src="asset:rp-graders-course.webp" alt="La página de un curso, con los docentes que podrían calificar y el que firmaría para cada estudiante" caption="Los docentes de un curso y quién firmaría para cada estudiante." url="/report/autograder/graders.php" width={1440} height={900} />
+
+**Quién podría calificar aquí** muestra a los docentes, con el calificador de reserva marcado. Debajo, cada estudiante tiene a quien firmaría.
+
+La página mira el curso en conjunto. [El informe de una actividad](page:guides/teachers/activity-report) tiene en cuenta además los permisos y los grupos de esa actividad, así que puede mostrar a otro docente.

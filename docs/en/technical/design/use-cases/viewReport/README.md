@@ -19,12 +19,13 @@ Analysis: [README](../../../analysis/use-cases/viewReport/README.md)
 
 | Design element | Kind | Code target |
 | --- | --- | --- |
-| `get_report::execute` | service | `classes/external/get_report.php:97` |
-| `scope::require_capability` | service | `classes/local/query/scope.php:160` |
-| `report_query::rows` | service | `classes/local/query/report_query.php:106` |
-| `report_query::status_counts` | service | `classes/local/query/report_query.php:77` |
-| `group_access::for_scope` | service | `classes/local/groups/group_access.php:100` |
-| `status::from_decision` | service | `classes/local/format/status.php:64` |
+| `index.php` | page | `index.php:77` |
+| `report_autograder/main` | script | `amd/src/main.js:186` |
+| `get_report::execute` | web service | `classes/external/get_report.php:103` |
+| `report_query::rows` | method | `classes/local/query/report_query.php:106` |
+| `group_access::for_scope` | method | `classes/local/groups/group_access.php:100` |
+| `row_formatter::format_all` | method | `classes/local/format/row_formatter.php:43` |
+| `provisional_grade::for_row` | method | `classes/local/format/provisional_grade.php:46` |
 
 ## Sequence
 
@@ -34,12 +35,12 @@ Analysis: [README](../../../analysis/use-cases/viewReport/README.md)
 
 | Operation | Input | Output | Errors |
 | --- | --- | --- | --- |
-| `report_autograder_get_report(cmid, courseid, page, limit, filters, sortcolumn, sortdir, withtotal)` | the level, the filters, the page and the sort | one page of formatted rows, the total and the students of each status | no capability, invalid filter |
+| `report_autograder_get_report` | `cmid`, `courseid`, `filters`, `sortcolumn`, `sortdir`, `page`, `limit`, `withtotal` | `data`, `totalrecords`, `statuscounts`, `needsfilter` | the capability of the level is missing |
 
 ## Data touched
 
 | Table or entity | Operation |
 | --- | --- |
-| `local_autograder_decision` | read |
-| `local_autograder_config` | read |
-| `grade_grades` | read |
+| `local_autograder_config`, `local_autograder_decision` | read |
+| `user`, `user_enrolments`, `role_assignments`, `groups_members` | read |
+| `grade_items`, `grade_grades` | read |

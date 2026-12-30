@@ -1,41 +1,47 @@
 @startuml
 !theme plain
+skinparam linetype polyline
 hide empty members
 hide circle
-skinparam linetype polyline
-skinparam nodesep 60
-skinparam ranksep 70
+skinparam nodesep 70
+skinparam ranksep 60
 top to bottom direction
 
-package "Level 1 - Core" <<level1>> {
-  class ReportRow {
-    status
-    gradingdate
+package "Nivel 1 - Núcleo\n " <<level1>> {
+  class "Fila del informe" as ReportRow {
+    date
     grade
     grader
+    groups
   }
 }
-
-package "Level 2 - Structural" <<level2>> {
-  class Scope
-  class Status
+package "Nivel 2 - Estructurales\n " <<level2>> {
+  class "Nivel del informe" as Scope {
+    level
+  }
+  class "Estado de la fila" as Status
+}
+package "Nivel 3 - Detalle\n " <<level3>> {
+  class "Filtro del informe" as Filter {
+    name
+    value
+  }
+  class "Grupos visibles" as GroupAccess
+  class "Calificador posible" as GraderCandidate
+}
+package "Nivel 4 - Apoyo\n " <<level4>> {
+  class "Capacidad de lectura" as Capability
+  class "Recorrido guiado" as GuidedTour
 }
 
-package "Level 3 - Detail" <<level3>> {
-  class Filter
-  class GroupAccess
-  class GraderCandidate
-}
-
-package "Level 4 - Support" <<level4>> {
-  class Capability
-}
-
-Scope "1" -down- "0..*" ReportRow : contains
-Status "1" -down- "0..*" ReportRow : classifies
-Scope "1" o-down- "0..*" Filter : is narrowed by
-Scope "1" o-down- "0..1" GroupAccess : is restricted by
-ReportRow "0..1" o-down- "0..*" GraderCandidate : names
-Capability ..> Scope : opens
+Scope "1" -up- "0..*" ReportRow : abarca
+Status "1" -up- "0..*" ReportRow : clasifica
+ReportRow "0..*" -down- "0..1" GraderCandidate : la firmaría
+Filter "0..*" .up.> "1" Scope : acota
+GroupAccess "0..1" .up.> "1" Scope : limita
+Capability "1..*" .up.> "1" Scope : abre
+GuidedTour "0..1" .up.> "1" Scope : presenta
+Filter -[hidden]down- Capability
+GroupAccess -[hidden]down- GuidedTour
 
 @enduml

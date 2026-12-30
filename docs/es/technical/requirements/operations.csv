@@ -1,0 +1,41 @@
+entity,operation,use_case,reason
+ReportRow,list,viewReport;viewSiteReport;narrowReport,
+ReportRow,open,viewReport,
+ReportRow,create,,It is worked out from the decisions of Autograder; the report only reads
+ReportRow,edit,,It is worked out from the decisions of Autograder; the report only reads
+ReportRow,delete,,It is worked out from the decisions of Autograder; the report only reads
+Scope,open,viewReport;viewSiteReport,
+Scope,list,,There are three fixed levels
+Scope,create,,There are three fixed levels
+Scope,edit,,There are three fixed levels
+Scope,delete,,There are three fixed levels
+Status,list,narrowReport,
+Status,open,,The six statuses are fixed
+Status,create,,The six statuses are fixed
+Status,edit,,The six statuses are fixed
+Status,delete,,The six statuses are fixed
+Filter,list,narrowReport,
+Filter,open,narrowReport,
+Filter,create,,"Filters are used, never saved"
+Filter,edit,,"Filters are used, never saved"
+Filter,delete,,"Filters are used, never saved"
+GroupAccess,list,,Follows the groups of Moodle; the plugin does not change them
+GroupAccess,open,,Follows the groups of Moodle; the plugin does not change them
+GroupAccess,create,,Follows the groups of Moodle; the plugin does not change them
+GroupAccess,edit,,Follows the groups of Moodle; the plugin does not change them
+GroupAccess,delete,,Follows the groups of Moodle; the plugin does not change them
+GraderCandidate,list,viewGraders,
+GraderCandidate,open,viewGraders,
+GraderCandidate,create,,Autograder works it out from the roles of the course
+GraderCandidate,edit,,Autograder works it out from the roles of the course
+GraderCandidate,delete,,Autograder works it out from the roles of the course
+Capability,list,,Belongs to the roles of Moodle
+Capability,open,,Belongs to the roles of Moodle
+Capability,create,,Belongs to the roles of Moodle
+Capability,edit,,Belongs to the roles of Moodle
+Capability,delete,,Belongs to the roles of Moodle
+GuidedTour,create,importTour,
+GuidedTour,list,,Done in the user tours page of Moodle
+GuidedTour,open,,Done in the user tours page of Moodle
+GuidedTour,edit,,Done in the user tours page of Moodle
+GuidedTour,delete,,Done in the user tours page of Moodle

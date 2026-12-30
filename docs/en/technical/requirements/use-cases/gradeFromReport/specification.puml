@@ -2,20 +2,24 @@
 !theme plain
 skinparam linetype polyline
 hide empty description
+skinparam nodesep 40
+skinparam ranksep 45
+top to bottom direction
 
 state "gradeFromReport" as gradeFromReport {
-  state " " as Rows
-  state " " as Grader
-
-  [*] --> Rows : Reader opens the report of an activity
-  Rows --> Grader : Reader chooses to grade a student
-  Grader --> [*] : System opens the grading screen of the activity
-  Rows --> [*] : Reader leaves the report
-
-  note on link
-    Reader: chooses a student
-    System: hands over to the activity
-  end note
+  state kind <<choice>>
+  state "Rows with Grade user" as Offered
+  state "Grading of the forum over the report" as Forum
+  state "Rows without the action" as Plain
+  state "Grading screen of the assignment" as Grading
+  [*] -down[bold]-> kind : Teacher: opens the report
+  kind -down[dashed]-> Plain : [cannot grade here] A2
+  kind -down[bold]-> Offered : [assignment]
+  kind -down[dashed]-> Forum : [forum] A1
+  Offered -down[bold]-> Grading : selects Grade user
+  Grading -down[bold]-> [*]
+  Forum -down-> [*]
+  Plain -down-> [*]
 }
 
 @enduml

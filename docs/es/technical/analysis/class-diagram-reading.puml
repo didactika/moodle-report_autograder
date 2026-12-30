@@ -1,0 +1,33 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 25
+skinparam ranksep 90
+left to right direction
+
+package "Lectura del informe" {
+  rectangle "Frontera" <<viewLayer>> {
+    boundary ViewReportView
+    boundary ViewSiteReportView
+    boundary NarrowReportView
+  }
+  rectangle "Control" <<controlLayer>> {
+    control ScopeController
+    control ReportRowController
+    control FilterController
+  }
+}
+
+ViewReportView --> ScopeController
+ViewReportView --> ReportRowController
+ViewSiteReportView --> ScopeController
+ViewSiteReportView --> FilterController
+ViewSiteReportView --> ReportRowController
+NarrowReportView --> FilterController
+NarrowReportView --> ReportRowController
+
+legend
+  Sin dibujar: las entidades
+end legend
+
+@enduml

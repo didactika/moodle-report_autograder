@@ -4,74 +4,75 @@ name: narrowReport
 title: Narrow the report
 actor: Teacher, Administrator
 package: Reading
-requirement: RF-005
-includes: 
-extends: 
 status: draft
 origin: code
 sourceOfTruth: code
+requirement: RF-004
+includes:
+extends:
+entryPoints:
+interface: screens
 ---
 
 # UC-004 Narrow the report
 
 | Overview | Requirements | Analysis | Design | Implementation | Tests |
 | --- | --- | --- | --- | --- | --- |
-| [Use cases](../../use-case-overview.svg) | **Requirements** | [Analysis](../../../analysis/use-cases/narrowReport/README.md) | [Design](../../../design/use-cases/narrowReport/README.md) | [Implementation](../../../implementation/use-cases/narrowReport/README.md) | [Tests](../../../implementation/use-cases/narrowReport/README.md#tests) |
+| [Use cases](../../../requirements/use-case-overview.svg) | **Requirements** | [Analysis](../../../analysis/use-cases/narrowReport/README.md) | [Design](../../../design/use-cases/narrowReport/README.md) | [Implementation](../../../implementation/use-cases/narrowReport/README.md) | [Tests](../../../implementation/use-cases/narrowReport/README.md#tests) |
 
 ## Use-case information
 
 | Field | Value |
 | --- | --- |
 | Actor | Teacher, Administrator |
-| Package | Reading |
-| Goal | Find the students that matter in the report by name, status, group, grading date, activity or course. |
+| Package | Reading the report |
+| Goal | Find the students that matter among many. |
 | Type | Primary, essential |
 | Level | User goal |
-| Requirement | RF-005 |
-| Domain entities | Filter, Status, ReportRow, GroupAccess |
+| Requirement | RF-004 |
+| Domain entities | Filter, ReportRow, Status, GroupAccess, Scope |
 
 ## Context
 
-A report can list thousands of rows. The toolbar narrows it with the search and one menu for each filter; the menu of the statuses shows how many students are in each status, counted inside every other filter, so that the numbers add up to the rows the report would show.
+The bar over the table has a search and a menu for each filter: **Status**, **Grading date**, the groups, the activity and the course, as the level needs.
+
+How it is done: [Follow a whole course](page:guides/teachers/course-report).
 
 ## Preconditions
 
-- The reader has opened a report and holds its capability.
+- The report is open.
 
 ## Postconditions
 
-- Success: the table shows the students that match, with the total and the number of each status.
-- Failure: a filter that is not valid is ignored and the report keeps what it showed.
+- Success: The table shows the students that match, with their total.
+- Failure: The table keeps the rows it had.
 
 ## Main flow
 
 | Step | Actor | System |
 | --- | --- | --- |
-| 1 | Types a name, or chooses in their menus one or more statuses, a group, a period of grading dates, an activity or a course. | For the activity and the course, searches the options as the reader types, among the ones the reader may see. |
-| 2 |  | Asks for the first page again with the filters, the total and the students of each status. |
-| 3 |  | Shows the rows, the total and the count of each status, highlights the menus that narrow the report and puts a cross in place of their arrow. |
-| 4 | Presses the cross of a menu, or the button that clears every filter. | Lifts that filter, or every filter, and shows the report again from its first page. |
+| 1 | Types a name in **Search**, or chooses a value in a menu. | Asks for the first page again, with the total and the number of students of each status. |
+| 2 |  | Shows the rows and marks the menus in use. |
+| 3 | Clears a menu with its cross, or all with **Clear every filter**. | Shows the first page again. |
 
 ## Alternative flows
 
 | ID | Starts at step | Condition | Behaviour | Ends |
 | --- | --- | --- | --- | --- |
-| A1 | 2 | The report is the one of the site and the reader has not narrowed it. | Asks for a filter before it runs. | Step 1 |
-| A2 | 2 | The reader cannot see failures. | Offers no status of failed students and counts them as not autograded. | Step 3 |
-| A3 | 3 | A status has no students. | Offers it with a count of zero. | Step 4 |
+| A1 | 1 | The filter is a course or an activity. | Offers up to 30 that match what is typed, among those that the reader can see. | Step 1 |
+| A2 | 1 | The first day of the period is after the last. | Moves the other end to the same day. | Step 1 |
+| A3 | 2 | No student matches. | Says so and leaves the filters on. | Step 3 |
 
 ## Business rules
 
 | ID | Rule |
 | --- | --- |
-| RN-008 | The count of each status is computed inside every other filter except the status, so that choosing a status does not hide the numbers of the others. |
-| RN-009 | The pager offers only the sizes of page smaller than the list, and All: up to 12 rows, All; 13 to 24, 12 and All; and so on up to 12, 24, 48, 96 and All. A list starts with 12 rows; All is sent to the services as -1, which they cap. |
-| RN-010 | Each filter is a menu that never offers its base state as an option; once a value is chosen, the menu is highlighted and a cross takes the place of its arrow to clear it. A button at the end of the row clears every filter. A chosen menu shows only its value, or the name of the filter and how many values are chosen. |
-| RN-014 | The row of filters is never split in two lines: when the menus do not fit beside the search (10 rem), they are gathered in one menu, Filters, with the funnel icon and the number of filters in use, and they come apart again when there is room. A long value is cut with an ellipsis before the cross of its menu. |
-| RN-015 | A period of grading dates never goes the wrong way round: a first day chosen after the last one moves the last one to it, and a last day chosen before the first one moves the first one to it. |
-| RN-002 | The report of the site does not run without a filter. |
-| RN-003 | Failures are shown only to readers who can see them. |
-| RN-004 | A teacher sees only the groups they can see. |
+| RN-002 | The site report shows rows only when a course or an activity is chosen, so it never asks about every enrolment of the site at once. |
+| RN-003 | Only those with `report/autograder:viewfailed` see the failures and their reasons. The others see those students as not autograded. |
+| RN-004 | In an activity with separate groups, a teacher sees only the students of the groups they can see. |
+| RN-008 | The number of students of each status takes in every other filter, but not the status. It is the number of rows that the filter of that status lists. |
+| RN-009 | A list shows 12 rows a page, and offers 24, 48, 96 and all. All is up to 1,000 rows in the report and 2,000 in the graders page. |
+| RN-010 | The days of a period are those of the time zone of the reader. |
 
 ## Specification
 

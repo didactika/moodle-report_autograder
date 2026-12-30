@@ -1,33 +1,30 @@
 @startuml
 !theme plain
 skinparam linetype polyline
-left to right direction
+skinparam nodesep 25
+skinparam ranksep 55
+top to bottom direction
 
-package "Moodle" {
-  [Reports menu and navigation]
-  [Capabilities]
-  [Groups]
-  [Gradebook]
-  [Web services (AJAX)]
-}
 package "report_autograder" {
-  [Pages]
-  [AMD modules and templates]
-  [Report services]
+  component "Pages\nindex.php, graders.php" as pages
+  component "Scripts and templates\namd/src, templates" as js
+  component "Web services\nclasses/external" as ws
+  component "Query and presentation\nclasses/local" as core
 }
-package "local_autograder" {
-  [Decisions]
-  [Grader picker]
+component "local_autograder" as auto
+package "Moodle" {
+  component "User tours" as tours
+  component "Gradebook" as grades
+  database "Database" as db
 }
 
-[Reports menu and navigation] --> [Pages]
-[Pages] --> [AMD modules and templates]
-[AMD modules and templates] --> [Web services (AJAX)]
-[Web services (AJAX)] --> [Report services]
-[Report services] --> [Capabilities]
-[Report services] --> [Groups]
-[Report services] --> [Gradebook]
-[Report services] --> [Decisions]
-[Report services] --> [Grader picker]
+pages -right-> js
+js -down-> ws
+pages -down-> core
+ws -down-> core
+core -right-> auto
+core -down-> grades
+core -down-> db
+pages -down-> tours
 
 @enduml

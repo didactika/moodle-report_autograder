@@ -1,34 +1,51 @@
 @startuml
 !theme plain
-hide circle
 skinparam linetype polyline
+hide empty members
+hide circle
+skinparam nodesep 30
+skinparam ranksep 60
+top to bottom direction
 
-entity local_autograder_decision <<read only>> {
-  * id : int
+entity "local_autograder_config (Autograder)" as c {
+  * id : int <<PK>>
   --
-  cmid : int
-  courseid : int
-  userid : int
-  status : char(20)
-  scheduledgradetime : int
-  graderid : int
+  * cmid : int <<FK>>
+  * enabled : int
+  * grademethod : char(20)
+  gradevalue : number
+}
+entity "local_autograder_decision (Autograder)" as d {
+  * id : int <<PK>>
+  --
+  * cmid : int <<FK>>
+  * userid : int <<FK>>
+  * status : char(20)
+  * scheduledgradetime : int
+  graderid : int <<FK>>
   gradedvalue : number
   failurereason : char(40)
 }
-entity local_autograder_config <<read only>> {
-  * id : int
-  --
-  cmid : int
-  enabled : bool
-  gradevalue : number
-  delayseconds : int
+entity "course_modules (Moodle)" as cm {
+  * id : int <<PK>>
 }
-entity grade_grades <<Moodle>> {
-  userid : int
+entity "usuario de Moodle" as u {
+  * id : int <<PK>>
+}
+entity "grade_grades (Moodle)" as g {
+  * id : int <<PK>>
+  --
+  * userid : int <<FK>>
   finalgrade : number
 }
 
-local_autograder_config ||..o{ local_autograder_decision : cmid
-local_autograder_decision }o..o| grade_grades : the grade in the gradebook
+cm ||-down-o| c : tiene
+cm ||-down-o{ d : tiene
+u ||-down-o{ d : tiene
+u ||-down-o{ g : tiene
+
+legend
+  El plugin no tiene tablas: estas son las que lee.
+end legend
 
 @enduml

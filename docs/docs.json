@@ -1,0 +1,41 @@
+{
+  "kind": "plugin",
+  "slug": "report-autograder",
+  "title": {
+    "en": "Autograder report",
+    "es": "Informe del autocalificador"
+  },
+  "summary": {
+    "en": "Shows what Autograder decided for every student, per activity, course and site.",
+    "es": "Muestra lo que Autograder decidió para cada estudiante, por actividad, curso y sitio."
+  },
+  "directory": {
+    "published": "auto",
+    "url": null
+  },
+  "redirects": {
+    "guides/activity-report": "guides/teachers/activity-report",
+    "guides/course-report": "guides/teachers/course-report",
+    "guides/site-report": "guides/administrators/site-report",
+    "guides/graders-by-course": "guides/administrators/graders-by-course",
+    "reference/capabilities": "reference/permissions",
+    "reference/webservices": "reference/web-services"
+  },
+  "standard": {
+    "actors": [
+      "teachers",
+      "administrators"
+    ],
+    "paths": {
+      "getting-started/first-steps": "getting-started/quick-start"
+    },
+    "external": [
+      "technical"
+    ],
+    "brand": "didactika",
+    "languages": [
+      "en",
+      "es"
+    ]
+  }
+}

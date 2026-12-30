@@ -19,16 +19,21 @@ Requirements: [README](../../../requirements/use-cases/viewSiteReport/README.md)
 
 | Class | Stereotype | Responsibility |
 | --- | --- | --- |
-| Report page | boundary | Draws the filters and the table. |
-| Scope | control | Tells the site level and its capability. |
-| Filters | control | Refuses to run without a filter. |
-| Report query | control | Reads the rows of a page. |
-| Decision | entity | What Autograder stored. |
+| ViewSiteReportView | boundary | The page that the actor uses. |
+| ScopeController | control | Knows the level of the report and asks for its capability. |
+| FilterController | control | Reads the filters and searches their options. |
+| ReportRowController | control | Reads a page of rows and prepares what each one shows. |
+| Capability | entity | The permission to read a level of the report, or to see the failures. |
+| Filter | entity | Something that narrows the rows: a name, a period, statuses, a course, an activity or a group. |
+| ReportRow | entity | One student in one activity with Autograder on, as the reader sees it. |
+
+## Alternative flows
+
+| ID | Classes and messages that handle it |
+| --- | --- |
+| A1 | `needsCourse` returns true. |
+| A2 | `listRows` with the activity. |
 
 ## Collaboration
 
 ![Collaboration](./collaboration.svg)
-
-## Notes
-
-The filter bar offers the course and activity pickers through `report_autograder_search_filter_options`.
