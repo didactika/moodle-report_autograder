@@ -75,6 +75,27 @@ const isoDay = /* @__PURE__ */ __name((date) => {
   const day = String(date.getDate()).padStart(2, "0");
   return `${date.getFullYear()}-${month}-${day}`;
 }, "isoDay");
+const dayFormatter = /* @__PURE__ */ __name((timezone) => {
+  const options = { year: "numeric", month: "2-digit", day: "2-digit" };
+  let format;
+  try {
+    format = new Intl.DateTimeFormat("en-CA", { ...options, timeZone: timezone });
+  } catch (error) {
+    if (!(error instanceof RangeError)) {
+      throw error;
+    }
+    format = new Intl.DateTimeFormat("en-CA", options);
+  }
+  return (date) => {
+    const parts = Object.fromEntries(format.formatToParts(date).map((part) => [part.type, part.value]));
+    return `${parts.year}-${parts.month}-${parts.day}`;
+  };
+}, "dayFormatter");
+const dayIn = /* @__PURE__ */ __name((timezone, date = /* @__PURE__ */ new Date()) => dayFormatter(timezone)(date), "dayIn");
+const todayIn = /* @__PURE__ */ __name((timezone) => {
+  const [year, month, day] = dayIn(timezone).split("-").map(Number);
+  return new Date(year, month - 1, day);
+}, "todayIn");
 const datePresets = /* @__PURE__ */ __name((today) => {
   const back = /* @__PURE__ */ __name((days) => new Date(today.getFullYear(), today.getMonth(), today.getDate() - days), "back");
   return [
@@ -89,10 +110,13 @@ export {
   countApplied,
   countFilters,
   datePresets,
+  dayFormatter,
+  dayIn,
   isNarrowed,
   isoDay,
   nextSort,
   pageList,
-  toRequest
+  toRequest,
+  todayIn
 };
 //# sourceMappingURL=filters.dev.js.map

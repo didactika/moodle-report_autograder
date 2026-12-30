@@ -119,22 +119,28 @@ final class filters {
      *
      * The picker sends whole days, so "to 5 March" has to mean the end of the
      * 5th and not its first second, or a day's own rows fall outside the range
-     * the viewer just drew around them.
+     * the viewer just drew around them. The day is the one of the viewer's time zone, which is the one the report shows.
      *
      * @param string $value
      * @param bool $endofday
      * @return int|null
      */
     private static function to_timestamp(string $value, bool $endofday): ?int {
-        if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $value)) {
+        if (!preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $value, $parts)) {
             $timestamp = strtotime($value);
 
             return $timestamp === false ? null : $timestamp;
         }
 
-        $timestamp = strtotime($value . ($endofday ? ' 23:59:59' : ' 00:00:00'));
+        [, $year, $month, $day] = array_map('intval', $parts);
 
-        return $timestamp === false ? null : $timestamp;
+        if (!checkdate($month, $day, $year)) {
+            return null;
+        }
+
+        return $endofday
+            ? make_timestamp($year, $month, $day, 23, 59, 59)
+            : make_timestamp($year, $month, $day);
     }
 
     /**

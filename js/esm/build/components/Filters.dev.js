@@ -19,7 +19,7 @@ import { Fragment, jsxDEV } from "react/jsx-dev-runtime";
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { Icon, Menu } from "./ui";
 import { useDebounced } from "../hooks/useDebounced";
-import { datePresets } from "../lib/filters";
+import { datePresets, todayIn } from "../lib/filters";
 import { searchOptions } from "../services/api";
 function StatusMenu({ statuses, counts, chosen, text, onChange }) {
   const id = useId();
@@ -200,11 +200,11 @@ const orderedDays = /* @__PURE__ */ __name((from, to, changed) => {
   }
   return changed === "from" ? [from, from] : [to, to];
 }, "orderedDays");
-function DateMenu({ from, to, text, onChange }) {
+function DateMenu({ from, to, timezone, text, onChange }) {
   const fromId = useId();
   const toId = useId();
   const label = text("filter_grading_date");
-  const presets = datePresets(/* @__PURE__ */ new Date());
+  const presets = datePresets(todayIn(timezone));
   const preset = presets.find((item) => item.from === from && item.to === to);
   let button = label;
   if (preset) {
@@ -234,21 +234,21 @@ function DateMenu({ from, to, text, onChange }) {
       false,
       {
         fileName: "public/report/autograder/js/esm/src/components/Filters.tsx",
-        lineNumber: 216,
+        lineNumber: 222,
         columnNumber: 36
       },
       this
     )),
     /* @__PURE__ */ jsxDEV("hr", {}, void 0, false, {
       fileName: "public/report/autograder/js/esm/src/components/Filters.tsx",
-      lineNumber: 227,
+      lineNumber: 233,
       columnNumber: 13
     }, this),
     /* @__PURE__ */ jsxDEV("div", { className: "d-grid gap-2 px-3 pt-2 pb-3", children: /* @__PURE__ */ jsxDEV("div", { className: "d-flex gap-2", children: [
       /* @__PURE__ */ jsxDEV("div", { children: [
         /* @__PURE__ */ jsxDEV("label", { className: "form-label small mb-1", htmlFor: fromId, children: text("datepicker_from") }, void 0, false, {
           fileName: "public/report/autograder/js/esm/src/components/Filters.tsx",
-          lineNumber: 231,
+          lineNumber: 237,
           columnNumber: 25
         }, this),
         /* @__PURE__ */ jsxDEV(
@@ -265,20 +265,20 @@ function DateMenu({ from, to, text, onChange }) {
           false,
           {
             fileName: "public/report/autograder/js/esm/src/components/Filters.tsx",
-            lineNumber: 232,
+            lineNumber: 238,
             columnNumber: 25
           },
           this
         )
       ] }, void 0, true, {
         fileName: "public/report/autograder/js/esm/src/components/Filters.tsx",
-        lineNumber: 230,
+        lineNumber: 236,
         columnNumber: 21
       }, this),
       /* @__PURE__ */ jsxDEV("div", { children: [
         /* @__PURE__ */ jsxDEV("label", { className: "form-label small mb-1", htmlFor: toId, children: text("datepicker_to") }, void 0, false, {
           fileName: "public/report/autograder/js/esm/src/components/Filters.tsx",
-          lineNumber: 236,
+          lineNumber: 242,
           columnNumber: 25
         }, this),
         /* @__PURE__ */ jsxDEV(
@@ -295,32 +295,32 @@ function DateMenu({ from, to, text, onChange }) {
           false,
           {
             fileName: "public/report/autograder/js/esm/src/components/Filters.tsx",
-            lineNumber: 237,
+            lineNumber: 243,
             columnNumber: 25
           },
           this
         )
       ] }, void 0, true, {
         fileName: "public/report/autograder/js/esm/src/components/Filters.tsx",
-        lineNumber: 235,
+        lineNumber: 241,
         columnNumber: 21
       }, this)
     ] }, void 0, true, {
       fileName: "public/report/autograder/js/esm/src/components/Filters.tsx",
-      lineNumber: 229,
+      lineNumber: 235,
       columnNumber: 17
     }, this) }, void 0, false, {
       fileName: "public/report/autograder/js/esm/src/components/Filters.tsx",
-      lineNumber: 228,
+      lineNumber: 234,
       columnNumber: 13
     }, this)
   ] }, void 0, true, {
     fileName: "public/report/autograder/js/esm/src/components/Filters.tsx",
-    lineNumber: 215,
+    lineNumber: 221,
     columnNumber: 21
   }, this) }, void 0, false, {
     fileName: "public/report/autograder/js/esm/src/components/Filters.tsx",
-    lineNumber: 214,
+    lineNumber: 220,
     columnNumber: 12
   }, this);
 }
@@ -360,14 +360,14 @@ function FilterGroup({ count, text, reset, children }) {
       button: /* @__PURE__ */ jsxDEV(Fragment, { children: [
         /* @__PURE__ */ jsxDEV(Icon, { name: "i/filter", text }, void 0, false, {
           fileName: "public/report/autograder/js/esm/src/components/Filters.tsx",
-          lineNumber: 290,
+          lineNumber: 296,
           columnNumber: 23
         }, this),
         " ",
         count > 0 ? `${text("filters")} (${count})` : text("filters")
       ] }, void 0, true, {
         fileName: "public/report/autograder/js/esm/src/components/Filters.tsx",
-        lineNumber: 290,
+        lineNumber: 296,
         columnNumber: 21
       }, this),
       label: text("filters"),
@@ -378,12 +378,12 @@ function FilterGroup({ count, text, reset, children }) {
         children,
         reset && /* @__PURE__ */ jsxDEV("div", { className: "d-flex justify-content-end", children: reset }, void 0, false, {
           fileName: "public/report/autograder/js/esm/src/components/Filters.tsx",
-          lineNumber: 298,
+          lineNumber: 304,
           columnNumber: 27
         }, this)
       ] }, void 0, true, {
         fileName: "public/report/autograder/js/esm/src/components/Filters.tsx",
-        lineNumber: 296,
+        lineNumber: 302,
         columnNumber: 20
       }, this)
     },
@@ -391,13 +391,13 @@ function FilterGroup({ count, text, reset, children }) {
     false,
     {
       fileName: "public/report/autograder/js/esm/src/components/Filters.tsx",
-      lineNumber: 289,
+      lineNumber: 295,
       columnNumber: 20
     },
     this
   ) : children }, void 0, false, {
     fileName: "public/report/autograder/js/esm/src/components/Filters.tsx",
-    lineNumber: 288,
+    lineNumber: 294,
     columnNumber: 12
   }, this);
 }

@@ -1,0 +1,56 @@
+---
+title: Instalación
+summary: Requisitos, y cómo instalar, actualizar y desinstalar el informe.
+order: 10
+---
+
+Esta página es para administradores del sitio.
+
+## Requisitos
+
+- Moodle 5.3, con PHP 8.3 o posterior.
+- Moodle 4.0 a 5.2 tienen una línea propia. Consulta [Compatibilidad](page:reference/compatibility).
+- [Autograder](https://github.com/didactika/moodle-local_autograder) de la misma línea, instalado antes que el informe o a la vez.
+
+## Instalar
+
+<Tabs>
+  <TabItem label="Desde una versión publicada">
+
+1. Descarga el ZIP `-m503` más reciente de [Autograder](https://github.com/didactika/moodle-local_autograder/releases) y del [informe](https://github.com/didactika/moodle-report_autograder/releases).
+2. Ve a **Administración del sitio > Extensiones > Instalar extensiones** y elige el ZIP de Autograder.
+3. Pulsa **Instalar extensión desde el archivo ZIP** y sigue las indicaciones.
+4. Haz lo mismo con el ZIP del informe.
+
+  </TabItem>
+  <TabItem label="Con Git">
+
+Ejecuta estas órdenes desde la raíz de Moodle:
+
+```bash
+git clone -b main https://github.com/didactika/moodle-local_autograder.git public/local/autograder
+git clone -b main https://github.com/didactika/moodle-report_autograder.git public/report/autograder
+
+php admin/cli/upgrade.php
+```
+
+  </TabItem>
+</Tabs>
+
+La instalación añade un [recorrido guiado](page:guides/guided-tour) del informe.
+
+## Actualizar
+
+Actualiza antes Autograder y después el informe: instala el ZIP nuevo de la misma forma, o ejecuta `git pull` en la carpeta de cada uno y después `php admin/cli/upgrade.php`.
+
+## Desinstalar
+
+El informe no guarda datos, así que no se pierde nada: Autograder sigue calificando.
+
+1. Ve a **Administración del sitio > Extensiones > Vista general de extensiones**.
+2. Busca **Informe de Autograder** y pulsa **Desinstalar**. Moodle te pide que lo confirmes.
+3. Si tampoco quieres el recorrido, borra **Informe de Autograder** en **Administración del sitio > Apariencia > Recorridos de usuario**.
+
+## Siguiente paso
+
+[Abre el informe por primera vez](page:getting-started/quick-start).

@@ -1,13 +1,13 @@
 ---
 id: UC-003
 name: viewGraders
-title: See who would grade each course
+title: View who could grade each course
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-003 See who would grade each course — design realization
+# UC-003 View who could grade each course — design realization
 
 | Overview | Requirements | Analysis | Design | Implementation | Tests |
 | --- | --- | --- | --- | --- | --- |
@@ -19,9 +19,12 @@ Analysis: [README](../../../analysis/use-cases/viewGraders/README.md)
 
 | Design element | Kind | Code target |
 | --- | --- | --- |
-| `get_graders::execute` | service | `classes/external/get_graders.php:63` |
-| `grader_list::graders_of` | service | `classes/local/page/grader_list.php:66` |
-| `grader_list::students_of` | service | `classes/local/page/grader_list.php:103` |
+| `graders.php` | page | `graders.php:43` |
+| `Graders` | React component | `js/esm/src/Graders.tsx:328` |
+| `get_graders_overview::execute` | web service | `classes/external/get_graders_overview.php:59` |
+| `get_graders::execute` | web service | `classes/external/get_graders.php:67` |
+| `grader_list::overview` | method | `classes/local/page/grader_list.php:251` |
+| `grader_list::students_of` | method | `classes/local/page/grader_list.php:129` |
 
 ## Sequence
 
@@ -31,11 +34,12 @@ Analysis: [README](../../../analysis/use-cases/viewGraders/README.md)
 
 | Operation | Input | Output | Errors |
 | --- | --- | --- | --- |
-| `report_autograder_get_graders(courseid, students, page, perpage)` | the course and, when asked, a page of students | the graders, the counts and the students | no capability, course not found |
+| `report_autograder_get_graders_overview` | `search`, `page`, `perpage` | courses with their state | `report/autograder:viewsite` is missing |
+| `report_autograder_get_graders` | `courseid`, `students`, `page`, `perpage`, `search`, `filter` | graders and students | `report/autograder:viewcourse` is missing |
 
 ## Data touched
 
 | Table or entity | Operation |
 | --- | --- |
-| `local_autograder_decision` | read |
-| `user_enrolments` | read |
+| `local_autograder_config`, `course` | read |
+| `user`, `user_enrolments`, `role_assignments` | read |

@@ -2,24 +2,22 @@
 !theme plain
 skinparam linetype polyline
 skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
 
-actor "Administrator" as actor
-participant "graders.php" as page
+actor "Administrator" as A
 participant "Graders.tsx" as js
-participant "get_graders" as service
+participant "get_graders_overview" as ov
+participant "get_graders" as ws
 participant "grader_list" as list
-participant "grader_picker" as picker
 
-actor -> page : opens Graders by course
-actor -> js : chooses a course
-js -> service : courseid
-service -> service : require viewsite and viewcourse
-service -> list : graders_of(courseid)
-list -> picker : candidates, fallback
-service --> js : the teachers and the counts
-actor -> js : asks for the students
-js -> service : courseid, students, page
-service -> list : students_of(courseid, page)
-service --> js : a page of students with their grader
+A -> js : opens the page
+js -> ov : search, page
+ov -> list : overview()
+ov --> js : courses and state (A1)
+A -> js : opens a course
+js -> ws : courseid, students, filter
+ws -> ws : require_capability() (A2)
+ws -> list : graders_of(), students_of()
+ws --> js : students, or none (A3)
 
 @enduml

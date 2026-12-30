@@ -1,13 +1,13 @@
 ---
 id: UC-003
 name: viewGraders
-title: Ver quién calificaría cada curso
+title: Ver quién podría calificar en cada curso
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-003 Ver quién calificaría cada curso — realización del diseño
+# UC-003 Ver quién podría calificar en cada curso — realización del diseño
 
 | Resumen | Requisitos | Análisis | Diseño | Implementación | Pruebas |
 | --- | --- | --- | --- | --- | --- |
@@ -19,9 +19,12 @@ Análisis: [README](../../../analysis/use-cases/viewGraders/README.md)
 
 | Elemento de diseño | Tipo | Código |
 | --- | --- | --- |
-| `get_graders::execute` | servicio | `classes/external/get_graders.php:63` |
-| `grader_list::graders_of` | servicio | `classes/local/page/grader_list.php:66` |
-| `grader_list::students_of` | servicio | `classes/local/page/grader_list.php:103` |
+| `graders.php` | página | `graders.php:43` |
+| `Graders` | componente de React | `js/esm/src/Graders.tsx:328` |
+| `get_graders_overview::execute` | servicio web | `classes/external/get_graders_overview.php:59` |
+| `get_graders::execute` | servicio web | `classes/external/get_graders.php:67` |
+| `grader_list::overview` | método | `classes/local/page/grader_list.php:251` |
+| `grader_list::students_of` | método | `classes/local/page/grader_list.php:129` |
 
 ## Secuencia
 
@@ -31,11 +34,12 @@ Análisis: [README](../../../analysis/use-cases/viewGraders/README.md)
 
 | Operación | Entrada | Salida | Errores |
 | --- | --- | --- | --- |
-| `report_autograder_get_graders(courseid, students, page, perpage)` | el curso y, si se pide, una página de estudiantes | los calificadores, los recuentos y los estudiantes | sin capacidad, curso no encontrado |
+| `report_autograder_get_graders_overview` | `search`, `page`, `perpage` | cursos con su estado | falta `report/autograder:viewsite` |
+| `report_autograder_get_graders` | `courseid`, `students`, `page`, `perpage`, `search`, `filter` | calificadores y estudiantes | falta `report/autograder:viewcourse` |
 
 ## Datos que toca
 
 | Tabla o entidad | Operación |
 | --- | --- |
-| `local_autograder_decision` | lectura |
-| `user_enrolments` | lectura |
+| `local_autograder_config`, `course` | lectura |
+| `user`, `user_enrolments`, `role_assignments` | lectura |

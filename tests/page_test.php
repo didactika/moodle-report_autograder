@@ -254,6 +254,28 @@ final class page_test extends \advanced_testcase {
     }
 
     /**
+     * The component gets the time zone of the viewer, and the days of the link are read and written in it.
+     */
+    public function test_the_report_counts_the_days_in_the_time_zone_of_the_viewer(): void {
+        global $USER;
+
+        $this->setTimezone('Australia/Perth', 'Australia/Perth');
+        $USER->timezone = 'America/New_York';
+        $opening = filters::from_request([
+            ['name' => 'grading_date_from', 'value' => '2026-03-05'],
+            ['name' => 'grading_date_to', 'value' => '2026-03-06'],
+        ], true);
+
+        $props = (new report_page(scope::from_params((int) $this->cm->id, 0), $opening, null))->get_react_component_props(
+            $this->getMockBuilder(\renderer_base::class)->disableOriginalConstructor()->getMock()
+        );
+
+        $this->assertSame('America/New_York', $props->timezone);
+        $this->assertSame('2026-03-05', $props->opening->datefrom);
+        $this->assertSame('2026-03-06', $props->opening->dateto);
+    }
+
+    /**
      * Every text that has a value puts it where the component fills it in: {n} for a single value, {name} for an object.
      */
     public function test_the_texts_mark_the_place_of_their_values(): void {

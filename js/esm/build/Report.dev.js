@@ -222,6 +222,7 @@ function Report(props) {
                   {
                     from: filters.datefrom,
                     to: filters.dateto,
+                    timezone: props.timezone,
                     text,
                     onChange: (datefrom, dateto) => change({ datefrom, dateto })
                   },
@@ -246,7 +247,7 @@ function Report(props) {
             }, this),
             /* @__PURE__ */ jsxDEV("div", { className: "d-flex align-items-center gap-2 flex-shrink-0", children: resetButton("autograder-filter-clear") }, void 0, false, {
               fileName: "public/report/autograder/js/esm/src/Report.tsx",
-              lineNumber: 174,
+              lineNumber: 175,
               columnNumber: 17
             }, this)
           ] }, void 0, true, {
@@ -271,7 +272,7 @@ function Report(props) {
             false,
             {
               fileName: "public/report/autograder/js/esm/src/Report.tsx",
-              lineNumber: 178,
+              lineNumber: 179,
               columnNumber: 13
             },
             this
@@ -296,7 +297,7 @@ function Report(props) {
             false,
             {
               fileName: "public/report/autograder/js/esm/src/Report.tsx",
-              lineNumber: 189,
+              lineNumber: 190,
               columnNumber: 13
             },
             this

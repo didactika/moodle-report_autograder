@@ -1,0 +1,24 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
+
+actor "Lector" as A
+participant "Filters.tsx" as js
+participant "search_filter_options" as opt
+participant "get_report" as ws
+participant "report_query" as q
+
+A -> js : nombre, estado, grupo o periodo
+opt A1 curso o actividad
+  js -> opt : type, query
+  opt --> js : hasta 30
+end
+js -> js : A2 días al revés
+js -> ws : filters, withtotal
+ws -> q : count(), rows(), status_counts()
+ws --> js : data, totalrecords, statuscounts
+js --> A : filas, o ninguna (A3)
+
+@enduml

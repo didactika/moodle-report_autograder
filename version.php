@@ -26,8 +26,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'report_autograder';
-$plugin->release = '1.3.2-m503';
-$plugin->version = 2026101906;
+$plugin->release = '1.3.3-m503';
+$plugin->version = 2026101908;
 $plugin->requires = 2026100500; // Moodle 5.3.
 $plugin->maturity = MATURITY_STABLE;
 $plugin->supported = [503, 503];
